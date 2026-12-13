@@ -1,6 +1,6 @@
 {
   "name": "studied-u",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn your notes into daily study sessions: learning goals, FSRS spaced repetition, AI-written practice tasks, exam prep and quiz packs.",
   "private": true,
   "type": "module",

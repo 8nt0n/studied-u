@@ -16,8 +16,9 @@ export interface ChatLine {
 }
 
 // Groups: wiki link, Markdown link, bold, code, $$display$$, $inline$. A $ needs text right inside it and no word right
-// outside it, so "5$ und 10$" stays text.
-const INLINE = /\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]|\[([^\]\n]+)\]\(([^)\n]+\.md(?:#[^)\n]*)?)\)|\*\*([^*\n]+)\*\*|`([^`\n]+)`|\$\$([^\n]+?)\$\$|(?<![\\\w$])\$(?=\S)([^$\n]+?)(?<=\S)\$(?![\w$])/g;
+// outside it, so "5$ und 10$" stays text. "No word before it" is checked in parseSpans(): iOS before 16.4 can't parse
+// lookbehinds.
+const INLINE = /\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]|\[([^\]\n]+)\]\(([^)\n]+\.md(?:#[^)\n]*)?)\)|\*\*([^*\n]+)\*\*|`([^`\n]+)`|\$\$([^\n]+?)\$\$|\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?![\w$])/g;
 
 export function noteTitle(path: string): string {
   return (path.split("#")[0]!.split("/").pop() ?? path).replace(/\.md$/i, "");
@@ -25,9 +26,14 @@ export function noteTitle(path: string): string {
 
 export function parseSpans(line: string): ChatSpan[] {
   const out: ChatSpan[] = [];
+  const re = new RegExp(INLINE); // its own lastIndex
   let pos = 0;
-  for (const m of line.matchAll(INLINE)) {
-    const at = m.index ?? 0;
+  for (let m = re.exec(line); m; m = re.exec(line)) {
+    const at = m.index;
+    if (m[8] !== undefined && /[\\\w$]/.test(line.charAt(at - 1))) {
+      re.lastIndex = at + 1; // a $ right after a word, a backslash or another $: not maths
+      continue;
+    }
     if (at > pos) out.push({ t: "text", text: line.slice(pos, at) });
     if (m[1]) out.push({ t: "link", path: m[1].trim(), text: (m[2] ?? noteTitle(m[1])).trim() });
     else if (m[3] && m[4]) out.push({ t: "link", path: decodeURI(m[4]).trim(), text: m[3].trim() });

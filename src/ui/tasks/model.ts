@@ -30,7 +30,9 @@ export type MathSegment = { kind: "text"; text: string } | { kind: "math"; tex: 
 /** "a $x^2$ b $$y$$" → text / inline math / display math. `\$` stays a dollar sign; an unclosed `$` is text. */
 export function splitMath(text: string): MathSegment[] {
   const out: MathSegment[] = [];
-  const re = /\$\$([\s\S]+?)\$\$|(?<!\\)\$([^$\n]+?)(?<!\\)\$/g;
+  // No lookbehinds (iOS before 16.4 can't parse them): the last character class keeps a closing $ from following a
+  // backslash, and the loop skips an opening $ that follows one.
+  const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]*?[^$\n\\])\$/g;
   let last = 0;
   const pushText = (s: string) => {
     if (!s) return;
@@ -39,10 +41,14 @@ export function splitMath(text: string): MathSegment[] {
     if (prev?.kind === "text") prev.text += t;
     else out.push({ kind: "text", text: t });
   };
-  for (const m of text.matchAll(re)) {
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    if (m[2] !== undefined && text.charAt(m.index - 1) === "\\") {
+      re.lastIndex = m.index + 1; // \$ is a dollar sign, not the start of a formula
+      continue;
+    }
     pushText(text.slice(last, m.index));
     out.push(m[1] !== undefined ? { kind: "math", tex: m[1].trim(), display: true } : { kind: "math", tex: m[2]!.trim(), display: false });
-    last = m.index! + m[0].length;
+    last = m.index + m[0].length;
   }
   pushText(text.slice(last));
   return out;

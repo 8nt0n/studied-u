@@ -28,7 +28,8 @@ function compileEntry(raw: string): RegExp | null {
   const body = w.split(/[\s-]+/u).map(escape).join("[\\s\\-]+");
   if (CJK.test(w)) return new RegExp(body, "iu");
   const end = whole ? "(?![\\p{L}\\p{N}])" : "";
-  return new RegExp(`(?<![\\p{L}\\p{N}])${body}${end}`, "iu");
+  // "Not after a letter or digit" without a lookbehind (iOS before 16.4 can't parse one); only .test() uses this.
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])${body}${end}`, "iu");
 }
 
 export function compileTriggers(words: readonly string[]): TriggerMatcher {

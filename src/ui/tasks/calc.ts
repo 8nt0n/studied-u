@@ -38,7 +38,7 @@ export function insertKey(value: string, start: number, end: number, key: Pick<C
 }
 
 /** Words of 4+ letters that are not LaTeX commands: a line with one is text, not a formula. */
-const WORD = /(?<![\\a-zA-Z])[A-Za-zÄÖÜäöüß]{4,}/;
+const WORD = /(?:^|[^\\a-zA-Z])[A-Za-zÄÖÜäöüß]{4,}/; // no lookbehind: iOS before 16.4 can't parse one
 
 /** Looks like a formula: has math characters and no real words. */
 export function looksLikeMath(s: string): boolean {

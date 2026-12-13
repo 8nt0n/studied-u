@@ -62,8 +62,9 @@ const SPAN = new RegExp(
     "`([^`\\n]+)`", // 1 code
     "\\*\\*(?=\\S)([^\\n]*?\\S)\\*\\*", // 2 **bold**
     "__(?=\\S)([^\\n]*?\\S)__", // 3 __bold__
-    // 4 *italic*: not inside a word or a product like 2*3, not "0..* bzw. *" (a space after the opening star)
-    "(?<![\\p{L}\\p{N}*\\\\])\\*(?=[^\\s*])([^*\\n]*?[^\\s*\\\\])\\*(?![\\p{L}\\p{N}*])",
+    // 4 *italic*: not inside a word or a product like 2*3, not "0..* bzw. *" (a space after the opening star).
+    // "Not right after a letter, digit, star or backslash" is checked in parse(): iOS before 16.4 can't parse lookbehinds.
+    "\\*(?=[^\\s*])([^*\\n]*?[^\\s*\\\\])\\*(?![\\p{L}\\p{N}*])",
     "<(b|strong)\\b[^<>]*>([\\s\\S]*?)</\\5\\s*>", // 5, 6
     "<(i|em)\\b[^<>]*>([\\s\\S]*?)</\\7\\s*>", // 7, 8
     "<code\\b[^<>]*>([\\s\\S]*?)</code\\s*>", // 9
@@ -74,6 +75,9 @@ const SPAN = new RegExp(
   "giu",
 );
 
+/** What may not come right before an italic star (tested on the last code point before it). */
+const STAR_BLOCKED = /[\p{L}\p{N}*\\]$/u;
+
 function parse(text: string, style: Style, out: Run[]): void {
   const push = (t: string, st: Style) => {
     if (!t) return;
@@ -82,10 +86,15 @@ function parse(text: string, style: Style, out: Run[]): void {
     if (same) prev.text += t;
     else out.push({ ...st, text: t });
   };
+  const re = new RegExp(SPAN); // its own lastIndex: parse() recurses
   let last = 0;
-  for (const m of text.matchAll(SPAN)) {
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    if (m[4] !== undefined && STAR_BLOCKED.test(text.slice(Math.max(0, m.index - 2), m.index))) {
+      re.lastIndex = m.index + 1; // a star inside a word or after another star: no italic here
+      continue;
+    }
     push(text.slice(last, m.index), style);
-    last = m.index! + m[0].length;
+    last = m.index + m[0].length;
     if (m[1] !== undefined) push(m[1], { ...style, code: true });
     else if (m[2] !== undefined || m[3] !== undefined) parse(m[2] ?? m[3]!, { ...style, strong: true }, out);
     else if (m[4] !== undefined) parse(m[4], { ...style, em: true }, out);
