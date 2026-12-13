@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bild-Abdeckung</title>
+<!--
+  Studied.u quiz template "image occlusion" (plan §15.5). Copy into a pack folder, put the image next to it, replace
+  the JSON in #su-data. The app adds the SU kit, the theme and a CSP without network (core/html/kit.ts).
+  Data:
+    title        heading
+    image        file next to the quiz (webp, png, jpg, svg); width/height optional (else the image's own size)
+    mode         "pick": choose among `choices` options per box (default) · "type": type the term · "find": tap the box of a term
+    choices      options per box in pick mode (default 4)
+    boxes        [{x, y, w, h: 0–1 of the image, answer, variants?: [...], stat}]: each box covers one label
+    distractors  extra wrong options for pick mode
+  One item per box (its stat); the first answer counts. Check: node scripts/quiz-check.mjs <file> --shots <dir>
+-->
+<style>
+  .main { flex: 1; display: flex; gap: 18px; min-height: 0; }
+  .area { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+  .stage { position: relative; border-radius: 10px; overflow: hidden; background: #000; }
+  .stage img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; pointer-events: none; }
+  .box { position: absolute; border-radius: 6px; background: var(--su-warn); border: 2px solid #9c7400; display: flex; align-items: center; justify-content: center; color: #5a4300; font-weight: 800; font-size: 15px; cursor: pointer; touch-action: manipulation; transition: background .2s, box-shadow .2s, border-color .2s; }
+  .box::after { content: ""; position: absolute; inset: -5px; }
+  .box.active { background: #ffe066; box-shadow: 0 0 0 4px var(--su-blue); z-index: 2; }
+  .box.ok, .box.bad { background: transparent; color: transparent; border-width: 3px; cursor: default; }
+  .box.ok { border-color: var(--su-ok); }
+  .box.bad { border-color: var(--su-bad); }
+  .box.flash { background: var(--su-bad); }
+  .su-debug .box:not(.ok):not(.bad) { opacity: .4; }
+  .side { width: 268px; flex: none; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .side .su-btn { width: 100%; text-align: left; }
+  .term { font-size: 24px; font-weight: 700; color: var(--su-warn); }
+  .row { display: flex; gap: 8px; }
+  .row .su-input { flex: 1; min-width: 0; }
+  .row .su-btn { width: auto; }
+  .missed { font-size: 17px; color: var(--su-muted); }
+</style>
+</head>
+<body>
+<div class="su-quiz">
+  <div class="su-top"><h1 class="su-title" id="title"></h1><span class="su-progress" id="progress"></span></div>
+  <div class="main">
+    <div class="area" id="area"><div class="stage" id="stage"><img id="img" alt=""></div></div>
+    <div class="side" id="side"></div>
+  </div>
+</div>
+
+<script type="application/json" id="su-data">
+{
+  "title": "Zelle beschriften",
+  "image": "example-zelle.svg",
+  "mode": "pick",
+  "choices": 4,
+  "boxes": [
+    { "x": 0.0375, "y": 0.125, "w": 0.25, "h": 0.0786, "answer": "Zellmembran", "stat": "su-zelle" },
+    { "x": 0.7125, "y": 0.125, "w": 0.25, "h": 0.0786, "answer": "Zellkern", "variants": ["Nucleus", "Kern"], "stat": "su-kern" },
+    { "x": 0.0375, "y": 0.7679, "w": 0.25, "h": 0.0786, "answer": "Mitochondrium", "variants": ["Mitochondrien"], "stat": "su-zelle" },
+    { "x": 0.7125, "y": 0.7679, "w": 0.25, "h": 0.0786, "answer": "Ribosomen", "variants": ["Ribosom"], "stat": "su-zelle" }
+  ],
+  "distractors": ["Chloroplast", "Zellwand", "Vakuole"]
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  const D = SU.data();
+  const mode = D.mode || "pick";
+  const $ = (id) => document.getElementById(id);
+  const img = $("img"), stage = $("stage"), area = $("area"), side = $("side");
+  const boxes = D.boxes.map((b, i) => Object.assign({}, b, { i, answers: [b.answer].concat(b.variants || []), state: "open", el: null, options: null }));
+  const order = SU.shuffle(boxes.map((b) => b.i));
+  let W = D.width || 0, H = D.height || 0;
+  let active = null, moves = 0, findAt = 0, busy = false, finished = false;
+
+  SU.total(boxes.length);
+  $("title").textContent = D.title || "";
+
+  for (const b of boxes) {
+    b.el = SU.el("div", { class: "box", "data-i": b.i, text: "?", style: { left: b.x * 100 + "%", top: b.y * 100 + "%", width: b.w * 100 + "%", height: b.h * 100 + "%" }, onclick: () => tapBox(b) });
+    stage.appendChild(b.el);
+  }
+
+  function fit() {
+    if (!W || !H) return;
+    const s = Math.min(area.clientWidth / W, area.clientHeight / H);
+    stage.style.width = Math.floor(W * s) + "px";
+    stage.style.height = Math.floor(H * s) + "px";
+  }
+  img.addEventListener("load", () => { W = W || img.naturalWidth; H = H || img.naturalHeight; fit(); });
+  img.src = D.image;
+  // The frame may get its size only after the image loaded: fit whenever the area changes.
+  new ResizeObserver(fit).observe(area);
+
+  const open = () => boxes.filter((b) => b.state === "open");
+  const sameAnswer = (a, b) => SU.norm(a.answer) === SU.norm(b.answer);
+
+  function progress() {
+    const done = boxes.length - open().length;
+    $("progress").textContent = done + " / " + boxes.length;
+  }
+
+  function reveal(b, ok) {
+    b.state = ok ? "ok" : "bad";
+    b.el.className = "box " + b.state;
+    b.el.textContent = "";
+    SU.item(b.stat, ok, b.i);
+    progress();
+  }
+
+  function feedback(text, ok) {
+    return SU.el("p", { class: "su-feedback " + (ok ? "su-good" : "su-wrong"), id: "fb", text });
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    const missed = boxes.filter((b) => b.state === "bad").map((b) => b.answer);
+    const right = boxes.length - missed.length;
+    side.replaceChildren(
+      SU.el("p", { class: "su-end", text: "Fertig: " + right + " / " + boxes.length + " richtig" }),
+      missed.length ? SU.el("p", { class: "missed", text: "Nochmal ansehen: " + missed.join(", ") }) : SU.el("p", { class: "missed", text: "Alles richtig." }),
+    );
+    SU.done();
+  }
+
+  // ---- pick / type: tap a box, then name it ----
+  function choose(b) {
+    if (b.state !== "open") return;
+    moves++;
+    if (active) active.el.classList.remove("active");
+    active = b;
+    b.el.classList.add("active");
+    side.replaceChildren(SU.el("p", { class: "su-prompt", text: mode === "type" ? "Was steht im blau markierten Kasten?" : "Was gehört in den blau markierten Kasten?" }));
+    if (mode === "type") {
+      const input = SU.el("input", { class: "su-input", id: "answer", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "Begriff" });
+      const go = SU.el("button", { class: "su-btn su-primary", id: "check", text: "OK", onclick: () => answer(b, input.value) });
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") answer(b, input.value); });
+      side.appendChild(SU.el("div", { class: "row" }, [input, go]));
+      if (!SU.fast) input.focus();
+    } else {
+      b.options = b.options || pickOptions(b);
+      for (const o of b.options) side.appendChild(SU.el("button", { class: "su-btn", "data-answer": o, text: o, onclick: () => answer(b, o) }));
+    }
+  }
+
+  function pickOptions(b) {
+    const seen = new Set([SU.norm(b.answer)]);
+    const pool = [];
+    for (const o of boxes.map((x) => x.answer).concat(D.distractors || [])) {
+      const k = SU.norm(o);
+      if (!seen.has(k)) { seen.add(k); pool.push(o); }
+    }
+    return SU.shuffle([b.answer].concat(SU.shuffle(pool).slice(0, Math.max(1, (D.choices || 4) - 1))));
+  }
+
+  function answer(b, given) {
+    if (b !== active || b.state !== "open") return;
+    if (mode === "type" && !String(given).trim()) return;
+    const ok = SU.matches(given, b.answers);
+    b.el.classList.remove("active");
+    active = null;
+    reveal(b, ok);
+    for (const btn of side.querySelectorAll("button")) {
+      btn.disabled = true;
+      if (btn.dataset.answer === b.answer) btn.classList.add("su-ok");
+      else if (btn.dataset.answer === given) btn.classList.add("su-bad");
+    }
+    side.appendChild(feedback(ok ? "Richtig: " + b.answer : "Falsch. Richtig: " + b.answer, ok));
+    const ticket = ++moves;
+    SU.wait(ok ? 700 : 1600).then(() => {
+      if (ticket !== moves) return;
+      const next = order.map((i) => boxes[i]).find((x) => x.state === "open");
+      next ? choose(next) : finish();
+    });
+  }
+
+  // ---- find: a term is shown, tap its box ----
+  function prompt() {
+    while (findAt < order.length && boxes[order[findAt]].state !== "open") findAt++;
+    if (findAt >= order.length) return finish();
+    side.replaceChildren(
+      SU.el("p", { class: "su-prompt", text: "Tippe auf den Kasten von" }),
+      SU.el("p", { class: "term", id: "term", text: boxes[order[findAt]].answer }),
+    );
+  }
+
+  function find(b) {
+    if (busy || b.state !== "open" || findAt >= order.length) return;
+    const target = boxes[order[findAt]];
+    const ok = sameAnswer(b, target);
+    if (ok) {
+      // Two boxes with the same term: the tapped one counts for this prompt.
+      const j = order.indexOf(b.i, findAt);
+      order[j] = order[findAt];
+      order[findAt] = b.i;
+      reveal(b, true);
+    } else {
+      b.el.classList.add("flash");
+      SU.wait(500).then(() => b.el.classList.remove("flash"));
+      reveal(target, false);
+    }
+    side.appendChild(feedback(ok ? "Richtig." : "Falsch: das war " + b.answer + ".", ok));
+    findAt++;
+    // No taps while the feedback shows: the next term is not on screen yet.
+    busy = true;
+    SU.wait(ok ? 600 : 1500).then(() => { busy = false; prompt(); });
+  }
+
+  function tapBox(b) {
+    if (mode === "find") find(b);
+    else choose(b);
+  }
+
+  progress();
+  if (mode === "find") prompt();
+  else choose(boxes[order[0]]);
+
+  SU.onSelfTest(async () => {
+    if (mode === "find") {
+      while (open().length) {
+        await SU.tap(boxes[order[findAt]].el);
+        await SU.wait(0);
+      }
+      return;
+    }
+    for (const b of boxes) {
+      if (b.state !== "open") continue; // answered by hand before the self-test
+      await SU.tap(b.el);
+      if (mode === "type") {
+        await SU.type("#answer", b.answer);
+        await SU.tap("#check");
+      } else {
+        const btn = Array.from(side.querySelectorAll("button")).find((x) => x.dataset.answer === b.answer);
+        await SU.tap(btn);
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

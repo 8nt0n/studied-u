@@ -1,0 +1,15 @@
+{
+ "stat": {
+  "id": "eval1",
+  "text": "Kann die Funktionsweise, Vor- und Nachteile von RAID 1 (Spiegelung) beschreiben",
+  "kind": "begriff",
+  "tier": "core"
+ },
+ "source": {
+  "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+  "headingPath": [
+   "3.1.4 Raidlevel"
+  ],
+  "text": "**RAID 1 (Spiegelung)**"
+ }
+}

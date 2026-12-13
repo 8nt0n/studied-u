@@ -1,0 +1,10 @@
+{
+  "id": "studied-u",
+  "name": "Studied.u",
+  "version": "1.0.0",
+  "minAppVersion": "1.11.4",
+  "description": "Turn your notes into daily study sessions: learning goals, FSRS spaced repetition, AI-written practice tasks, exam prep and quiz packs.",
+  "author": "8nt0n",
+  "authorUrl": "https://github.com/8nt0n",
+  "isDesktopOnly": false
+}

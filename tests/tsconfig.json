@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "svelte",
+      "node"
+    ]
+  },
+  "include": [
+    "./**/*.ts",
+    "../vitest.config.ts",
+    "../src/**/*.ts",
+    "../scripts/**/*.ts"
+  ]
+}

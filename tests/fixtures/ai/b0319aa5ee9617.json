@@ -1,0 +1,318 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+    "body": {
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou write practice tasks for a German high-school student (Oberstufe, Abitur). Each task trains \"atomic stats\": small learning goals from the student's own notes (\"Kann … erklären\", \"Weiß, dass …\"). You get the stats with the note block they come from.\n\nWrite the requested number of tasks per stat at the requested levels. All task text in German, du-form, short and exam-like. Use only facts from the source block or basic, uncontroversial school knowledge that the stat clearly requires; never invent numbers, names or details the block does not support.\nIf the source block of a stat lacks what its tasks need (e.g. it only announces a list that is not there), write no tasks for that stat and still write the tasks for all the other stats. Decline only when no stat can get a task.\n\nLevels:\n- 0 = recognize / warm-up: \"mc\" (single answer, 3–4 options), \"match\" (3–5 pairs) or an easy \"cloze\".\n- 1 = recall: \"cloze\", \"order\" (only for real sequences/processes, 3–7 steps), \"numeric\" (only for calculations), or a short \"short\" question asking to name/define.\n- 2 = apply / transfer: \"short\" (explain, justify, compare, apply to a new example), a scenario \"mc\", or a \"numeric\" calculation with a new example.\nPrefer varied types. A task may test several of the given stats when they belong together; list all of them in \"stats\".\n\nFields per type (all other fields null):\n- mc: question, options (2–5, distinct, similar length, plausible distractors; no \"alle\"/\"keine der genannten\"), correct (index list, exactly ONE index unless the question says \"Wähle alle richtigen\"), explanation (1 sentence why).\n- cloze: text with gaps written as {{0}}, {{1}} … (1–3 gaps, each marker exactly once, the answer must not appear elsewhere in the text), gaps (answer = 1–3 words; variants = other correct spellings/synonyms).\n- match: question (instruction), pairs (left term, right short definition; 3–5 pairs, all distinct).\n- order: question (instruction), steps in the CORRECT order.\n- numeric: question, answers (numbers; several = a set like all Nullstellen), tolerance (≥ 0), unit (or null).\n- short: question, rubric (2–4 key points a full answer must contain, each checkable), modelAnswer (2–4 sentences).\n\"seconds\" = realistic time to answer (10–240)."
+          }
+        ]
+      },
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Subject: Informatik Systeme LK\n\nSource blocks:\n[b1] (note: 3.1 RAID, heading: 3.1.4 Raidlevel)\n**RAID 1 (Spiegelung)**\n\n[b2] (note: 3.1 RAID, heading: 3.1.3 Parität)\n→ Reparieren durch Rückrechnen aus der Checksumme: 6 − 4 = 2 → der fehlende Wert ist **2**\n\nStats (write one task per listed level):\n[s1] Kann die Funktionsweise, Vor- und Nachteile von RAID 1 (Spiegelung) beschreiben (kind: begriff, tier: core, block: b1, levels: 0, 1, 2)\n[s2] Kann das Prinzip der Datenrekonstruktion mittels Paritätsinformationen und Checksummen erklären (kind: methode, tier: core, block: b2, levels: 0, 1, 2)"
+            }
+          ]
+        }
+      ],
+      "generationConfig": {
+        "responseMimeType": "application/json",
+        "responseJsonSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "cannot_answer"
+              ]
+            },
+            "result": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tasks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "mc",
+                              "cloze",
+                              "match",
+                              "order",
+                              "numeric",
+                              "short"
+                            ]
+                          },
+                          "level": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2
+                          },
+                          "stats": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "seconds": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 600
+                          },
+                          "question": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "options": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "correct": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "explanation": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "text": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "gaps": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "answer": {
+                                      "type": "string"
+                                    },
+                                    "variants": {
+                                      "anyOf": [
+                                        {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "answer",
+                                    "variants"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "pairs": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "left": {
+                                      "type": "string"
+                                    },
+                                    "right": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "left",
+                                    "right"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "steps": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "answers": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "number"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "tolerance": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "unit": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "rubric": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "modelAnswer": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "level",
+                          "stats",
+                          "seconds",
+                          "question",
+                          "options",
+                          "correct",
+                          "explanation",
+                          "text",
+                          "gaps",
+                          "pairs",
+                          "steps",
+                          "answers",
+                          "tolerance",
+                          "unit",
+                          "rubric",
+                          "modelAnswer"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "tasks"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "result",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\\"status\\\":\\\"ok\\\",\\\"result\\\":{\\\"tasks\\\":[{\\\"type\\\":\\\"mc\\\",\\\"level\\\":0,\\\"stats\\\":[\\\"s1\\\"],\\\"seconds\\\":30,\\\"question\\\":\\\"Was beschreibt die Funktionsweise von RAID 1 (Spiegelung) am besten?\\\",\\\"options\\\":[\\\"Alle Daten werden gleichmäßig aufgeteilt und ohne Redundanz auf mehrere Festplatten geschrieben.\\\",\\\"Sämtliche Daten werden identisch auf zwei oder mehr Festplatten gespiegelt.\\\",\\\"Daten werden zusammen mit Paritätsinformationen verteilt gespeichert, um Fehler zu korrigieren.\\\"],\\\"correct\\\":[1],\\\"explanation\\\":\\\"Bei RAID 1 werden alle Daten 1:1 auf mindestens zwei Festplatten gespiegelt.\\\",\\\"text\\\":null,\\\"gaps\\\":null,\\\"pairs\\\":null,\\\"steps\\\":null,\\\"answers\\\":null,\\\"tolerance\\\":null,\\\"unit\\\":null,\\\"rubric\\\":null,\\\"modelAnswer\\\":null},{\\\"type\\\":\\\"cloze\\\",\\\"level\\\":1,\\\"stats\\\":[\\\"s1\\\"],\\\"seconds\\\":45,\\\"question\\\":null,\\\"options\\\":null,\\\"correct\\\":null,\\\"explanation\\\":null,\\\"text\\\":\\\"Ein wesentlicher Vorteil von RAID 1 ist die hohe {{0}}, da bei Ausfall einer Festplatte alle Daten auf der Spiegelplatte vorhanden sind. Ein Nachteil ist jedoch der hohe {{1}} an Speicherkapazität.\\\",\\\"gaps\\\":[{\\\"answer\\\":\\\"Ausfallsicherheit\\\",\\\"variants\\\":[\\\"Datensicherheit\\\",\\\"Redundanz\\\"]},{\\\"answer\\\":\\\"Verlust\\\",\\\"variants\\\":[\\\"Aufwand\\\",\\\"Speicherbedarf\\\"]}],\\\"pairs\\\":null,\\\"steps\\\":null,\\\"answers\\\":null,\\\"tolerance\\\":null,\\\"unit\\\":null,\\\"rubric\\\":null,\\\"modelAnswer\\\":null},{\\\"type\\\":\\\"short\\\",\\\"level\\\":2,\\\"stats\\\":[\\\"s1\\\"],\\\"seconds\\\":120,\\\"question\\\":\\\"Ein Unternehmen sucht nach einer Speicherlösung mit hoher Ausfallsicherheit. Erkläre die Eignung von RAID 1 für diesen Fall und begründe einen wesentlichen Nachteil bezüglich des Speicherbedarfs.\\\",\\\"options\\\":null,\\\"correct\\\":null,\\\"explanation\\\":null,\\\"text\\\":null,\\\"gaps\\\":null,\\\"pairs\\\":null,\\\"steps\\\":null,\\\"answers\\\":null,\\\"tolerance\\\":null,\\\"unit\\\":null,\\\"rubric\\\":[\\\"Erklärung, dass RAID 1 Daten 1:1 spiegelt und somit beim Ausfall einer Platte kein Datenverlust entsteht.\\\",\\\"Nennung des Nachteils: 50 % der Speicherkapazität gehen durch die doppelte Haltung verloren.\\\"],\\\"modelAnswer\\\":\\\"RAID 1 ist ideal geeignet, da alle Daten vollständig auf eine zweite Festplatte gespiegelt werden. Fällt eine Platte aus, läuft das System ohne Datenverlust weiter. Der wesentliche Nachteil ist, dass die Hälfte der gesamten Speicherkapazität für die Redundanz verbraucht wird. \\\"},{\\\"type\\\":\\\"mc\\\",\\\"level\\\":0,\\\"stats\\\":[\\\"s2\\\"],\\\"seconds\\\":30,\\\"question\\\":\\\"Wie werden fehlende Daten mithilfe einer Checksumme rekonstruiert?\\\",\\\"options\\\":[\\\"Der fehlende Wert wird durch Rückrechnen aus der Checksumme und den verbleibenden Daten ermittelt.\\\",\\\"Der fehlende Wert wird aus einer Sicherheitskopie auf einer externen Festplatte importiert.\\\",\\\"Die Checksumme wird gelöscht und aus den verbliebenen Werten neu berechnet.\\\"],\\\"correct\\\":[0],\\\"explanation\\\":\\\"Eine Checksumme erlaubt das mathematische Rückrechnen eines einzelnen fehlenden Datenwerts.\\\",\\\"text\\\":null,\\\"gaps\\\":null,\\\"pairs\\\":null,\\\"steps\\\":null,\\\"answers\\\":null,\\\"tolerance\\\":null,\\\"unit\\\":null,\\\"rubric\\\":null,\\\"modelAnswer\\\":null},{\\\"type\\\":\\\"numeric\\\",\\\"level\\\":1,\\\"stats\\\":[\\\"s2\\\"],\\\"seconds\\\":45,\\\"question\\\":\\\"Ein Datenwert ging verloren. Die Checksumme beträgt 6 und der verbliebene Datenwert ist 4. Berechne den fehlenden Wert durch Rückrechnen aus der Checksumme.\\\",\\\"options\\\":null,\\\"correct\\\":null,\\\"explanation\\\":null,\\\"text\\\":null,\\\"gaps\\\":null,\\\"pairs\\\":null,\\\"steps\\\":null,\\\"answers\\\":[2],\\\"tolerance\\\":0,\\\"unit\\\":null,\\\"rubric\\\":null,\\\"modelAnswer\\\":null},{\\\"type\\\":\\\"numeric\\\",\\\"level\\\":2,\\\"stats\\\":[\\\"s2\\\"],\\\"seconds\\\":60,\\\"question\\\":\\\"Drei Speichersektoren ergeben zusammen die Checksumme 15. Nach einem Festplattensektor-Fehler sind nur noch zwei Werte (5 und 3) sowie die Checksumme 15 vorhanden. Welcher Wert stand im defekten Sektor?\\\",\\\"options\\\":null,\\\"correct\\\":null,\\\"explanation\\\":null,\\\"text\\\":null,\\\"gaps\\\":null,\\\"pairs\\\":null,\\\"steps\\\":null,\\\"answers\\\":[7],\\\"tolerance\\\":0,\\\"unit\\\":null,\\\"rubric\\\":null,\\\"modelAnswer\\\":null}]},\\\"reason\\\":null}\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 809,\n    \"candidatesTokenCount\": 975,\n    \"totalTokenCount\": 4785,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 809\n      }\n    ],\n    \"thoughtsTokenCount\": 3001,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.6-flash\",\n  \"responseId\": \"KnHeapSHJsKmxN8Pvbu3-AM\"\n}\n"
+  }
+}

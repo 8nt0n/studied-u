@@ -1,0 +1,95 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou grade a short answer of a German high-school student. Be brief."
+        },
+        {
+          "role": "user",
+          "content": "Question: Was ist ein Primärschlüssel in einer relationalen Datenbank?\nRubric: eindeutig identifizierend (1 Punkt), nicht leer/NULL (1 Punkt).\nStudent answer: Ein Attribut, das jeden Datensatz eindeutig identifiziert.\nGive a score from 0 to 2 and one sentence of feedback in German."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "score": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 2
+                        },
+                        "feedback": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "score",
+                        "feedback"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"d582aedd-9783-4126-bcae-82dcf1ade376\",\"object\":\"chat.completion\",\"created\":1793392086,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_6vICcWBKnw926W8aQWYh4646\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"score\\\": 1, \\\"feedback\\\": \\\"Die eindeutige Identifikation ist korrekt genannt, aber die Bedingung, dass ein Primärschlüssel nicht NULL/leer sein darf, fehlt.\\\"}, \\\"reason\\\": null}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":539,\"completion_tokens\":109,\"total_tokens\":648,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":539},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

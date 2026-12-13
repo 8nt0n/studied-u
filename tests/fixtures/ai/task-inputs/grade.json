@@ -1,0 +1,12 @@
+{
+ "payload": {
+  "question": "Erkläre, wie RAID 5 Ausfallsicherheit erreicht, und nenne die Mindestanzahl an Festplatten.",
+  "rubric": [
+   "Daten und Paritätsinformationen werden über alle Platten verteilt",
+   "Fällt eine Platte aus, wird ihr Inhalt aus den übrigen Daten und der Parität rekonstruiert",
+   "Mindestens 3 Festplatten"
+  ],
+  "modelAnswer": "RAID 5 verteilt Datenblöcke und Paritätsblöcke über alle Platten. Fällt eine Platte aus, lassen sich ihre Daten per XOR aus den restlichen Blöcken berechnen. Es braucht mindestens drei Platten."
+ },
+ "answer": "Bei RAID 5 werden die Daten auf mehrere Platten verteilt und es gibt Paritätsinformationen. Wenn eine Platte kaputt geht, kann man die Daten wiederherstellen. Man braucht mindestens 2 Platten."
+}

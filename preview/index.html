@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studied.u preview</title>
+    <link rel="stylesheet" href="entry.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000000;
+      }
+      /* --frame: grey letterbox + magenta stage outline, to see the scaling at a glance */
+      body.su-debug-frame [data-su-canvas] {
+        background: #3a3a3a !important;
+      }
+      body.su-debug-frame [data-su-stage] {
+        outline: 2px solid #ff00ff !important;
+        outline-offset: -2px;
+      }
+      #app {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="entry.js"></script>
+  </body>
+</html>

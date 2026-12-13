@@ -1,0 +1,132 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou clean up a list of \"atomic stats\" (small learning goals) that were proposed for one note of a German high-school student. The list is too long and too much of it is marked core. Return a shorter list.\n\nThe student's Daily session reviews core stats only, for 18 months, so every core stat is a daily cost. Detail stats are only used when preparing for an exam, so a detail stat costs nothing day to day.\n\nYou get: the note's name, existing stats (already accepted, do not repeat them), the limits for this note, and the proposed stats [p1], [p2], … with kind, tier, the block they came from, and the flashcards that test them.\n\nRules:\n1. Merge an idea with its own pitfall, limit, formula or property when they are one thing to learn: \"RAID 0 als Striping erklären\" + \"Weiß, dass RAID 0 keine Redundanz bietet\" become one stat about RAID 0. Several stats about the same model, method or term (its structure, steps, rules, its main role) are normally one stat; a second stat stays only for its pros and cons or for a comparison the note teaches as such. A formula joins the idea it belongs to, not the formula of another idea. Do the same for the parts of one definition and for members of one list that were split apart.\n2. A merged stat must still name what it absorbed, so a test question can come from it: write \"Kann RAID 1 als Spiegelung erklären und nennen, warum es nicht vor Viren schützt\", not \"Kann RAID 1 erklären\". A pitfall (⚠️, \"Achtung\", \"aber nicht\") must never disappear; it stays named in a merged stat or stays a stat of its own.\n3. A stat that a stronger stat already covers goes into that stat's \"from\" without new wording, also when it says the same thing in other words.\n4. Never merge different concepts just to reach the limit. Two terms that are each worth a test question stay two stats. A stat that only repeats an exercise or a question of the worksheet is dropped if nothing else needs it: leave its id out.\n5. Every other proposed id must appear in the \"from\" of exactly one stat. \"anchor\" is the id from \"from\" whose block best states the concept (a definition or explanation, not an example).\n6. Text: German, one sentence, under 20 words, starting with \"Kann\" or \"Weiß, dass\". Self-contained; name the concept, do not write the answer. No colon lists. Keep a proposed text unchanged if it is not merged.\n7. Tier: core = one of the few ideas from which the student could rebuild the note: a central term, the main model, the main mechanism, something a flashcard asks for. Detail = single properties, lists, comparisons of things already known, formulas and numbers for one case, side remarks. If a note teaches several models, methods or terms of equal rank side by side, each of them gets its core stat before anything else does, as far as the limit allows; an introduction or motivation is not one of them. Respect the core limit: most stats of a note are detail.\n8. Put the stats in order of importance, most important first."
+        },
+        {
+          "role": "user",
+          "content": "Note: Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md\nSubject: Informatik Systeme LK\n\nExisting stats:\n(none)\n\nLimits: about 11 stats in total (16 proposed), at most 4 of them core.\n\nProposed stats:\n[p1] (core, begriff) Kann RAID als logischen Verbund unabhängiger Festplatten zu einem Laufwerk erklären\n  block: 3.1.1 Definition: **RAID = Redundant Array of Independent Discs** Ein logischer Verbund hardwareseitig unabhängiger Festplatten zu einem logischen Laufwerk/Volumen. → stellt sic…\n  flashcard: Wofür steht RAID, und was ist das Grundprinzip?\n[p2] (core, fakt) Weiß, dass RAID dem Ziel der Hochverfügbarkeit dient\n  block: 3.1.1 Definition: **RAID = Redundant Array of Independent Discs** Ein logischer Verbund hardwareseitig unabhängiger Festplatten zu einem logischen Laufwerk/Volumen. → stellt sic…\n  flashcard: Wofür steht RAID, und was ist das Grundprinzip?\n[p3] (core, begriff) Kann die universellen Probleme der Datenspeicherung nennen\n  block: 3.1.2 Universelle Probleme: Ausfallsicherheit, Performance, Laufwerksgröße, Kosten, Wartungsarbeit, Flexibilität – stehen seit den späten 80ern bis heute für jedes Rechenzentrum und jeden…\n[p4] (core, zusammenhang) Kann die Grundidee von RAID mit preiswerten Standardfestplatten erklären\n  block: 3.1.2 Universelle Probleme: [!box-yellow] 💡 RAID ist so einfach und preiswert, dass man es mit privaten Mitteln schon realisieren kann. Die Idee: preiswerte, handelsübliche Festplatten s…\n[p5] (core, zusammenhang) Kann die Rekonstruktion fehlender Daten aus einer Paritätsplatte erklären\n  block: 3.1.3 Parität: → Reparieren durch Rückrechnen aus der Checksumme: 6 − 4 = 2 → der fehlende Wert ist **2**\n  flashcard: Wie funktioniert die Fehlerkorrektur über eine Paritätsplatte im Prinzip?\n[p6] (detail, fakt) Weiß, dass der Verlust einer Speicherzelle zum Verlust eines ganzen Speicherblocks führt\n  block: 3.1.3 Parität: SSD-Platten sind mittlerweile zuverlässig, aber nicht unfehlbar. Eine Speicherzelle zu verlieren heißt, den ganzen Speicherblock (z. B. 64bit) zu verlieren. St…\n[p7] (core, zusammenhang) Kann die Eigenschaften von RAID 0 bezüglich Speed, Speicher und Kosten nennen\n  block: 3.1.4 Raidlevel: ✅ mind. 2 Festplatten, Daten aufgeteilt (Striping), **sehr schnell**, 100% Speicher nutzbar, günstig\n  flashcard: Was ist die Kernidee von RAID 0, und was ist sein größter Nachteil?\n[p8] (core, fakt) Weiß, dass RAID 0 keine Redundanz bietet\n  block: 3.1.4 Raidlevel: ❌ keine Sicherheit – fällt 1 Platte aus, ist alles weg\n  flashcard: Was ist die Kernidee von RAID 0, und was ist sein größter Nachteil?\n[p9] (core, begriff) Kann die Spiegelung als Prinzip von RAID 1 erklären\n  block: 3.1.4 Raidlevel: ✅ mind. 2 Festplatten, 1:1-Kopie, sehr sicher (1 Platte darf ausfallen)\n  flashcard: Was ist die Kernidee von RAID 1, und welche Falle gibt es dabei?\n[p10] (core, fakt) Weiß, dass RAID 1 Viren und Fehlbedienungen mitspiegelt\n  block: 3.1.4 Raidlevel: ⚠️ Virus oder falsches Löschen wird mitgespiegelt!\n  flashcard: Was ist die Kernidee von RAID 1, und welche Falle gibt es dabei?\n[p11] (core, zusammenhang) Kann RAID 5 als Kombination aus Striping und Parität erklären\n  block: 3.1.4 Raidlevel: ✅ mind. 3 Festplatten, Striping (schnell), Parität (Daten rekonstruierbar), 1 Platte darf ausfallen\n  flashcard: Wie kombiniert RAID 5 Geschwindigkeit und Sicherheit?\n[p12] (core, formel) Kann die Speicherausnutzung von RAID 5 bei n Platten bestimmen\n  block: 3.1.4 Raidlevel: Speicher: bei 3 Platten → 2/3 nutzbar; je mehr Platten, desto bessere Quote; identische Platten empfohlen\n[p13] (core, zusammenhang) Kann RAID 6 als doppelte Parität mit Toleranz für zwei Plattenausfälle beschreiben\n  block: 3.1.4 Raidlevel: ✅ mind. 4 Festplatten, 2 Platten dürfen ausfallen\n  flashcard: Was unterscheidet RAID 6 von RAID 5?\n[p14] (core, formel) Kann die Speicherausnutzung von RAID 6 bei n Platten bestimmen\n  block: 3.1.4 Raidlevel: Speicher: n−2 Platten nutzbar (bei 4 Platten → 50%), mehr Platten → bessere Ausnutzung, sehr hohe Sicherheit\n[p15] (core, zusammenhang) Kann RAID 10 als Kombination von Spiegelung und Striping erklären\n  block: 3.1.4 Raidlevel: Idee: Kombination aus RAID 1 + RAID 0 (Spiegelung + Striping)\n  flashcard: Woraus setzt sich RAID 10 zusammen, und wofür wird es typischerweise eingesetzt?\n[p16] (core, zusammenhang) Kann RAID 0, 1, 5, 6 und 10 nach Speed, Sicherheit, Speicher und Kosten vergleichen\n  block: 3.1.4 Raidlevel: | RAID | Speed | Sicherheit | Speicher | Kosten | |---|---|---|---|---| | RAID 0 | ★★★★★ | ✗ | 100% | € | | RAID 1 | ★★ | ★★★★ | 50% | €€ | | RAID 5 | ★★★ | ★★…"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "stats": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "begriff",
+                                  "zusammenhang",
+                                  "ablauf",
+                                  "formel",
+                                  "methode",
+                                  "fakt"
+                                ]
+                              },
+                              "tier": {
+                                "type": "string",
+                                "enum": [
+                                  "core",
+                                  "detail"
+                                ]
+                              },
+                              "from": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "anchor": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "text",
+                              "kind",
+                              "tier",
+                              "from",
+                              "anchor"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "stats"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"8107fede-6db1-47c2-8efd-8301eed32458\",\"object\":\"chat.completion\",\"created\":1793395164,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_m5jlx1lSlMAEZ3gRe3yW5949\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"stats\\\": [{\\\"text\\\": \\\"Kann RAID als logischen Verbund unabhängiger Festplatten zu einem Laufwerk erklären und Hochverfügbarkeit als Ziel nennen\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p1\\\", \\\"p2\\\"], \\\"anchor\\\": \\\"p1\\\"}, {\\\"text\\\": \\\"Kann die Grundidee von RAID mit preiswerten Standardfestplatten erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p4\\\"], \\\"anchor\\\": \\\"p4\\\"}, {\\\"text\\\": \\\"Kann die universellen Probleme der Datenspeicherung nennen\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p3\\\"], \\\"anchor\\\": \\\"p3\\\"}, {\\\"text\\\": \\\"Kann die Rekonstruktion fehlender Daten aus einer Paritätsplatte erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p5\\\"], \\\"anchor\\\": \\\"p5\\\"}, {\\\"text\\\": \\\"Weiß, dass der Verlust einer Speicherzelle den ganzen Speicherblock kostet\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p6\\\"], \\\"anchor\\\": \\\"p6\\\"}, {\\\"text\\\": \\\"Kann RAID 0 als Striping mit Speed, voller Speichernutzung, geringen Kosten und ohne Redundanz erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p7\\\", \\\"p8\\\"], \\\"anchor\\\": \\\"p7\\\"}, {\\\"text\\\": \\\"Kann RAID 1 als Spiegelung erklären und nennen, dass Viren und Fehlbedienungen mitgespiegelt werden\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p9\\\", \\\"p10\\\"], \\\"anchor\\\": \\\"p9\\\"}, {\\\"text\\\": \\\"Kann RAID 5 als Kombination aus Striping und Parität mit Toleranz für eine Platte erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p11\\\", \\\"p12\\\"], \\\"anchor\\\": \\\"p11\\\"}, {\\\"text\\\": \\\"Kann RAID 6 als doppelte Parität mit Toleranz für zwei Plattenausfälle beschreiben und seine Speicherausnutzung bestimmen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p13\\\", \\\"p14\\\"], \\\"anchor\\\": \\\"p13\\\"}, {\\\"text\\\": \\\"Kann RAID 10 als Kombination von Spiegelung und Striping erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p15\\\"], \\\"anchor\\\": \\\"p15\\\"}, {\\\"text\\\": \\\"Kann RAID 0, 1, 5, 6 und 10 nach Speed, Sicherheit, Speicher und Kosten vergleichen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p16\\\"], \\\"anchor\\\": \\\"p16\\\"}]}, \\\"reason\\\": null}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":2779,\"completion_tokens\":730,\"total_tokens\":3509,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":1755},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

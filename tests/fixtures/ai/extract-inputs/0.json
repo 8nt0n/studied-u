@@ -1,0 +1,1206 @@
+{
+ "input": {
+  "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+  "subject": "Informatik Systeme LK",
+  "area": null,
+  "blocks": [
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 3,
+    "endLine": 3,
+    "text": "**Heftermitschriften zu dieser Woche:** [[💻 Software-Engineering]]",
+    "hash": "51afa65d97ace8",
+    "headingPath": [],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 6,
+    "endLine": 7,
+    "text": "[!box-yellow] 💡 Quote\nWasserfall kommt mit fast schon 70% in der Prüfung ran, Wichtig: Fähigkeit die richtige diagrammform in der Prüfung zu erkennen",
+    "hash": "75d737bbac5fe4",
+    "headingPath": [],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 13,
+    "endLine": 13,
+    "text": "Zeichnen von Hand bei Diagrammen ist komplett okay",
+    "hash": "c4382a99b10f3a",
+    "headingPath": [
+     "Cheatsheet Diagramme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 18,
+    "endLine": 18,
+    "text": "Schau dir das Video [Software Engineering](https://www.youtube.com/watch?v=r4u_6OPHiMo&list=PLNmsVeXQZj7qNMn6zimfu4JPUklG-4Uu4) an. Verschaffe dir einen Überblick.",
+    "hash": "efb59263b564c1",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 24,
+    "endLine": 24,
+    "text": "Software ist normalerweise so groß, das man nicht alles planen kann -> Arbeiten in DLC's / patches -> Zyklen",
+    "hash": "98c5445d723278",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.1 (Pflicht):",
+     "Warum Darstellung als Kreislauf? Ist man nicht nach dem Testen fertig?"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 26,
+    "endLine": 28,
+    "text": "[!box-red] ### :warning_3d: Qualität ist Wichtig\n0,01% Fehlerquote = 584 Flugzeugabstürze pro Jahr\n**Quelle:** Video",
+    "hash": "d0df149d31870d",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.1 (Pflicht):",
+     "Warum Darstellung als Kreislauf? Ist man nicht nach dem Testen fertig?"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 30,
+    "endLine": 34,
+    "text": "Bearbeite den Abschnitt 1 im Quellen-Dokument Einführung `SoftwareEngeneering.pdf.`\nNotiere dir zentralen Begriffe Software, Menware und Orgware in deinen Unterlagen und\ndefiniere sie kurz mit eigenen Worten. Analysiere die Besonderheiten von Software im\nVergleich zu physischen Gütern und halte 3 Kernmerkmale schriftlich fest. (Zeitaufwand:\nca. 20 Min.)",
+    "hash": "1939dc000177d4",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 39,
+    "endLine": 40,
+    "text": "Notiere dir zentralen Begriffe Software, Menware und Orgware in deinen Unterlagen und\ndefiniere sie kurz mit eigenen Worten.",
+    "hash": "35b637f675356c",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 a) Zentrale Begriffe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 42,
+    "endLine": 43,
+    "text": "**Hardware:**\nGesamtheit aller physischen bzw. technischen Funktionseinheiten eines Computersystems.",
+    "hash": "c740a372d446d7",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 a) Zentrale Begriffe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 45,
+    "endLine": 46,
+    "text": "**Software:**\nGesamtheit aller Programme und Daten eines Computersystems.",
+    "hash": "961d80f4e48c8e",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 a) Zentrale Begriffe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 48,
+    "endLine": 48,
+    "text": "**Menware:** Damit sind alle Menschen gemeint, die mit einem Computersystem zu tun haben, also diejenigen, die es entwickeln, warten und betreuen, und diejenigen, die es benutzen.",
+    "hash": "408065a58e6b3f",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 a) Zentrale Begriffe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 50,
+    "endLine": 50,
+    "text": "**Orgware:** Die organisatorischen Einheiten und Regelungen in einem Betrieb (z. B. Abteilungen, Abläufe, Zuständigkeiten), die dafür sorgen, dass ein Computersystem reibungslos funktioniert.",
+    "hash": "a9667483b3ba83",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 a) Zentrale Begriffe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 53,
+    "endLine": 53,
+    "text": "Analysiere die Besonderheiten von Software im Vergleich zu physischen Gütern und halte 3 Kernmerkmale schriftlich fest.",
+    "hash": "07e99e8f6048fb",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 57,
+    "endLine": 57,
+    "text": "**Quelle:** `SoftwareEngeneering.pdf - Seite 19` (Hinweis: Der Textabschnitt ist im Quellendokument durch weiße Schriftfarbe auf weißem Grund ausgeblendet, ich konnte ihn nur durch puren Zufall/Glück über die Volltextsuche mit `CTRL+F` finden und er ist für normale Leser oder leute die die pdf ausdrucken als Quelle komplett unzugänglich).",
+    "hash": "e9fc5a26030f56",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 59,
+    "endLine": 61,
+    "text": "© Paul Hoffmann, Jakob Mehler\nSoftware ist die strukturierte Abfolge von Befehlen, die eine Bedienung des PC durch den Nutzer zur Lösung von Aufgaben ermöglicht. (System-, Anwendungs-, Netzwerk-, Eckwicklungssoftware), auch Einteilung nach z.B. Vertriebs- und Lizenzverfahren\n**Eigenschaften von Software:**",
+    "hash": "1ac135308f6d08",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 62,
+    "endLine": 62,
+    "text": "Immateriell",
+    "hash": "524eb6f157b51e",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 63,
+    "endLine": 63,
+    "text": "Kopie- und Original sind gleich",
+    "hash": "bb0e81eaf6687f",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 64,
+    "endLine": 64,
+    "text": "Software-Fehler entstehen nicht durch die Benutzung, darum kündigen sie sich nicht an",
+    "hash": "058be9f59ae7ec",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 65,
+    "endLine": 67,
+    "text": "Die Korrektheit der Funktionalität ist durch Test nicht nachweisbar\nIngenieurswissenschaft, deren Inhalt darin besteht, Gesetzmäßigkeiten in Vorgehensmodellen bei\nder Softwareentwicklung zu beschreiben.",
+    "hash": "2ca2086e06c47c",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 71,
+    "endLine": 73,
+    "text": "[!wikipedia] Softwarealterung\nDie Softwarealterung ist für Software das Pendant zur Materialermüdung. Im Gegensatz zur allgemeinen Meinung unterliegt auch Software einer besonderen Art von Alterung. Sie hat keinen Verschleiß und auch keine Abnutzung, da sie nur aus digitalen Daten besteht, aber sie hat trotzdem nur eine begrenzte Lebenserwartung. <br>\n[Wikipedia - Softwarealterung](https://de.wikipedia.org/wiki/Softwarealterung)",
+    "hash": "c96a806d8b721e",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 76,
+    "endLine": 76,
+    "text": "Umformuliert aus `SoftwareEngeneering.pdf - Seite 19` um die Punkte aus `12 Software-Engineering UML W1.pdf - Seite 1 - \"Typische Produkteigenschaften von Software\"` zu treffen",
+    "hash": "8db671fa026ceb",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern",
+     "**Kernmerkmale**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 77,
+    "endLine": 78,
+    "text": "**Verschleißfreiheit:** Fehler entstehen nicht durch Benutzung und kündigen sich daher nicht an (anders als Verschleiß bei physischen Gütern).\n`SoftwareEngeneering.pdf - Seite 19 \"Software-Fehler entstehen nicht durch die Benutzung\"`, [Wikipedia - Softwarealterung](https://de.wikipedia.org/wiki/Softwarealterung)",
+    "hash": "4958dc7eae5cb5",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern",
+     "**Kernmerkmale**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 79,
+    "endLine": 80,
+    "text": "**Immaterialität:** Software ist immateriell, also nicht greifbar. Deshalb sind Kopie und Original identisch.\n`SoftwareEngeneering.pdf - Seite 19 \"Kopie- und Original sind Gleich\"`",
+    "hash": "a45e6fb077c533",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern",
+     "**Kernmerkmale**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 81,
+    "endLine": 82,
+    "text": "**Testbarkeit: (Korrektheit nicht durch Tests beweisbar)** Bei Software ist die vollständige Korrektheit der Funktionalität durch Tests prinzipiell nicht nachweisbar, da die schiere Anzahl an Zuständen und Verzweigungen meist unüberschaubar groß ist.\n`SoftwareEngeneering.pdf - Seite 19 \"Korrektheit der Funktionalität ist durch Test nicht nachweisbar\"`",
+    "hash": "25e0d2bec3c68e",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 1.2 (Pflicht):",
+     "1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern",
+     "**Kernmerkmale**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 86,
+    "endLine": 89,
+    "text": "Analysiere die Abschnitte zu Vorgehensmodellen im Quell-Dokument.\nErstelle auf dieser Grundlage ein vollständiges Schema des Wasserfallmodells\n(Anforderung, Entwurf, Implementierung, Test, Einführung, Wartung) und dokumentiere\ndie Vor- und Nachteile in 3–4 Sätzen.",
+    "hash": "16dc3471021bbb",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 91,
+    "endLine": 91,
+    "text": "**Extrainfos (nicht gefordert aber in der pdf):**",
+    "hash": "823a5447bc7879",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 92,
+    "endLine": 92,
+    "text": "stammt aus dem Jahre 1970, auch als Phasenmodell bekannt",
+    "hash": "87ea3eb7098134",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 93,
+    "endLine": 93,
+    "text": "Phasen bauen als Kaskade aufeinander auf.",
+    "hash": "3f1626db1095fa",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 94,
+    "endLine": 94,
+    "text": "Rückspringe zur vorherigen Phase möglich aber: kein überspringen einzelner Phasen möglich",
+    "hash": "bfeb9a362469bf",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 95,
+    "endLine": 95,
+    "text": "-> Jede Phase muss komplett abgeschlossen sein bevor die nachfolgende Phase begonnen werden kann",
+    "hash": "4097e71aac62c4",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 96,
+    "endLine": 96,
+    "text": "Jede Phase liefert >=1 Dokument(e) -> Dokumentation",
+    "hash": "672e33186e1ec4",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 98,
+    "endLine": 99,
+    "text": "**Schema**\n![[Pasted image 20261012130210.png]]",
+    "hash": "739dd733f63713",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 101,
+    "endLine": 101,
+    "text": "**Vor und Nachteile (nicht gefordert, direkt aus der pdf)**",
+    "hash": "6c6a50ad6d8622",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "table",
+    "startLine": 103,
+    "endLine": 105,
+    "text": "| Vorteile | Nachteile |\n| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| • Dokumentation am Ende jeder Phase<br>• Kompatibel zu anderen Vorgehensmodellen<br>• Geeignet für den Einsatz bei Projekten mit klaren Anforderungen<br> | • Anforderungen werden früh eingefroren<br>• Unflexibel (nachträgliche Änderungen sind nicht eingeplant)<br>• Die Kosten- und Ressourceneinschätzung ist ungenau |",
+    "hash": "48613436841c43",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 107,
+    "endLine": 108,
+    "text": "Das Wasserfallmodell punktet mit einer strukturierten Dokumentation nach jeder Phase, guter Kompatibilität zu anderen Modellen und eignet sich ideal für Projekte mit klar definierten Anforderungen.\nNegativ fallen jedoch das frühe Einfrieren dieser Anforderungen sowie eine starre Unflexibilität, bei der nachträgliche Änderungen nicht vorgesehen sind auf. Zudem gestaltet sich die Kosten- und Ressourceneinschätzung in diesem Rahmen häufig ungenau.",
+    "hash": "a6d14d864934a1",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 112,
+    "endLine": 112,
+    "text": "Vergleiche das V-Modell mit dem Wasserfallmodell. Notiere Unterschiede in Aufbau und Anwendung. Finde Vor- und Nachteile heraus.",
+    "hash": "e69117ce00db5e",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 114,
+    "endLine": 114,
+    "text": "**V-Modell (1986)**",
+    "hash": "ec6843da4bb72d",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 115,
+    "endLine": 115,
+    "text": "Erweiterung des Wasserfallmodells, in dem aber keine strikten zeitlichen Abfolgen und keine Abnahmen am Ende der einzelnen Phasen vorhanden ist.",
+    "hash": "34100ec18e13d9",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 116,
+    "endLine": 116,
+    "text": "V-Modell XT == Entwicklungsstandard für IT-Systeme des Bundes.",
+    "hash": "d3a92c3dcc1ae6",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 117,
+    "endLine": 117,
+    "text": "Im Februar 2005 in der Version 1.2 vorgestellt.",
+    "hash": "8d6acb36d1de95",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 118,
+    "endLine": 118,
+    "text": "Aktivitäten, Produkte des Entwicklungs- und Planungsprozesses sind festgelegt",
+    "hash": "47034b86ff7967",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 119,
+    "endLine": 119,
+    "text": "Qualitätssicherung ist integriert. So werden die einzelnen Phasen",
+    "hash": "b3ce4d14e248d7",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 120,
+    "endLine": 120,
+    "text": "**<mark style=\"background: #fce7e7;\">verifiziert</mark>:** Wird ein korrektes Produkt entwickelt? und",
+    "hash": "8ece87edd13a17",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 121,
+    "endLine": 121,
+    "text": "**<mark style=\"background: #e7f3fb;\">validiert</mark>:** Wird das richtige Produkt entwickelt?",
+    "hash": "8cc0103804df06",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 123,
+    "endLine": 124,
+    "text": "![[Pasted image 20261011170819-chroma-2026-10-11T15-08-44-537Z.png]]\n<br> **Hilfe:** https://www.youtube.com/watch?v=kl9NNiZGigs",
+    "hash": "362bc570db5be2",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "table",
+    "startLine": 126,
+    "endLine": 128,
+    "text": "| Vorteile | Nachteile |\n| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |\n| • Das V-Modell ist standardisiert und dennoch flexibel<br>• Die Softwarequalität wird gewährleistet<br>• Kosten werden reduziert<br>• Die Kommunikation zwischen den einzelnen Mitarbeitern/Teams wird erhöht<br>• Auftraggeber und –nehmer haben eine gemeinsame Sprache | • Anfangs sind Abstimmungsprozesse notwendig |",
+    "hash": "07d53e8ecfb62c",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "table",
+    "startLine": 132,
+    "endLine": 135,
+    "text": "| Aspekt | **Wasserfallmodell** | V-Modell |\n| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Aufbau** | **Gemeinsamkeiten:**<br>• definierte Phasen<br>• Ziel, Software strukturiert zu entwickeln<br>• Anforderungen, Entwurf, Implementierung und Tests spielen eine wichtige Rolle<br><br>**Unterschiede:**<br>• Phasen folgen grundsätzlich nacheinander<br>• Tests finden nach der Implementierung statt.<br>• Testplanung und Qualitätssicherung erst am Ende | **Gemeinsamkeiten:**<br>• definierte Phasen<br>• Ziel, Software strukturiert zu entwickeln<br>• Anforderungen, Entwurf, Implementierung und Tests spielen eine wichtige Rolle<br><br>**Unterschiede:**<br>• Entwicklungsphasen (links) haben immer passenden Prüf-, Testphasen (rechts)<br>• Testplanung und Qualitätssicherung werden schon während der Entwicklung berücksichtigt |\n| **Anwendung** | • Geeignet für den Einsatz bei Projekten mit klaren Anforderungen | • gut für große Projekte<br>• bürokratisch bei kleinen und mittleren<br>• ohne CASE-Unterstützung kaum handhabbar<br>`Einführung_SoftwareEngineering.pdf - Seite 24` |",
+    "hash": "5190bec19dd9ce",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):",
+     "Aufgabe:"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 140,
+    "endLine": 143,
+    "text": "[!google] W-Modell\nnicht gefordert, erweitert das V-modell nochmal\n[geeks for geeks](https://www.geeksforgeeks.org/software-engineering/software-engineering-w-model/)\n[shiftasia](https://shiftasia.com/column/difference-between-v-model-and-w-model-in-software-testing/)",
+    "hash": "891b00342e30ee",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 2.2 (Pflicht):",
+     "Aufgabe:"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 146,
+    "endLine": 146,
+    "text": "Recherchiere das Spiralmodell nach Boehm und arbeite heraus, welche Rolle das Risikomanagement in jedem Durchlauf spielt.",
+    "hash": "ac4c926c97f122",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 148,
+    "endLine": 149,
+    "text": "![[Pasted image 20261012111743.png]]\n**Quellenmaterial:** [Video - Das Spiralmodell](https://www.youtube.com/watch?v=S8k6I7K7qJ0), `Einführung_SoftwareEngineering.pdf - Seite 6`, [Wikipedia - Spiralmodell](https://de.wikipedia.org/wiki/Spiralmodell), `Einführung_SoftwareEngineering.pdf - Seite 21-22 (als Beispielzyklen)`",
+    "hash": "36dcba48f79502",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 151,
+    "endLine": 156,
+    "text": "Im Spiralmodell beginnt der Lebenszyklus eines Projekts im Zentrum der Spirale und verläuft auf ihr nach außen hin.\nDie einzelnen Windungen sind in vier Sektoren aufgeteilt:\n• Festlegung von Zielen\n• Beurteilung von Alternativen, Risikoanalyse\n• Entwicklung und Test\n• Planung des nächsten Zyklus",
+    "hash": "286059a1ab5b02",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "table",
+    "startLine": 158,
+    "endLine": 160,
+    "text": "| **Vorteile** | **Nachteile** |\n| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |\n| • Frühzeitiges Erkennen von Risiken und Fehlern<br>• Lösungsalternativen<br>• Prototypbasiert<br>• Kontinuierliche Wartung und Erweiterung<br>• Iterativ und inkrementell | • Nicht geeignet für kurzzeitige, kleine Projekte |",
+    "hash": "fd9cf9299bc5f9",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 161,
+    "endLine": 164,
+    "text": "**Rolle des Risikomanagement in jedem Durchlauf:**\nDas Risikomanagement ist dafür da Alternativen zu Evaluieren und Risiken zu Erkennen, Abzuschätzen und zu Reduzieren. Das wird Beispielsweise durch Analysen, Simulationen oder Prototyping erreicht\nZuerst werden dabei Alternativen und Randbedingungen beachtet, dann Risiken bewerten, eine Strategie zur Risikobeseitigung (z. B. Prototyp oder Aufwandsschätzung) Erstellt und abschließend die Überprüfung und Entscheidung über den nächsten Zyklus getroffen.\n`Einführung_SoftwareEngineering.pdf - Seite 21-22` , `Einführung_SoftwareEngineering.pdf - Seite 6`",
+    "hash": "332ff9edb4537d",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.1 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 167,
+    "endLine": 167,
+    "text": "Erstelle eine grafische Gegenüberstellung zwischen dem klassischen Wasserfallmodell und einem agilen Ansatz (z. B. Scrum/XP).",
+    "hash": "ae02dfae2d407a",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.2 (Pflicht):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 170,
+    "endLine": 170,
+    "text": "[Wikipedia - Extreme Programming](https://de.wikipedia.org/wiki/Extreme_Programming), `Einführung_SoftwareEngineering.pdf - Seite 25` , [XP - Extreme Programming](https://www.youtube.com/watch?v=6o6QVDlfaCU)",
+    "hash": "5c2fc94632ae67",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.2 (Pflicht):",
+     "**Quellenmaterial:**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 172,
+    "endLine": 173,
+    "text": "XP -> eXtreme Programming\nBei XP findet die Entwicklung in kleinen Schritten statt. Dadurch werden Kommunikation und Tests besonders wichtig",
+    "hash": "58ea878895cad4",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.2 (Pflicht):",
+     "**Quellenmaterial:**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 175,
+    "endLine": 176,
+    "text": "[!wikipedia] Extreme Programming - Grundlagen\nDie Methode geht davon aus, dass der Kunde die Anforderungen an die zu erstellende [Software](https://de.wikipedia.org/wiki/Software \"Software\") zu Projektbeginn noch nicht komplett kennt und nicht hinreichend strukturieren kann, beziehungsweise dass ein mit der Realisierung betrautes Entwicklerteam nicht über alle Informationen verfügt, um eine verlässliche [Aufwandsschätzung](https://de.wikipedia.org/wiki/Aufwandssch%C3%A4tzung_\\(Softwaretechnik\\) \"Aufwandsschätzung (Softwaretechnik)\") über die notwendige Dauer bis zum Abschluss zu geben. Im Laufe eines Projektes ändern sich nicht selten Prioritäten und Gewichte. Zu Beginn geforderte Funktionen der Software werden möglicherweise in einer anderen Form benötigt oder im Laufe der Zeit sogar komplett hinfällig.",
+    "hash": "a88b921f5a814f",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.2 (Pflicht):",
+     "**Quellenmaterial:**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 180,
+    "endLine": 180,
+    "text": "-> Was ist test driven development?",
+    "hash": "a8a26d2bdc353c",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.2 (Pflicht):",
+     "**Quellenmaterial:**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 182,
+    "endLine": 185,
+    "text": "[!google] Test-driven development\n✨ **AI-Overview** <br><br>\nTest-driven development (TDD) is <mark style=\"background: #e7f3fb;\">a software design process where developers write automated tests for a feature _before_ writing the actual production code</mark>. <br> [Wikipedia](https://en.wikipedia.org/wiki/Test-driven_development), [martinfowler.com](https://martinfowler.com/bliki/TestDrivenDevelopment.html) <br><br>\n![[Pasted image 20261012121121.png]]",
+    "hash": "2d60a12f20c8b7",
+    "headingPath": [
+     "Auftrag 1",
+     "Auftrag 3.2 (Pflicht):",
+     "**Quellenmaterial:**"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 192,
+    "endLine": 192,
+    "text": "Abgabe: nach Absolvierung des kompletten Wochenplanes über itslearning, als Scan handschriftlich auf Papier gelöst",
+    "hash": "51231a9b820e6c",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 195,
+    "endLine": 195,
+    "text": "a) Definieren Sie die Begriffe Menware und Orgware in eigenen Worten. (2 BE)",
+    "hash": "564ffe80c0dd9a",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.1. Schichtenmodell der Informatik (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 197,
+    "endLine": 197,
+    "text": "**Menware:** Damit sind alle Menschen gemeint, die mit einem Computersystem zu tun haben, also diejenigen, die es entwickeln, warten und betreuen, und diejenigen, die es benutzen.",
+    "hash": "408065a58e6b3f",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.1. Schichtenmodell der Informatik (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 199,
+    "endLine": 199,
+    "text": "**Orgware:** Die organisatorischen Einheiten und Regelungen in einem Betrieb (z. B. Abteilungen, Abläufe, Zuständigkeiten), die dafür sorgen, dass ein Computersystem reibungslos funktioniert.",
+    "hash": "a9667483b3ba83",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.1. Schichtenmodell der Informatik (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 201,
+    "endLine": 201,
+    "text": "`Einführung_SoftwareEngeneering.pdf - Seite 1`",
+    "hash": "84d9b40dfc57b4",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.1. Schichtenmodell der Informatik (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 203,
+    "endLine": 203,
+    "text": "b) Ordnen Sie folgende Begriffe den 4 Schichten (Hardware, Software, Menware, Orgware) zu: Betriebssystem, Entwicklerteam, Server, Sicherheitsrichtlinie. (3 BE)",
+    "hash": "797936b0cf541c",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.1. Schichtenmodell der Informatik (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 205,
+    "endLine": 208,
+    "text": "**Software**: Betriebssystem\n**Hardware:** Server (also explizit der physische Rechner, nicht die darauf laufende Server software die von manchen auch \"Server\" genannt wird)\n**Menware:** Entwicklerteam\n**Orgware:** Sicherheitsrichtlinien",
+    "hash": "5b75f6df839e1c",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.1. Schichtenmodell der Informatik (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 210,
+    "endLine": 210,
+    "text": "`Einführung_SoftwareEngeneering.pdf - Seite 1`",
+    "hash": "84d9b40dfc57b4",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.1. Schichtenmodell der Informatik (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 212,
+    "endLine": 212,
+    "text": "a) Nennen und erklären Sie zwei wesentliche Unterschiede zwischen Software und einem physischen Produkt (z. B. Auto). (3 BE)",
+    "hash": "e4a3f8a1816f58",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.2. Eigenschaften von Software (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 214,
+    "endLine": 215,
+    "text": "**Verschleißfreiheit:** Fehler entstehen bei Software nicht durch Benutzung und kündigen sich daher nicht an, sie stecken von Anfang an im Code und werden nur bei bestimmten Eingaben sichtbar. Dadurch verhält sich die Alterung bei Software anders als z.B. der Verschleiß bei einem Auto, wo Bauteile durch Zeit und Nutzung verschleißen und schließlich Versagen/Fehlerhaft funktionieren und Ausgetauscht werden müssen\n`SoftwareEngeneering.pdf - Seite 19 \"Software-Fehler entstehen nicht durch die Benutzung\"`, [Wikipedia - Softwarealterung](https://de.wikipedia.org/wiki/Softwarealterung)",
+    "hash": "d0e6a8b2020c91",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.2. Eigenschaften von Software (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 216,
+    "endLine": 217,
+    "text": "**Immaterialität:** Software ist immateriell, also nicht greifbar. Deshalb sind Kopie und Original identisch (-> Software kann kostenlos vervielfältigt werden), Autos sind Materiell/greifbar und können aufgrund ihrer materiellen Beschaffenheit nur begrenzt unter zusätzlichem ressourcenverbrauch vervielfältigt werden.\n`SoftwareEngeneering.pdf - Seite 19 \"Kopie- und Original sind Gleich\"`",
+    "hash": "cac965b4427f02",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.2. Eigenschaften von Software (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 219,
+    "endLine": 219,
+    "text": "b) Warum kann ein Softwaretest zwar Fehler nachweisen, aber niemals deren Abwesenheit beweisen? (2 BE)",
+    "hash": "a106a978853c9e",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.2. Eigenschaften von Software (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 221,
+    "endLine": 222,
+    "text": "(gibt es eigentlich irgendein Thema wo sich Dijkstra rausgehalten hat?)\nDie Gesamtheit aller möglichen Eingaben und Zustände ist unüberschaubar hoch (praktisch unbegrenzt) was heißt, das Tests nur als empirische Stichproben dienen können. Ein gefundener Fehler zeigt, dass es Fehler gibt. Kein gefundener Fehler heißt nur, dass in den getesteten Fällen keiner auftrat. Bei meiner recherche ist mir noch aufgefallen das es neben Unit-Tests noch mathematische Methoden wie die formale Verifikation gibt, wobei der Source code formal und nicht empirisch getestet wird, das ist aber laut mehreren autonomen Quellen nicht Industrie standard und für die meisten Anwendungen zu teuer / aufwendig.",
+    "hash": "f202e530f172dc",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.2. Eigenschaften von Software (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 225,
+    "endLine": 226,
+    "text": "[!google] formale Verifikation von Quellcode\n[mathworks.com](https://de.mathworks.com/company/technical-articles/verifying-code-when-software-reliability-is-critical.html), [Study Smarter](https://www.studysmarter.de/studium/informatik-studium/softwareentwicklung/softwareverifikation/)",
+    "hash": "36fb747b8ea5b1",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.2. Eigenschaften von Software (5 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 229,
+    "endLine": 231,
+    "text": "a) Zeichnen Sie das klassische Wasserfallmodell mit allen 6 Phasen sauber auf. (4 BE)\n![[Pasted image 20261012130210.png]]\nb) Nennen Sie je zwei konkrete Vor- und Nachteile des Wasserfallmodells. (4 BE)",
+    "hash": "f5d86bc5c5b35b",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 233,
+    "endLine": 233,
+    "text": "**Quelle:** `Einführung_SoftwareEngineering.pdf - Seite 18`",
+    "hash": "8ed9b34373646a",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 235,
+    "endLine": 235,
+    "text": "**Vorteile**",
+    "hash": "f3674782604afb",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 236,
+    "endLine": 236,
+    "text": "Dokumentation am Ende jeder Phase",
+    "hash": "b998ca47f9ce72",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 237,
+    "endLine": 238,
+    "text": "Geeignet für den Einsatz bei Projekten mit klaren Anforderungen\n**Nachteile**",
+    "hash": "a69b000e0abe5c",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 239,
+    "endLine": 239,
+    "text": "Anforderungen werden früh eingefroren -> Unflexibel (nachträgliche Änderungen sind nicht eingeplant)",
+    "hash": "f974c9b3172ef5",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "listItem",
+    "startLine": 240,
+    "endLine": 240,
+    "text": "Die Kosten- und Ressourceneinschätzung ist ungenau",
+    "hash": "fedd8777d15d76",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 242,
+    "endLine": 242,
+    "text": "c) Welcher zentrale Faktor unterscheidet das Spiralmodell nach Boehm vom Wasserfallmodell? (2 BE)",
+    "hash": "963fa2c9f221a7",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 244,
+    "endLine": 245,
+    "text": "**Der Iterative Charakter und die Risikoanalyse**\nzur transparenz: beide stechen für mich besonders stark heraus ich bin mir nicht 100% sicher auf welchen von beiden sie hinaus wollen, desshalb nenne ich beide:",
+    "hash": "569b1032dd924a",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 247,
+    "endLine": 249,
+    "text": "während das Wasserfallmodell streng linear, sequenziell (von Phase zu Phase) verläuft, verläuft das Spiralmodell spiralförmig in wiederkehrenden Zyklen wobei jede Spirale alle 4 Quadranten durchläuft. Zudem erfolgt im Spiralmodell eine Risikoanalyse in jedem Zyklus, was heißt das Alternativen Evaluiert, und Risiken - mithilfe von Analysen, Simulationen oder Prototyping - Erkannt, Abgeschätzt und Reduziert werden sollen.\nZuerst werden dabei Alternativen und Randbedingungen beachtet, dann Risiken bewerten, eine Strategie zur Risikobeseitigung (z. B. Prototyp oder Aufwandsschätzung) Erstellt und abschließend die Überprüfung und Entscheidung über den nächsten Zyklus getroffen.\n`Einführung_SoftwareEngineering.pdf - Seite 21-22`",
+    "hash": "c40b24ab101d45",
+    "headingPath": [
+     "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+     "5.3. Vorgehensmodelle (10 BE):"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "blockquote",
+    "startLine": 252,
+    "endLine": 252,
+    "text": "nach Absolvierung des kompletten Wochenplanes über itslearning, als Scan handschriftlich auf Papier gelöst Welches Problem / welcher Begriff hat dich diese Woche am meisten gefordert? Wie hast du die Lösung dafür gefunden?",
+    "hash": "be6c06511117e1",
+    "headingPath": [
+     "6. DEVELOPER-JOURNAL (Kurze Selbstreflexion) Abgabe:"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 254,
+    "endLine": 255,
+    "text": "Die Bearbeitung war bei mir von ineffizienten Zeitmanagement und einer unstrukturierten Vorgehensweise durchzogen. Dabei entstand der größte Aufwand durch den Versuch meinerseits, den Begriff \"Menware\" extern zu validieren, (obwohl die Definition ja im Quellendokument bereits vorlag).\nDer Mangel an externen Quellen, kombiniert mit exzessiver Recherchen über verschiedene Suchmaschinen (Brave, DuckDuckGo, Google) führte dabei zu unnötig langen Bearbeitungszeiten.",
+    "hash": "be63ad76f73abf",
+    "headingPath": [
+     "6. DEVELOPER-JOURNAL (Kurze Selbstreflexion) Abgabe:"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 257,
+    "endLine": 257,
+    "text": "Zusätzlich Schwierigkeiten hatte ich beim Verinnerlichen der Modelle sowie ein - durch versteckten Text auf Seite 19 bedingten - Fehlfokus bei Aufgabe 1.2 b) (mehr dazu im Anhang)",
+    "hash": "293517369425af",
+    "headingPath": [
+     "6. DEVELOPER-JOURNAL (Kurze Selbstreflexion) Abgabe:"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "paragraph",
+    "startLine": 259,
+    "endLine": 259,
+    "text": "Zusammenfassend lässt sich der hohr *Zeitaufwand auf eine unstrukturierte Arbeitsweise, das Verfangen in Recherche-Sackgassen sowie die Priorisierung eigener Neugier über die Kernaufgaben zurückführen. Für zukünftige Aufgaben nehme ich mir einen strukturierteren Ansatz, eine striktere Fokussierung auf die vorgegebenen Materialien sowie ein gezieltes Zeitmanagement vor.",
+    "hash": "5b90fc01c8daca",
+    "headingPath": [
+     "6. DEVELOPER-JOURNAL (Kurze Selbstreflexion) Abgabe:"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 261,
+    "endLine": 262,
+    "text": "[!wikipedia] Ostrich Algorithm\n\\[...] \"to stick one's head in the sand and pretend there is no problem\". It is used when it appears the situation may be more cost-effectively managed by allowing the problem to continue to occur rather than to attempt its prevention.",
+    "hash": "79e7f9b9dd419a",
+    "headingPath": [
+     "6. DEVELOPER-JOURNAL (Kurze Selbstreflexion) Abgabe:"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md",
+    "kind": "callout",
+    "startLine": 266,
+    "endLine": 270,
+    "text": "[!notebooklm] (Title here is ignored by CSS)\n**UML 2.5 Notationsübersicht**\nSoftware Engineering, Vorgehensmodelle, Entscheidungstabellen und UML-Notationen.\n[Notebook-Link](https://notebook.google.com/notebook/0060e4b0-1f98-43e8-85dc-280741c9751d)",
+    "hash": "0c9ca8243c2b94",
+    "headingPath": [
+     "6. DEVELOPER-JOURNAL (Kurze Selbstreflexion) Abgabe:"
+    ],
+    "flashcard": false
+   }
+  ],
+  "outline": [
+   "Cheatsheet Diagramme",
+   "Auftrag 1",
+   "  Auftrag 1.1 (Pflicht):",
+   "    Warum Darstellung als Kreislauf? Ist man nicht nach dem Testen fertig?",
+   "  Auftrag 1.2 (Pflicht):",
+   "    1.2 a) Zentrale Begriffe",
+   "    1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern",
+   "      **Kernmerkmale**",
+   "  Auftrag 2.1 (Pflicht):",
+   "  Auftrag 2.2 (Pflicht):",
+   "    Aufgabe:",
+   "  Auftrag 3.1 (Pflicht):",
+   "  Auftrag 3.2 (Pflicht):",
+   "    **Quellenmaterial:**",
+   "5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS",
+   "  5.1. Schichtenmodell der Informatik (5 BE):",
+   "  5.2. Eigenschaften von Software (5 BE):",
+   "  5.3. Vorgehensmodelle (10 BE):",
+   "6. DEVELOPER-JOURNAL (Kurze Selbstreflexion) Abgabe:"
+  ],
+  "existing": [],
+  "cards": []
+ },
+ "maxChunkChars": 24000
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Hotspot</title>
+<!--
+  Studied.u quiz template "hotspot" (plan §15.5): "tap where X is" on an image or diagram. Copy into a pack folder,
+  put the image next to it, replace the JSON in #su-data. The app adds the SU kit, the theme and a CSP without network.
+  Data:
+    title       heading
+    image       file next to the quiz; width/height optional
+    cover       [{x, y, w, h}] optional grey boxes over labels that would give the answer away
+    tolerance   extra margin around every target, as a fraction of the image width (default 0.015)
+    order       "shuffle" (default) or "fixed"
+    spots       [{prompt, stat, explain?, and either x, y, w, h (rectangle, 0–1 of the image)
+                 or cx, cy, r (circle; r as a fraction of the image width)}]
+  One item per spot (its stat); the first tap counts. Check: node scripts/quiz-check.mjs <file> --shots <dir>
+-->
+<style>
+  .main { flex: 1; display: flex; gap: 18px; min-height: 0; }
+  .area { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+  .stage { position: relative; border-radius: 10px; overflow: hidden; background: #000; cursor: crosshair; touch-action: manipulation; }
+  .stage img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; pointer-events: none; }
+  .cover { position: absolute; background: #5b6470; border-radius: 6px; pointer-events: none; }
+  .target { position: absolute; border: 3px dashed var(--su-ok); border-radius: 8px; pointer-events: none; background: rgba(75, 211, 111, .18); }
+  .target.round { border-radius: 50%; }
+  .su-debug .target-all { position: absolute; border: 2px solid var(--su-purple); background: rgba(191, 48, 234, .2); pointer-events: none; }
+  .su-debug .target-all.round { border-radius: 50%; }
+  .tap { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 4px solid var(--su-blue); background: rgba(0, 115, 247, .25); pointer-events: none; }
+  .tap.ok { border-color: var(--su-ok); }
+  .tap.bad { border-color: var(--su-bad); }
+  .side { width: 268px; flex: none; display: flex; flex-direction: column; gap: 12px; }
+  .explain { font-size: 18px; color: var(--su-muted); }
+  .missed { font-size: 17px; color: var(--su-muted); }
+</style>
+</head>
+<body>
+<div class="su-quiz">
+  <div class="su-top"><h1 class="su-title" id="title"></h1><span class="su-progress" id="progress"></span></div>
+  <div class="main">
+    <div class="area" id="area"><div class="stage" id="stage"><img id="img" alt=""></div></div>
+    <div class="side" id="side"></div>
+  </div>
+</div>
+
+<script type="application/json" id="su-data">
+{
+  "title": "Wo ist …?",
+  "image": "example-zelle.svg",
+  "cover": [
+    { "x": 0.0375, "y": 0.125, "w": 0.25, "h": 0.0786 },
+    { "x": 0.7125, "y": 0.125, "w": 0.25, "h": 0.0786 },
+    { "x": 0.0375, "y": 0.7679, "w": 0.25, "h": 0.0786 },
+    { "x": 0.7125, "y": 0.7679, "w": 0.25, "h": 0.0786 }
+  ],
+  "spots": [
+    { "prompt": "Tippe auf den Zellkern.", "cx": 0.569, "cy": 0.446, "r": 0.0875, "stat": "su-kern", "explain": "Der Zellkern ist das große, runde Organell mit dem Kernkörperchen (Nucleolus)." },
+    { "prompt": "Tippe auf ein Mitochondrium.", "x": 0.31, "y": 0.56, "w": 0.15, "h": 0.12, "stat": "su-zelle", "explain": "Mitochondrien erkennt man an der inneren, gefalteten Membran." },
+    { "prompt": "Tippe auf die Ribosomen.", "x": 0.465, "y": 0.69, "w": 0.115, "h": 0.06, "stat": "su-zelle", "explain": "Ribosomen sind die kleinen Punkte im Cytoplasma." }
+  ]
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  const D = SU.data();
+  const $ = (id) => document.getElementById(id);
+  const img = $("img"), stage = $("stage"), area = $("area"), side = $("side");
+  const tol = D.tolerance === undefined ? 0.015 : D.tolerance;
+  const spots = D.spots.map((s, i) => Object.assign({}, s, { i, round: s.r !== undefined }));
+  const order = D.order === "fixed" ? spots.map((s) => s.i) : SU.shuffle(spots.map((s) => s.i));
+  let W = D.width || 0, H = D.height || 0;
+  let at = 0, waiting = true, right = 0, finished = false;
+  const missed = [];
+
+  SU.total(spots.length);
+  $("title").textContent = D.title || "";
+  for (const c of D.cover || []) stage.appendChild(SU.el("div", { class: "cover", style: { left: c.x * 100 + "%", top: c.y * 100 + "%", width: c.w * 100 + "%", height: c.h * 100 + "%" } }));
+
+  function fit() {
+    if (!W || !H) return;
+    const k = Math.min(area.clientWidth / W, area.clientHeight / H);
+    stage.style.width = Math.floor(W * k) + "px";
+    stage.style.height = Math.floor(H * k) + "px";
+  }
+  img.addEventListener("load", () => {
+    W = W || img.naturalWidth;
+    H = H || img.naturalHeight;
+    fit();
+    // All targets, only visible in the check's debug screenshot (class su-debug).
+    for (const s of spots) stage.appendChild(SU.el("div", { class: "target-all" + (s.round ? " round" : ""), style: box(s) }));
+  });
+  img.src = D.image;
+  // The frame may get its size only after the image loaded: fit whenever the area changes.
+  new ResizeObserver(fit).observe(area);
+
+  /** CSS box of a spot in % of the stage (a circle's r is a fraction of the width). */
+  function box(s) {
+    if (!s.round) return { left: s.x * 100 + "%", top: s.y * 100 + "%", width: s.w * 100 + "%", height: s.h * 100 + "%" };
+    const ry = (s.r * (W || 1)) / (H || 1);
+    return { left: (s.cx - s.r) * 100 + "%", top: (s.cy - ry) * 100 + "%", width: s.r * 200 + "%", height: ry * 200 + "%" };
+  }
+
+  function hit(s, fx, fy) {
+    if (s.round) {
+      const dx = (fx - s.cx) * W, dy = (fy - s.cy) * H;
+      return Math.hypot(dx, dy) <= (s.r + tol) * W;
+    }
+    const ty = (tol * W) / H;
+    return fx >= s.x - tol && fx <= s.x + s.w + tol && fy >= s.y - ty && fy <= s.y + s.h + ty;
+  }
+
+  function show() {
+    stage.querySelectorAll(".tap, .target").forEach((n) => n.remove());
+    $("progress").textContent = at + " / " + spots.length;
+    if (at >= spots.length) return finish();
+    waiting = true;
+    side.replaceChildren(SU.el("p", { class: "su-prompt", id: "prompt", text: spots[order[at]].prompt }));
+  }
+
+  stage.addEventListener("click", (e) => {
+    if (!waiting || at >= spots.length) return;
+    const r = stage.getBoundingClientRect();
+    const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return;
+    waiting = false;
+    const s = spots[order[at]];
+    const ok = hit(s, fx, fy);
+    if (ok) right++;
+    else missed.push(s.prompt.replace(/^Tippe auf (den |die |das |ein |eine )?/i, "").replace(/\.$/, ""));
+    stage.appendChild(SU.el("div", { class: "target" + (s.round ? " round" : ""), style: box(s) }));
+    stage.appendChild(SU.el("div", { class: "tap " + (ok ? "ok" : "bad"), style: { left: fx * 100 + "%", top: fy * 100 + "%" } }));
+    SU.item(s.stat, ok, s.i);
+    side.append(
+      SU.el("p", { class: "su-feedback " + (ok ? "su-good" : "su-wrong"), text: ok ? "Richtig." : "Daneben: grün markiert ist die richtige Stelle." }),
+      s.explain ? SU.el("p", { class: "explain", text: s.explain }) : null,
+      SU.el("button", { class: "su-btn su-primary", id: "next", text: at + 1 < spots.length ? "Weiter" : "Fertig", onclick: () => { at++; show(); } }),
+    );
+  });
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    side.replaceChildren(
+      SU.el("p", { class: "su-end", text: "Fertig: " + right + " / " + spots.length + " richtig" }),
+      SU.el("p", { class: "missed", text: missed.length ? "Nochmal ansehen: " + missed.join(", ") : "Alles richtig." }),
+    );
+    SU.done();
+  }
+
+  show();
+
+  SU.onSelfTest(async () => {
+    while (at < spots.length) {
+      const s = spots[order[at]];
+      const fx = s.round ? s.cx : s.x + s.w / 2, fy = s.round ? s.cy : s.y + s.h / 2;
+      await SU.tap(stage, fx, fy);
+      await SU.tap("#next");
+    }
+  });
+})();
+</script>
+</body>
+</html>

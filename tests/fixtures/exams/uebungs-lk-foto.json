@@ -1,0 +1,179 @@
+{
+ "raw": {
+  "legibility": "good",
+  "legibilityNote": "Die gedruckten Aufgaben und alle roten Randbemerkungen samt Punktzahlen (2/6, 3/3, 2/4, 3/7, 1/2, 11/32 BE) sind klar lesbar; die Schülerschrift selbst ist auf dem Bild nicht zu sehen.",
+  "questions": [
+   {
+    "label": "1",
+    "summary": "Drei Aussagen zu Grenzwerten und Asymptoten sind auf Wahrheit zu prüfen und zu begründen.",
+    "got": 2,
+    "max": 6,
+    "comment": "zu zeichnen!!! III: Asymptote falsch",
+    "operator": "Begründe",
+    "stats": [
+     "s7",
+     "s12"
+    ]
+   },
+   {
+    "label": "2.1",
+    "summary": "Der Definitionsbereich der gebrochenrationalen Funktion g ist zu bestimmen.",
+    "got": 3,
+    "max": 3,
+    "operator": "Bestimme",
+    "stats": [
+     "s8",
+     "s13"
+    ]
+   },
+   {
+    "label": "2.2",
+    "summary": "Die Äquivalenz von $2x^3-18x$ und $2x \\cdot (x+3) \\cdot (x-3)$ ist zu zeigen und alle Nullstellen von g anzugeben.",
+    "got": 2,
+    "max": 4,
+    "comment": "Nullstelle x = 0 fehlt",
+    "operator": "Zeige",
+    "stats": [
+     "s13"
+    ]
+   },
+   {
+    "label": "2.3",
+    "summary": "g ist systematisch auf Polstellen und hebbare Definitionslücken zu untersuchen, inklusive Grenzwerten bzw. Annäherungsverhalten.",
+    "got": 3,
+    "max": 7,
+    "comment": "Vorzeichen bei Annäherung falsch!",
+    "operator": "Untersuche",
+    "stats": [
+     "s1",
+     "s5",
+     "s8",
+     "s9"
+    ]
+   },
+   {
+    "label": "2.4",
+    "summary": "Der Grenzwert von g für $x \\to \\pm\\infty$ und alle Asymptotengleichungen sind anzugeben.",
+    "got": 1,
+    "max": 2,
+    "comment": "y = 2 fehlt",
+    "operator": "Bestimme",
+    "stats": [
+     "s11",
+     "s12"
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "id": "k1",
+    "text": "Kann Ergebnisse einer Rechnung stets durch eine Skizze bzw. Kontrollüberlegung prüfen und Fehlaussagen in der Begründung klar benennen.",
+    "questions": [
+     "1"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "question": "1",
+    "exam_question": "Prüfe folgende Aussage und begründe deine Entscheidung: Ist $x_0$ eine einfache Nullstelle des Zählers und zugleich eine doppelte Nullstelle des Nenners einer gebrochenrationalen Funktion $f$, so besitzt $f$ an der Stelle $x_0$ eine Polstelle.",
+    "type": "short",
+    "level": 2,
+    "stats": [
+     "s7"
+    ],
+    "seconds": 180,
+    "rubric": [
+     "Aussage wird als wahr erkannt (bei einfacher Zählernullstelle).",
+     "Begründung über den Grenzwert: Nenner wird 'stärker' null, Betrag wächst über alle Grenzen.",
+     "Verweis darauf, dass nur eine Nennernullstelle allein nicht reicht bzw. Zähler- und Nennerordnung verglichen werden."
+    ],
+    "modelAnswer": "Die Aussage ist wahr: Der Zähler hat bei $x_0$ eine einfache Nullstelle, der Nenner eine doppelte. Nach Kürzen der einfachen Nullstelle bleibt im Nenner ein Faktor $(x-x_0)$ übrig, der Zähler ist dort ungleich null. Damit gilt $\\lim\\limits_{x \\to x_0} |f(x)| = \\infty$, also liegt eine Polstelle vor. Ein Zähler-null allein sagt dagegen nichts aus, sondern nur das Verhältnis der Nullstellenordnungen entscheidet."
+   },
+   {
+    "question": "2.1",
+    "exam_question": "Gegeben ist $h(x) = \\dfrac{3x^2 - 12}{x^3 - x^2 - 6x}$. Bestimme den Definitionsbereich $D_h$.",
+    "type": "numeric",
+    "level": 2,
+    "stats": [
+     "s8",
+     "s13"
+    ],
+    "seconds": 150
+   },
+   {
+    "question": "2.2",
+    "exam_question": "Zeige rechnerisch, dass die Terme $3x^3 - 12x$ und $3x \\cdot (x+2) \\cdot (x-2)$ äquivalent sind, und gib alle Nullstellen der Funktion $h(x) = \\dfrac{3x^3 - 12x}{x^3 - x^2 - 6x}$ an.",
+    "type": "numeric",
+    "level": 2,
+    "stats": [
+     "s13"
+    ],
+    "seconds": 240,
+    "answers": [
+     -2,
+     0,
+     2
+    ],
+    "tolerance": 0
+   },
+   {
+    "question": "2.3",
+    "exam_question": "Untersuche $h(x) = \\dfrac{3x^2-12}{x^3 - x^2 - 6x}$ systematisch auf Polstellen und hebbare Definitionslücken. Gib bei Polstellen das Verhalten der Funktionswerte bei links- und rechtsseitiger Annäherung an, bei hebbaren Definitionslücken den Grenzwert an dieser Stelle.",
+    "type": "short",
+    "level": 2,
+    "stats": [
+     "s1",
+     "s5",
+     "s8",
+     "s9"
+    ],
+    "seconds": 420,
+    "rubric": [
+     "Nenner faktorisiert: $x(x-3)(x+2)$; Definitionslücken $x=0$, $x=3$, $x=-2$.",
+     "Zähler $3(x-2)(x+2)$; bei $x=-2$ hebbar mit Grenzwert $\\lim\\limits_{x\\to -2} h(x) = \\frac{3 \\cdot (-4)}{(-2)(-5)} = \\frac{12}{10} = 1{,}2$.",
+     "Bei $x=0$ und $x=3$ Polstellen (Zähler dort ungleich null).",
+     "Vorzeichen der Annäherung korrekt: z. B. $x \\to 0^-$: $h \\to -\\infty$, $x \\to 0^+$: $h \\to +\\infty$; $x \\to 3^-$: $h \\to -\\infty$, $x \\to 3^+$: $h \\to +\\infty$."
+    ],
+    "modelAnswer": "Der Nenner ist $x(x-3)(x+2)$, der Zähler $3(x-2)(x+2)$; Definitionslücken sind $x=0$, $x=3$ und $x=-2$. Bei $x=-2$ kürzt sich der Faktor $(x+2)$, also liegt eine hebbare Definitionslücke vor mit $\\lim\\limits_{x \\to -2} h(x) = \\frac{3\\cdot(-4)}{(-2)\\cdot(-5)} = 1{,}2$. Bei $x=0$ und $x=3$ ist der Zähler ungleich null, der Nenner null, also Polstellen: für $x \\to 0^-$ gehen die Werte gegen $-\\infty$, für $x \\to 0^+$ gegen $+\\infty$; für $x \\to 3^-$ gegen $-\\infty$ und für $x \\to 3^+$ gegen $+\\infty$."
+   },
+   {
+    "question": "2.4",
+    "exam_question": "Bestimme $\\lim\\limits_{x \\to \\pm\\infty} \\dfrac{6x^3 + 2x}{3x^3 - 12x}$ und gib die Gleichungen aller Asymptoten des Graphen dieser Funktion an.",
+    "type": "numeric",
+    "level": 2,
+    "stats": [
+     "s11",
+     "s12"
+    ],
+    "seconds": 240,
+    "answers": [
+     2
+    ],
+    "tolerance": 0
+   }
+  ],
+  "questionTypes": [
+   "Wahr/Falsch-Aussagen zu Grenzwerten begründen",
+   "Definitionsbereich bestimmen",
+   "Äquivalenz von Termen zeigen und Nullstellen angeben",
+   "Polstellen und hebbare Definitionslücken untersuchen",
+   "Grenzwerte im Unendlichen und Asymptoten bestimmen"
+  ]
+ },
+ "tempIds": {
+  "s1": "4a90mq",
+  "s2": "59ni2t",
+  "s3": "4rsza8",
+  "s4": "b5cib5",
+  "s5": "wtqv90",
+  "s6": "g318wc",
+  "s7": "c3qlo5",
+  "s8": "umm937",
+  "s9": "p0gn0i",
+  "s10": "4u6o75",
+  "s11": "rvaeyq",
+  "s12": "egmvd3",
+  "s13": "j14ap4"
+ }
+}

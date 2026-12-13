@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zuordnen</title>
+<!--
+  Studied.u quiz template "sort into groups" (plan §15.5): drag each card into one of 2–4 groups, or tap the card and
+  then the group. Copy into a pack folder and replace the JSON in #su-data. The app adds the SU kit, theme and CSP.
+  Data:
+    title    heading
+    prompt   one line under the heading (optional)
+    groups   [{name, stat?}] 2–4 groups
+    cards    [{text, group: index into groups, stat?, explain?}]; a card's stat defaults to its group's stat
+    math     true: card texts use the kit's simple maths notation (x^2, x_1, sqrt, pi …)
+  One item per card; the first placement counts, a wrong card then moves to its right group.
+  Check: node scripts/quiz-check.mjs <file> --shots <dir>
+-->
+<style>
+  .pool { flex: none; display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; min-height: 64px; max-height: 190px; overflow: auto; padding: 4px; }
+  .groups { flex: 1; display: flex; gap: 14px; min-height: 0; }
+  .group { flex: 1; min-width: 0; display: flex; flex-direction: column; border: 2px dashed var(--su-border); border-radius: var(--su-radius); background: rgba(255, 255, 255, .02); cursor: pointer; touch-action: manipulation; transition: border-color .15s, background .15s; }
+  .group.ready { border-color: var(--su-blue); }
+  .group.over { border-color: var(--su-blue); background: rgba(0, 115, 247, .12); }
+  .group h2 { font-size: 19px; font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--su-border); text-align: center; }
+  .slot { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; padding: 10px; overflow: auto; }
+  .card { cursor: grab; }
+  .card.chosen { border-color: var(--su-blue); background: #0b2a52; }
+  .card.dragging { position: fixed; z-index: 10; pointer-events: none; opacity: .9; box-shadow: 0 8px 20px rgba(0, 0, 0, .5); }
+  .card.placed { cursor: default; }
+  .card.ok { border-color: var(--su-ok); background: var(--su-ok-bg); }
+  .card.bad { border-color: var(--su-bad); background: var(--su-bad-bg); }
+  .bottom { flex: none; min-height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="su-quiz">
+  <div class="su-top"><h1 class="su-title" id="title"></h1><span class="su-progress" id="progress"></span></div>
+  <p class="su-muted" id="prompt"></p>
+  <div class="pool" id="pool"></div>
+  <div class="groups" id="groups"></div>
+  <div class="bottom"><p class="su-feedback" id="fb"></p></div>
+</div>
+
+<script type="application/json" id="su-data">
+{
+  "title": "Biotisch oder abiotisch?",
+  "prompt": "Ziehe jede Karte in die richtige Gruppe oder tippe erst die Karte, dann die Gruppe.",
+  "groups": [
+    { "name": "biotisch", "stat": "su-faktoren" },
+    { "name": "abiotisch", "stat": "su-faktoren" }
+  ],
+  "cards": [
+    { "text": "Temperatur", "group": 1 },
+    { "text": "Konkurrenz um Nahrung", "group": 0 },
+    { "text": "Licht", "group": 1 },
+    { "text": "Fressfeinde", "group": 0, "explain": "Fressfeinde sind Lebewesen: biotisch." },
+    { "text": "pH-Wert des Bodens", "group": 1 },
+    { "text": "Parasiten", "group": 0 }
+  ]
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  const D = SU.data();
+  const $ = (id) => document.getElementById(id);
+  const pool = $("pool"), groupsEl = $("groups"), fb = $("fb");
+  const fmt = (t) => (D.math ? SU.math(t) : SU.esc(t));
+  const cards = D.cards.map((c, i) => Object.assign({}, c, { i, placed: false, el: null }));
+  let chosen = null, right = 0, finished = false;
+
+  SU.total(cards.length);
+  $("title").textContent = D.title || "";
+  $("prompt").textContent = D.prompt || "Ziehe jede Karte in die richtige Gruppe.";
+
+  const groups = D.groups.map((g, gi) => {
+    const slot = SU.el("div", { class: "slot" });
+    const el = SU.el("div", { class: "group", "data-group": gi, onclick: () => { if (chosen) place(chosen, gi); } }, [SU.el("h2", { text: g.name }), slot]);
+    groupsEl.appendChild(el);
+    return { el, slot, name: g.name, stat: g.stat };
+  });
+
+  for (const c of SU.shuffle(cards)) {
+    c.el = SU.el("div", { class: "su-chip card", "data-card": c.i, html: fmt(c.text) });
+    c.el.addEventListener("click", () => tapCard(c));
+    c.el.addEventListener("pointerdown", (e) => startDrag(c, e));
+    pool.appendChild(c.el);
+  }
+
+  function progress() {
+    $("progress").textContent = cards.filter((c) => c.placed).length + " / " + cards.length;
+  }
+
+  function choose(c) {
+    if (chosen) chosen.el.classList.remove("chosen");
+    chosen = c;
+    if (c) c.el.classList.add("chosen");
+    for (const g of groups) g.el.classList.toggle("ready", !!c);
+  }
+
+  function tapCard(c) {
+    if (c.placed || c.dragged) { c.dragged = false; return; }
+    choose(chosen === c ? null : c);
+  }
+
+  function place(c, gi) {
+    if (c.placed) return;
+    choose(null);
+    c.placed = true;
+    const ok = gi === c.group;
+    if (ok) right++;
+    c.el.classList.add("placed", ok ? "ok" : "bad");
+    groups[gi].slot.appendChild(c.el);
+    SU.item(c.stat || groups[c.group].stat, ok, c.i);
+    progress();
+    const right_group = groups[c.group].name;
+    fb.className = "su-feedback " + (ok ? "su-good" : "su-wrong");
+    fb.textContent = ok ? "Richtig." : "Falsch: gehört zu „" + right_group + "“." + (c.explain ? " " + c.explain : "");
+    if (!ok) SU.wait(900).then(() => groups[c.group].slot.appendChild(c.el));
+    if (cards.every((x) => x.placed)) finish();
+  }
+
+  // ---- drag with pointer events (touch and mouse); a short move counts as a tap ----
+  function startDrag(c, e) {
+    if (c.placed || e.button > 0) return;
+    const r = c.el.getBoundingClientRect();
+    const start = { x: e.clientX, y: e.clientY };
+    const off = { x: e.clientX - r.left, y: e.clientY - r.top };
+    let moving = false;
+    try { c.el.setPointerCapture(e.pointerId); } catch (_) { /* synthetic events (self-test) */ }
+    const over = (x, y) => {
+      const hit = document.elementFromPoint(x, y);
+      const g = hit && hit.closest(".group");
+      return g ? Number(g.dataset.group) : -1;
+    };
+    const move = (ev) => {
+      if (!moving && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 8) return;
+      if (!moving) {
+        moving = true;
+        choose(null);
+        c.el.classList.add("dragging");
+        c.el.style.width = r.width + "px";
+      }
+      c.el.style.left = ev.clientX - off.x + "px";
+      c.el.style.top = ev.clientY - off.y + "px";
+      const gi = over(ev.clientX, ev.clientY);
+      groups.forEach((g, k) => g.el.classList.toggle("over", k === gi));
+    };
+    const up = (ev) => {
+      c.el.removeEventListener("pointermove", move);
+      c.el.removeEventListener("pointerup", up);
+      c.el.removeEventListener("pointercancel", up);
+      if (!moving) return;
+      // The click that may follow a drag is not a tap.
+      c.dragged = true;
+      setTimeout(() => { c.dragged = false; }, 400);
+      c.el.classList.remove("dragging");
+      c.el.style.left = c.el.style.top = c.el.style.width = "";
+      groups.forEach((g) => g.el.classList.remove("over"));
+      const gi = ev.type === "pointerup" ? over(ev.clientX, ev.clientY) : -1;
+      if (gi >= 0) place(c, gi);
+    };
+    c.el.addEventListener("pointermove", move);
+    c.el.addEventListener("pointerup", up);
+    c.el.addEventListener("pointercancel", up);
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    SU.wait(950).then(() => {
+      fb.className = "su-end";
+      fb.textContent = "Fertig: " + right + " / " + cards.length + " richtig";
+    });
+    SU.done();
+  }
+
+  progress();
+
+  SU.onSelfTest(async () => {
+    // Half the cards by dragging, half by tapping: both ways must work.
+    for (const [k, c] of cards.entries()) {
+      if (c.placed) continue; // placed by hand before the self-test
+      if (k % 2 === 0) await SU.drag(c.el, groups[c.group].el);
+      else {
+        await SU.tap(c.el);
+        await SU.tap(groups[c.group].el);
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

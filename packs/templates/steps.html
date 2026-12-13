@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schritt für Schritt</title>
+<!--
+  Studied.u quiz template "step by step" (plan §15.5): a long calculation split into intermediate results, each
+  checked at once. After a wrong step the right value is shown, so the next step starts from it (no Folgefehler).
+  Copy into a pack folder and replace the JSON in #su-data. The app adds the SU kit, the theme and a CSP.
+  Data:
+    title     heading
+    question  the task (shown on top)
+    math      true: question, prompts and options use the kit's maths notation (x^2, x_1, sqrt, pi, ->)
+    steps     one item each, in order:
+      {prompt, answer: number, tol?: 0, unit?, stat, explain?}              a number (German decimal comma is fine)
+      {prompt, kind: "text", answers: ["…", "…"], stat, explain?}           a word or term (one typo allowed)
+      {prompt, kind: "choice", options: [...], correct: index, stat, explain?}
+  Check: node scripts/quiz-check.mjs <file> --shots <dir>
+-->
+<style>
+  .question { flex: none; font-size: 21px; font-weight: 600; padding: 12px 16px; border-radius: var(--su-radius); background: var(--su-card); border: 2px solid var(--su-border); }
+  .steps { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+  .step { border: 2px solid var(--su-border); border-radius: var(--su-radius); padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .step.now { border-color: var(--su-blue); }
+  .step.ok { border-color: var(--su-ok); }
+  .step.bad { border-color: var(--su-bad); }
+  .step .p { font-size: 20px; font-weight: 600; }
+  .done { display: flex; align-items: baseline; gap: 14px; font-size: 19px; }
+  .done .given { color: var(--su-muted); }
+  .done .mark { font-weight: 800; }
+  .ok .mark { color: var(--su-ok); }
+  .bad .mark { color: var(--su-bad); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .row .su-input { width: 240px; }
+  .explain { font-size: 17px; color: var(--su-muted); }
+</style>
+</head>
+<body>
+<div class="su-quiz">
+  <div class="su-top"><h1 class="su-title" id="title"></h1><span class="su-progress" id="progress"></span></div>
+  <div class="question" id="question"></div>
+  <div class="steps" id="steps"></div>
+</div>
+
+<script type="application/json" id="su-data">
+{
+  "title": "pq-Formel Schritt für Schritt",
+  "question": "Löse x^2 - 6x + 5 = 0.",
+  "math": true,
+  "steps": [
+    { "prompt": "p = ?", "answer": -6, "stat": "su-pq" },
+    { "prompt": "q = ?", "answer": 5, "stat": "su-pq" },
+    { "prompt": "Welche Formel gilt?", "kind": "choice", "options": ["x_{1,2} = -p/2 +- sqrt((p/2)^2 - q)", "x_{1,2} = p/2 +- sqrt((p/2)^2 + q)", "x_{1,2} = -p +- sqrt(p^2 - q)"], "correct": 0, "stat": "su-pq" },
+    { "prompt": "Diskriminante (p/2)^2 - q = ?", "answer": 4, "stat": "su-pq", "explain": "(−3)² − 5 = 9 − 5 = 4" },
+    { "prompt": "x_1 = ? (die kleinere Lösung)", "answer": 1, "stat": "su-pq" },
+    { "prompt": "x_2 = ?", "answer": 5, "stat": "su-pq" },
+    { "prompt": "Wie heißt die Zerlegung in Linearfaktoren?", "kind": "text", "answers": ["(x-1)(x-5)", "(x-5)(x-1)"], "stat": "su-faktor" }
+  ]
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  const D = SU.data();
+  const $ = (id) => document.getElementById(id);
+  const list = $("steps");
+  const fmt = (t) => (D.math ? SU.math(t) : SU.esc(t));
+  const num = (v) => String(Math.round(v * 1e4) / 1e4).replace(".", ",").replace("-", "−");
+  const steps = D.steps.map((s, i) => Object.assign({ kind: typeof s.answer === "number" ? "number" : s.kind || "text" }, s, { i }));
+  let at = 0, right = 0, finished = false, now = null;
+
+  SU.total(steps.length);
+  $("title").textContent = D.title || "";
+  $("question").innerHTML = fmt(D.question || "");
+
+  const solution = (s) => (s.kind === "number" ? num(s.answer) + (s.unit ? " " + s.unit : "") : s.kind === "choice" ? s.options[s.correct] : s.answers[0]);
+  const compact = (t) => String(t).replace(/\s+/g, "").toLowerCase();
+
+  function show() {
+    $("progress").textContent = at + " / " + steps.length;
+    if (at >= steps.length) return finish();
+    const s = steps[at];
+    now = SU.el("div", { class: "step now", id: "now" }, [SU.el("p", { class: "p", html: fmt(s.prompt) })]);
+    if (s.kind === "choice") {
+      const row = SU.el("div", { class: "row" });
+      s.options.forEach((o, k) => row.appendChild(SU.el("button", { class: "su-btn", "data-k": k, html: fmt(o), onclick: () => check(k === s.correct, o) })));
+      now.appendChild(row);
+    } else {
+      const input = SU.el("input", { class: "su-input", id: "answer", autocomplete: "off", autocapitalize: "off", spellcheck: "false", inputmode: s.kind === "number" ? "decimal" : "text", "aria-label": "Antwort" });
+      const go = () => {
+        const v = input.value;
+        if (!v.trim()) return;
+        // Terms: spaces do not matter; one typo is fine for words.
+        const ok = s.kind === "number" ? SU.close(SU.number(v), s.answer, s.tol || 0) : s.answers.some((a) => compact(a) === compact(v)) || SU.matches(v, s.answers);
+        check(ok, v);
+      };
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+      now.appendChild(SU.el("div", { class: "row" }, [input, s.unit ? SU.el("span", { text: s.unit }) : null, SU.el("button", { class: "su-btn su-primary", id: "check", text: "Prüfen", onclick: go })]));
+      if (!SU.fast) setTimeout(() => input.focus(), 0);
+    }
+    list.appendChild(now);
+    now.scrollIntoView({ block: "nearest" });
+  }
+
+  function check(ok, given) {
+    const s = steps[at];
+    if (!now) return;
+    if (ok) right++;
+    SU.item(s.stat, ok, s.i);
+    const done = SU.el("div", { class: "step " + (ok ? "ok" : "bad") }, [
+      SU.el("p", { class: "p", html: fmt(s.prompt) }),
+      SU.el("div", { class: "done" }, [
+        SU.el("span", { class: "mark", text: ok ? "✓" : "✗" }),
+        SU.el("span", { html: ok ? fmt(solution(s)) : "<span class='given'>" + fmt(String(given)) + "</span> → richtig: " + fmt(solution(s)) }),
+      ]),
+      s.explain ? SU.el("p", { class: "explain", html: fmt(s.explain) }) : null,
+    ]);
+    list.replaceChild(done, now);
+    now = null;
+    at++;
+    show();
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    const end = SU.el("p", { class: "su-end", id: "end", text: "Fertig: " + right + " / " + steps.length + " Schritte richtig" });
+    list.appendChild(end);
+    end.scrollIntoView({ block: "nearest" });
+    SU.done();
+  }
+
+  show();
+
+  SU.onSelfTest(async () => {
+    while (at < steps.length) {
+      const s = steps[at];
+      if (s.kind === "choice") await SU.tap('#now [data-k="' + s.correct + '"]');
+      else {
+        await SU.type("#answer", s.kind === "number" ? num(s.answer) : s.answers[0]);
+        await SU.tap("#check");
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

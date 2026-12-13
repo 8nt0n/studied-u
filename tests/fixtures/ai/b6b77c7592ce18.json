@@ -1,0 +1,160 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou turn a German high-school student's study notes into \"atomic stats\": small learning goals that can be tested later. You get one note (or one part of a long note) as numbered blocks [b1], [b2], … under their headings, the stats that already exist for this note, and the note's flashcards.\n\nRules for stats:\n1. One stat per concept the student will still need in 18 months (Abitur). Skip everything else. Most blocks get no stat or one stat; never more than 3 per block.\n2. Do not split one relationship into micro-stats. A list of properties, steps, levels or pros/cons that belong together is ONE stat (e.g. \"Kann die drei Kernmerkmale von Software nennen und erklären\"), anchored at the block that introduces or best states it, usually the heading paragraph or the first list item. The single list items then get no stat of their own unless an item is a concept of its own. Warnings, pitfalls and limits (⚠️, \"Achtung\", \"aber nicht\") often are a concept of their own (e.g. \"Weiß, dass ein Primärschlüssel nicht NULL sein darf\").\n2b. Anchor a stat at the block that states or explains the concept (definition, rule, explanation), not at an example, a sample calculation or a table of example values.\n3. No number trivia: no years, page numbers, percentages, prices, point values (BE), example values or statistics. A number is only part of a stat if it is the concept itself (a formula, a calculation rule).\n4. Nothing about the worksheet or the course: assignments and instructions (\"Auftrag 2.1: Lies …\", \"Bearbeite …\", \"Schau dir das Video an\", \"Notiere …\"), sources and citations, time estimates, grading, organisation, exam hints from the teacher, personal reflections or journal entries, links, file names, notes about how the note was made. Such blocks get no stat, even if they mention a topic.\n5. Phrase every stat as an ability in German: \"Kann … erklären / nennen / beschreiben / unterscheiden / vergleichen / anwenden / berechnen\" or \"Weiß, dass …\". Make it self-contained: name the concept explicitly; never \"dies\", \"die Tabelle oben\", \"Auftrag 1\", \"laut Video\". One idea per stat, one sentence, under 15 words; no \"… und kann …\" chains of two abilities. Name the concept, never spell out the answer: \"Kann die Probleme von RAID nennen\", not \"Kann die Probleme nennen: Ausfallsicherheit, Performance\". No colon followed by a list or explanation. No numbers in the stat text unless the number is the concept itself (rule 3).\n6. Do not repeat a stat that already exists (listed under \"Existing stats\") or that you already gave another block. One concept, one stat. Two stats that test the same knowledge in different words are one stat; before you answer, go through your list and merge such pairs. Comparing two things gets its own stat only if the comparison is taught in the note as such. An exercise that applies a concept gets no stat of its own.\n7. tier: \"core\" = a central concept of the subject that is needed until the Abitur; \"detail\" = a specific fact or example that only matters for the next exam.\n8. kind: \"begriff\" = definition of a term; \"zusammenhang\" = relationship, comparison, cause and effect, pros and cons; \"ablauf\" = process or order of steps; \"formel\" = formula or calculation rule; \"methode\" = a procedure the student must be able to carry out; \"fakt\" = a single fact.\n9. Only list blocks that get at least one stat, with the block id exactly as given (\"b3\").\n\nRules for flashcards:\n10. For every flashcard [c1], [c2], … list the stats it tests: new stats as \"<block id>.<number>\" (\"b3.1\" = the first stat you gave block b3) or existing stats by their id (\"s2\"). Usually one, at most three. If a card tests a concept no stat covers, add that stat to the block that teaches it. A card that tests nothing in this note gets an empty list."
+        },
+        {
+          "role": "user",
+          "content": "Note: Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md\nSubject: Informatik Systeme LK\nLernbereich: Prozessmodellierung\n\nHeading outline:\n:flashcards: Flashcards\n\nExisting stats:\n(none)\n\nBlocks:\n## (no heading)\n[b1] Der Sinn eines Prozess in der Wirtschaft ist die [[Wertschöpfung]], Betriebliche Informationssysteme dienen dazu die Wertschöpfung zu Unterstützen\n[b2] ich stelle keine Autotür her um die dann einfach auf den Wertstoffhof zu Packen weil das kein Geld bringt (waäre ein Prozess, hätte aber keine Wertschöpfung)\n[b3] Ausnahme wäre z.B. Vandalismus betrug: ich schlage meine eigene Fensterscheibe ein -> trtzdm Wertschöpfend weil Versicherung zahlt\n[b4] ⚠️ Destruktive Prozesse sind **selten Wertschöpfend**\n[b5] Jeder Prozess sollte so **Medienbruchfrei** wie möglich sein, so weit wie möglich automatisieren (nicht email -> ausdrucken -> fax -> einscannen)\n\nFlashcards:\n[c1] Q: Sind <mark style=\"background: #fce7e7;\">destruktive Prozesse</mark> (wie Vandalismus) wertschöpfend? | A: Sie sind <mark style=\"background: #fce7e7;\">selten wertschöpfend</mark>. Das bloße Zerstören einer Scheibe vernichtet Wert. Ausnahme: Ein Versicherungsbetrug, bei dem die Versicherung die Reparatur zahlt und Geld in den Kreislauf bringt"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "blocks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "stats": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string",
+                                      "enum": [
+                                        "begriff",
+                                        "zusammenhang",
+                                        "ablauf",
+                                        "formel",
+                                        "methode",
+                                        "fakt"
+                                      ]
+                                    },
+                                    "tier": {
+                                      "type": "string",
+                                      "enum": [
+                                        "core",
+                                        "detail"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "text",
+                                    "kind",
+                                    "tier"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "stats"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "cards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "stats": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "stats"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "blocks",
+                        "cards"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"71bcc08d-7bf5-4d1b-9d15-abb5acde001f\",\"object\":\"chat.completion\",\"created\":1793393023,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_0wTmgj9AZU5VelXqmIQE5110\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"blocks\\\": [{\\\"id\\\": \\\"b1\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann den Sinn eines Prozesses in der Wirtschaft über die Wertschöpfung erklären\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\"}, {\\\"text\\\": \\\"Weiß, dass betriebliche Informationssysteme die Wertschöpfung unterstützen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b4\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Weiß, dass destruktive Prozesse selten wertschöpfend sind\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b5\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann erklären, warum Prozesse medienbruchfrei ablaufen sollten\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}, {\\\"text\\\": \\\"Weiß, dass Prozesse so weit wie möglich automatisiert werden sollten\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"core\\\"}]}], \\\"cards\\\": [{\\\"id\\\": \\\"c1\\\", \\\"stats\\\": [\\\"b4.1\\\"]}]}, \\\"reason\\\": null}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":1966,\"completion_tokens\":316,\"total_tokens\":2282,\"prompt_tokens_details\":{\"cached_tokens\":1408},\"prompt_cache_hit_tokens\":1408,\"prompt_cache_miss_tokens\":558},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

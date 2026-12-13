@@ -1,0 +1,85 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+    "body": {
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou grade a short answer of a German high-school student. Be brief."
+          }
+        ]
+      },
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Question: Was ist ein Primärschlüssel in einer relationalen Datenbank?\nRubric: eindeutig identifizierend (1 Punkt), nicht leer/NULL (1 Punkt).\nStudent answer: Ein Attribut, das jeden Datensatz eindeutig identifiziert.\nGive a score from 0 to 2 and one sentence of feedback in German."
+            }
+          ]
+        }
+      ],
+      "generationConfig": {
+        "responseMimeType": "application/json",
+        "responseJsonSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "cannot_answer"
+              ]
+            },
+            "result": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2
+                    },
+                    "feedback": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "feedback"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "result",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"score\\\": 1, \\\"feedback\\\": \\\"Die eindeutige Identifizierung ist korrekt beschrieben, allerdings fehlt der Hinweis, dass ein Primärschlüssel nicht leer bzw. NULL sein darf.\\\"}, \\\"reason\\\": null}\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 158,\n    \"candidatesTokenCount\": 53,\n    \"totalTokenCount\": 621,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 158\n      }\n    ],\n    \"thoughtsTokenCount\": 410,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.6-flash\",\n  \"responseId\": \"ei_earvYLsLPvdIPnqjTOQ\"\n}\n"
+  }
+}

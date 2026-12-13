@@ -1,0 +1,352 @@
+{
+ "title": "Klausur Softwaretechnik",
+ "date": "2026-11-16",
+ "subjectName": "Informatik Systeme LK",
+ "description": "Die Vorgehensmodelle, also Wasserfall, V-Modell und so, plus was Software von Hardware unterscheidet. XP lässt er weg, RAID kommt auch nicht dran.",
+ "tree": [
+  {
+   "id": "t/Hardware, Software, Menware, Orgware",
+   "label": "Hardware, Software, Menware, Orgware",
+   "mastery": 0,
+   "statIds": [
+    "w1",
+    "w2",
+    "w3",
+    "w4",
+    "w5"
+   ],
+   "children": [
+    {
+     "id": "w1",
+     "label": "Kann den Begriff Hardware als Gesamtheit aller physischen Funktionseinheiten eines Computersystems definieren",
+     "mastery": 0,
+     "statIds": [
+      "w1"
+     ],
+     "statId": "w1",
+     "children": []
+    },
+    {
+     "id": "w2",
+     "label": "Kann den Begriff Software als Gesamtheit aller Programme und Daten eines Computersystems definieren",
+     "mastery": 0,
+     "statIds": [
+      "w2"
+     ],
+     "statId": "w2",
+     "children": []
+    },
+    {
+     "id": "w3",
+     "label": "Kann den Begriff Menware als alle Menschen definieren, die ein Computersystem entwickeln, warten, betreuen oder benutzen",
+     "mastery": 0,
+     "statIds": [
+      "w3"
+     ],
+     "statId": "w3",
+     "children": []
+    },
+    {
+     "id": "w4",
+     "label": "Kann den Begriff Orgware als organisatorische Einheiten und Regelungen eines Betriebs definieren, die ein Computersystem reibungslos funktionieren lassen",
+     "mastery": 0,
+     "statIds": [
+      "w4"
+     ],
+     "statId": "w4",
+     "children": []
+    },
+    {
+     "id": "w5",
+     "label": "Kann Begriffe wie Betriebssystem, Server, Entwicklerteam und Sicherheitsrichtlinie den Schichten Hardware, Software, Menware und Orgware zuordnen",
+     "mastery": 0,
+     "statIds": [
+      "w5"
+     ],
+     "statId": "w5",
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "t/Besonderheiten von Software",
+   "label": "Besonderheiten von Software",
+   "mastery": 0,
+   "statIds": [
+    "w6",
+    "w7",
+    "w8",
+    "w9",
+    "w23"
+   ],
+   "children": [
+    {
+     "id": "w6",
+     "label": "Kann die Verschleißfreiheit von Software erklären: Fehler entstehen nicht durch Benutzung und kündigen sich daher nicht an",
+     "mastery": 0,
+     "statIds": [
+      "w6"
+     ],
+     "statId": "w6",
+     "children": []
+    },
+    {
+     "id": "w7",
+     "label": "Kann die Immaterialität von Software erklären und begründen, warum Kopie und Original identisch sind",
+     "mastery": 0,
+     "statIds": [
+      "w7"
+     ],
+     "statId": "w7",
+     "children": []
+    },
+    {
+     "id": "w8",
+     "label": "Kann erklären, warum die Korrektheit von Software durch Tests prinzipiell nicht nachweisbar ist",
+     "mastery": 0,
+     "statIds": [
+      "w8"
+     ],
+     "statId": "w8",
+     "children": []
+    },
+    {
+     "id": "w9",
+     "label": "Weiß, dass Softwarealterung das Pendant zur Materialermüdung ist und Software trotz fehlenden Verschleißes begrenzt lebt",
+     "mastery": 0,
+     "statIds": [
+      "w9"
+     ],
+     "statId": "w9",
+     "children": []
+    },
+    {
+     "id": "w23",
+     "label": "Kann begründen, warum Tests nur Stichproben sind und keinen gefundenen Fehler nicht gleich Fehlerfreiheit bedeutet",
+     "mastery": 0,
+     "statIds": [
+      "w23"
+     ],
+     "statId": "w23",
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "t/Vorgehensmodelle",
+   "label": "Vorgehensmodelle",
+   "mastery": 0,
+   "statIds": [
+    "w10",
+    "w11",
+    "w12",
+    "w13",
+    "w14",
+    "w15",
+    "w16",
+    "w17",
+    "w18",
+    "w19",
+    "w20",
+    "w21",
+    "w22",
+    "w24"
+   ],
+   "children": [
+    {
+     "id": "w10",
+     "label": "Kann die sechs Phasen des Wasserfallmodells in ihrer Reihenfolge nennen",
+     "mastery": 0,
+     "statIds": [
+      "w10"
+     ],
+     "statId": "w10",
+     "children": []
+    },
+    {
+     "id": "w11",
+     "label": "Kann den Kaskadenaufbau des Wasserfallmodells beschreiben: Phasen bauen aufeinander auf, Rücksprünge sind möglich, Überspringen nicht",
+     "mastery": 0,
+     "statIds": [
+      "w11"
+     ],
+     "statId": "w11",
+     "children": []
+    },
+    {
+     "id": "w12",
+     "label": "Kann Vor- und Nachteile des Wasserfallmodells nennen und erklären",
+     "mastery": 0,
+     "statIds": [
+      "w12"
+     ],
+     "statId": "w12",
+     "children": []
+    },
+    {
+     "id": "w13",
+     "label": "Kann das V-Modell als Erweiterung des Wasserfallmodells mit festen Prüfphasen beschreiben",
+     "mastery": 0,
+     "statIds": [
+      "w13"
+     ],
+     "statId": "w13",
+     "children": []
+    },
+    {
+     "id": "w14",
+     "label": "Kann die Begriffe Verifikation (wird ein korrektes Produkt entwickelt?) und Validierung (wird das richtige Produkt entwickelt?) unterscheiden",
+     "mastery": 0,
+     "statIds": [
+      "w14"
+     ],
+     "statId": "w14",
+     "children": []
+    },
+    {
+     "id": "w15",
+     "label": "Kann Vor- und Nachteile des V-Modells nennen und erklären",
+     "mastery": 0,
+     "statIds": [
+      "w15"
+     ],
+     "statId": "w15",
+     "children": []
+    },
+    {
+     "id": "w16",
+     "label": "Kann Aufbau und Anwendung von Wasserfallmodell und V-Modell vergleichen",
+     "mastery": 0,
+     "statIds": [
+      "w16"
+     ],
+     "statId": "w16",
+     "children": []
+    },
+    {
+     "id": "w17",
+     "label": "Kann die vier Sektoren eines Durchlaufs im Spiralmodell nennen und die Spirale von innen nach außen beschreiben",
+     "mastery": 0,
+     "statIds": [
+      "w17"
+     ],
+     "statId": "w17",
+     "children": []
+    },
+    {
+     "id": "w18",
+     "label": "Kann die Rolle des Risikomanagements im Spiralmodell erklären: Alternativen bewerten, Risiken erkennen, abschätzen und reduzieren",
+     "mastery": 0,
+     "statIds": [
+      "w18"
+     ],
+     "statId": "w18",
+     "children": []
+    },
+    {
+     "id": "w19",
+     "label": "Kann Vor- und Nachteile des Spiralmodells nennen und erklären",
+     "mastery": 0,
+     "statIds": [
+      "w19"
+     ],
+     "statId": "w19",
+     "children": []
+    },
+    {
+     "id": "w20",
+     "label": "Kann das Wasserfallmodell als lineares Modell einem agilen Ansatz wie XP gegenüberstellen",
+     "mastery": 0,
+     "statIds": [
+      "w20"
+     ],
+     "statId": "w20",
+     "children": []
+    },
+    {
+     "id": "w21",
+     "label": "Kann die Grundannahme von Extreme Programming erklären, dass Anforderungen zu Projektbeginn oft unklar sind und sich ändern",
+     "mastery": 0,
+     "statIds": [
+      "w21"
+     ],
+     "statId": "w21",
+     "children": []
+    },
+    {
+     "id": "w22",
+     "label": "Kann Test-driven Development beschreiben: Tests werden vor dem eigentlichen Produktionscode geschrieben",
+     "mastery": 0,
+     "statIds": [
+      "w22"
+     ],
+     "statId": "w22",
+     "children": []
+    },
+    {
+     "id": "w24",
+     "label": "Kann den iterativen Charakter und die Risikoanalyse im Spiralmodell als zentrale Unterschiede zum linearen Wasserfallmodell benennen",
+     "mastery": 0,
+     "statIds": [
+      "w24"
+     ],
+     "statId": "w24",
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "t/RAID",
+   "label": "RAID",
+   "mastery": 0,
+   "statIds": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "children": [
+    {
+     "id": "r1",
+     "label": "Kann den Begriff RAID definieren und den Zweck der Hochverfügbarkeit beschreiben",
+     "mastery": 0,
+     "statIds": [
+      "r1"
+     ],
+     "statId": "r1",
+     "children": []
+    },
+    {
+     "id": "r2",
+     "label": "Kann das Prinzip der Datenrekonstruktion mittels Paritätsinformationen und Checksummen erklären",
+     "mastery": 0,
+     "statIds": [
+      "r2"
+     ],
+     "statId": "r2",
+     "children": []
+    },
+    {
+     "id": "r3",
+     "label": "Kann die Funktionsweise, Vor- und Nachteile von RAID 0 (Striping) beschreiben",
+     "mastery": 0,
+     "statIds": [
+      "r3"
+     ],
+     "statId": "r3",
+     "children": []
+    },
+    {
+     "id": "r4",
+     "label": "Kann die Funktionsweise, Vor- und Nachteile von RAID 1 (Spiegelung) beschreiben",
+     "mastery": 0,
+     "statIds": [
+      "r4"
+     ],
+     "statId": "r4",
+     "children": []
+    }
+   ]
+  }
+ ]
+}

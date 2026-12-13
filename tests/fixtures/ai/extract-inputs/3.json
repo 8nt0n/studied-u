@@ -1,0 +1,481 @@
+{
+ "input": {
+  "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+  "subject": "Biologie",
+  "area": "1. Ökologie",
+  "blocks": [
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 1,
+    "endLine": 1,
+    "text": "06.10.2026",
+    "hash": "c880592132ab63",
+    "headingPath": [
+     "1. Stunde"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 5,
+    "endLine": 9,
+    "text": "Produzent -> Primärkonsument -> Sekundärkonsument -> Endkonsument\nPflanzen -> Pflanzenfresser -> Fleischfresser -> __\n=> Nahrungskette (wer frisst wen?)\n-> Nahrungsnetze (kombination mehrerer Nahrungsketten)\n\\[Reduzenten, Destruenten, Zersetzer]: kommen in jeder stufe der Nahrungskette vor",
+    "hash": "3686a5943ef0bb",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "Nahrungskette / Nahrungsnetze"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 12,
+    "endLine": 13,
+    "text": "**PBT:** persistente bioakkumulierende und toxische Fremdstoffe (z.B: Schwermetalle)\n**Sukzession:** Prozess der aufbau verschiedener Pflanzengesellschaften",
+    "hash": "d93ad2ab900282",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "zusätzliche Begriffe aus Kahoot"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "blockquote",
+    "startLine": 16,
+    "endLine": 16,
+    "text": "Erstelle eine Nahrungskette für Arten im Wald, 1 Bsp. / Kategorie",
+    "hash": "cc35d6a02785b8",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 18,
+    "endLine": 18,
+    "text": "%% col-start %%",
+    "hash": "1f9faf145922a1",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 20,
+    "endLine": 20,
+    "text": "%% col-break:b:secondary %%",
+    "hash": "52ca84ef727827",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 22,
+    "endLine": 22,
+    "text": "**Nahrungskette 1**",
+    "hash": "8f2bf36d8f9586",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 23,
+    "endLine": 23,
+    "text": "🌱 **Produzent:** Brennessel",
+    "hash": "3f4bfd35d24a49",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 24,
+    "endLine": 24,
+    "text": "1️⃣ **Primärkonsument:** Raupe",
+    "hash": "88cdad6b4d262d",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 25,
+    "endLine": 25,
+    "text": "2️⃣ **Sekundärkonsument:** Amsel",
+    "hash": "d077bf72cb0219",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 26,
+    "endLine": 26,
+    "text": "3️⃣ **Tertiärkonsument:** Habicht",
+    "hash": "3291e1d6b3b70a",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 27,
+    "endLine": 27,
+    "text": "🔨 **Destruent:** Pilze",
+    "hash": "0acb0bd5ea407b",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 30,
+    "endLine": 30,
+    "text": "%% col-break:b:secondary %%",
+    "hash": "52ca84ef727827",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 32,
+    "endLine": 32,
+    "text": "**Nahrungskette 2**",
+    "hash": "805a2249ad1a23",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 33,
+    "endLine": 33,
+    "text": "🌱 **Produzent:** Kiefer",
+    "hash": "337987302cd145",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 34,
+    "endLine": 34,
+    "text": "1️⃣ **Primärkonsument:** Reh",
+    "hash": "97f3a23667c85e",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 35,
+    "endLine": 35,
+    "text": "2️⃣ **Sekundärkonsument:** Wolf",
+    "hash": "ced4cb910f0431",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 36,
+    "endLine": 36,
+    "text": "🔨 **Destruent:** Regenwürmer",
+    "hash": "ad2ee53efcaea1",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 38,
+    "endLine": 38,
+    "text": "%% col-break:b:secondary %%",
+    "hash": "52ca84ef727827",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 40,
+    "endLine": 40,
+    "text": "**Nahrungskette 3**",
+    "hash": "54d40e3e40faaf",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 41,
+    "endLine": 41,
+    "text": "🌱 **Produzent:** Eiche",
+    "hash": "2f15d7baaa3348",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 42,
+    "endLine": 42,
+    "text": "1️⃣ **Primärkonsument:** Raupe",
+    "hash": "88cdad6b4d262d",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 43,
+    "endLine": 43,
+    "text": "2️⃣ **Sekundärkonsument:** Meise",
+    "hash": "da55c5b0512f04",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 44,
+    "endLine": 44,
+    "text": "3️⃣ **Tertiärkonsument:** Baummarder",
+    "hash": "567c38dcebec5b",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 45,
+    "endLine": 45,
+    "text": "🔨 **Destruent:** Waldameise",
+    "hash": "3bf4b8d71b4ba4",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 47,
+    "endLine": 47,
+    "text": "%% col-end %%",
+    "hash": "0908fb8f182f6c",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "paragraph",
+    "startLine": 49,
+    "endLine": 49,
+    "text": "-> **Hausaufgabe:** paar grundlegende Arten im Wald auswendig lernen",
+    "hash": "aa931a66a55166",
+    "headingPath": [
+     "1. Stunde",
+     "<mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+     "<mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "blockquote",
+    "startLine": 55,
+    "endLine": 55,
+    "text": "Lies den folgenden [[Zeit Artikel - Guck dir die Details an | Zeitartikel]], was ist eigentlich ein richtiger Wald?",
+    "hash": "ce81221e2fe108",
+    "headingPath": [
+     "1. Stunde",
+     "Trophiestufen",
+     "Aufgabe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 57,
+    "endLine": 57,
+    "text": "Luftfeuchtigkeit höher",
+    "hash": "5a286f075628df",
+    "headingPath": [
+     "1. Stunde",
+     "Trophiestufen",
+     "Aufgabe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 58,
+    "endLine": 58,
+    "text": "dichter Bewachsen -> man kommt schwerer durch",
+    "hash": "a2e7810851af99",
+    "headingPath": [
+     "1. Stunde",
+     "Trophiestufen",
+     "Aufgabe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 59,
+    "endLine": 59,
+    "text": "moos, insekten auf totholz",
+    "hash": "81b0bad1838b79",
+    "headingPath": [
+     "1. Stunde",
+     "Trophiestufen",
+     "Aufgabe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 60,
+    "endLine": 60,
+    "text": "frische erdige luft",
+    "hash": "f7fd73ffd2b921",
+    "headingPath": [
+     "1. Stunde",
+     "Trophiestufen",
+     "Aufgabe"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/🧬 Biologie/1. Ökologie/1.2 Ökosysteme ganzheitlich betrachten/1.2 Ökosysteme ganzhteilich betrachten.md",
+    "kind": "listItem",
+    "startLine": 61,
+    "endLine": 61,
+    "text": "geräusche: vögel, blätter rauschen",
+    "hash": "88e13688815189",
+    "headingPath": [
+     "1. Stunde",
+     "Trophiestufen",
+     "Aufgabe"
+    ],
+    "flashcard": false
+   }
+  ],
+  "outline": [
+   "1. Stunde",
+   "  <mark style=\"background: #fce7e7;\">🌱 Nahrungsbeziehungen</mark>",
+   "    Nahrungskette / Nahrungsnetze",
+   "    zusätzliche Begriffe aus Kahoot",
+   "    <mark style=\"background: #e7f3fb;\">📝 Aufgabe</mark>",
+   "  Trophiestufen",
+   "    Aufgabe"
+  ],
+  "existing": [],
+  "cards": []
+ },
+ "maxChunkChars": 24000
+}

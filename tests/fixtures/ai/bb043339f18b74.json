@@ -1,0 +1,132 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou clean up a list of \"atomic stats\" (small learning goals) that were proposed for one note of a German high-school student. The list is too long and too much of it is marked core. Return a shorter list.\n\nThe student's Daily session reviews core stats only, for 18 months, so every core stat is a daily cost. Detail stats are only used when preparing for an exam, so a detail stat costs nothing day to day.\n\nYou get: the note's name, existing stats (already accepted, do not repeat them), the limits for this note, and the proposed stats [p1], [p2], … with kind, tier, the block they came from, and the flashcards that test them.\n\nRules:\n1. Merge an idea with its own pitfall, limit, formula or property when they are one thing to learn: \"RAID 0 als Striping erklären\" + \"Weiß, dass RAID 0 keine Redundanz bietet\" become one stat about RAID 0. Several stats about the same model, method or term (its structure, steps, rules, its main role) are normally one stat; a second stat stays only for its pros and cons or for a comparison the note teaches as such. A formula joins the idea it belongs to, not the formula of another idea. Do the same for the parts of one definition and for members of one list that were split apart.\n2. A merged stat must still name what it absorbed, so a test question can come from it: write \"Kann RAID 1 als Spiegelung erklären und nennen, warum es nicht vor Viren schützt\", not \"Kann RAID 1 erklären\". A pitfall (⚠️, \"Achtung\", \"aber nicht\") must never disappear; it stays named in a merged stat or stays a stat of its own.\n3. A stat that a stronger stat already covers goes into that stat's \"from\" without new wording, also when it says the same thing in other words.\n4. Never merge different concepts just to reach the limit. Two terms that are each worth a test question stay two stats. A stat that only repeats an exercise or a question of the worksheet is dropped if nothing else needs it: leave its id out.\n5. Every other proposed id must appear in the \"from\" of exactly one stat. \"anchor\" is the id from \"from\" whose block best states the concept (a definition or explanation, not an example).\n6. Text: German, one sentence, under 20 words, starting with \"Kann\" or \"Weiß, dass\". Self-contained; name the concept, do not write the answer. No colon lists. Keep a proposed text unchanged if it is not merged.\n7. Tier: core = one of the few ideas from which the student could rebuild the note: a central term, the main model, the main mechanism, something a flashcard asks for. Detail = single properties, lists, comparisons of things already known, formulas and numbers for one case, side remarks. If a note teaches several models, methods or terms of equal rank side by side, each of them gets its core stat before anything else does, as far as the limit allows; an introduction or motivation is not one of them. Respect the core limit: most stats of a note are detail.\n8. Put the stats in order of importance, most important first."
+        },
+        {
+          "role": "user",
+          "content": "Note: Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md\nSubject: Informatik Systeme LK\n\nExisting stats:\n(none)\n\nLimits: about 4 stats in total (5 proposed), at most 2 of them core.\n\nProposed stats:\n[p1] (core, begriff) Kann den Sinn eines Prozesses in der Wirtschaft über die Wertschöpfung erklären\n  block: : Der Sinn eines Prozess in der Wirtschaft ist die [[Wertschöpfung]], Betriebliche Informationssysteme dienen dazu die Wertschöpfung zu Unterstützen\n[p2] (core, zusammenhang) Weiß, dass betriebliche Informationssysteme die Wertschöpfung unterstützen\n  block: : Der Sinn eines Prozess in der Wirtschaft ist die [[Wertschöpfung]], Betriebliche Informationssysteme dienen dazu die Wertschöpfung zu Unterstützen\n[p3] (core, fakt) Weiß, dass destruktive Prozesse selten wertschöpfend sind\n  block: : ⚠️ Destruktive Prozesse sind **selten Wertschöpfend**\n  flashcard: Sind <mark style=\"background: #fce7e7;\">destruktive Prozesse</mark> (wie Vandalismus) wertschöpfend?\n[p4] (core, zusammenhang) Kann erklären, warum Prozesse medienbruchfrei ablaufen sollten\n  block: : Jeder Prozess sollte so **Medienbruchfrei** wie möglich sein, so weit wie möglich automatisieren (nicht email -> ausdrucken -> fax -> einscannen)\n[p5] (core, fakt) Weiß, dass Prozesse so weit wie möglich automatisiert werden sollten\n  block: : Jeder Prozess sollte so **Medienbruchfrei** wie möglich sein, so weit wie möglich automatisieren (nicht email -> ausdrucken -> fax -> einscannen)"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "stats": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "begriff",
+                                  "zusammenhang",
+                                  "ablauf",
+                                  "formel",
+                                  "methode",
+                                  "fakt"
+                                ]
+                              },
+                              "tier": {
+                                "type": "string",
+                                "enum": [
+                                  "core",
+                                  "detail"
+                                ]
+                              },
+                              "from": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "anchor": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "text",
+                              "kind",
+                              "tier",
+                              "from",
+                              "anchor"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "stats"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"401c92ca-558e-48cf-8d58-4e528f03b2b4\",\"object\":\"chat.completion\",\"created\":1793395167,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_MJnKncYSbNn72McEcExw8378\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"stats\\\": [{\\\"text\\\": \\\"Kann den Sinn eines Prozesses in der Wirtschaft über die Wertschöpfung erklären\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p1\\\"], \\\"anchor\\\": \\\"p1\\\"}, {\\\"text\\\": \\\"Weiß, dass betriebliche Informationssysteme die Wertschöpfung unterstützen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p2\\\"], \\\"anchor\\\": \\\"p2\\\"}, {\\\"text\\\": \\\"Weiß, dass destruktive Prozesse selten wertschöpfend sind\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p3\\\"], \\\"anchor\\\": \\\"p3\\\"}, {\\\"text\\\": \\\"Kann erklären, warum Prozesse medienbruchfrei ablaufen und so weit wie möglich automatisiert werden sollten\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p4\\\", \\\"p5\\\"], \\\"anchor\\\": \\\"p4\\\"}]}, \\\"reason\\\": null}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":1715,\"completion_tokens\":291,\"total_tokens\":2006,\"prompt_tokens_details\":{\"cached_tokens\":1024},\"prompt_cache_hit_tokens\":1024,\"prompt_cache_miss_tokens\":691},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiralmodell Quiz - Finde den Begriff</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .header-panel {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 760px;
+        }
+        h1 { margin: 0 0 10px 0; font-size: 24px; color: #2c3e50; }
+        .instruction { font-size: 20px; font-weight: 600; color: #34495e; margin-bottom: 15px; }
+        .target-term { 
+            color: #007bff; 
+            font-size: 26px; 
+            padding: 4px 12px; 
+            background: #e6f2ff; 
+            border-radius: 6px; 
+            border: 2px dashed #007bff;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .score-board { font-size: 18px; color: #7f8c8d; font-weight: bold; }
+        
+        .quiz-container {
+            position: relative;
+            display: inline-block;
+            max-width: 900px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: white;
+        }
+        .quiz-container img { display: block; width: 100%; height: auto; }
+        
+        .occlusion-box {
+            position: absolute;
+            background-color: #f1c40f;
+            border: 2px solid #f39c12;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.3s ease, background-color 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b87b00;
+            font-weight: 900;
+            font-size: 18px;
+            box-sizing: border-box;
+            opacity: 1;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .occlusion-box:hover { 
+            background-color: #f39c12; 
+            color: white; 
+            transform: scale(1.05); 
+            z-index: 10; 
+        }
+        
+        /* Unsichtbar machen, wenn aufgedeckt */
+        .occlusion-box.revealed { opacity: 0; pointer-events: none; }
+        
+        /* Roter Rahmen kurz vor dem Aufdecken bei falscher Antwort */
+        .occlusion-box.wrong-flash {
+            background-color: #e74c3c !important;
+            border-color: #c0392b !important;
+            color: white !important;
+        }
+
+        #restart-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: none;
+            transition: background 0.2s;
+        }
+        #restart-btn:hover { background-color: #27ae60; }
+    </style>
+</head>
+<body>
+
+    <div class="header-panel">
+        <h1>Interaktives Spiralmodell Quiz</h1>
+        <div class="instruction">
+            Finde und klicke auf den gesuchten Begriff: <br>
+            <span class="target-term" id="target-term">Laden...</span>
+        </div>
+        <div class="score-board">Fortschritt: <span id="score">0</span> / <span id="total">20</span> gefunden</div>
+        <button id="restart-btn" onclick="initGame()">Nochmal spielen</button>
+    </div>
+
+    <div class="quiz-container" id="quiz-container">
+        <!-- Das Bild und die generierten Boxen landen hier -->
+    </div>
+
+    <script>
+        // Koordinaten und Namen basierend auf dem Spiralmodell-Bild
+        const terms = [
+            { name: "Festlegen der Ziele", top: "2.2%", left: "2.3%", width: "33.9%", height: "12.6%" },
+            { name: "Beurteilen von Alternativen, Risikoanalyse", top: "2.2%", left: "67.7%", width: "29.6%", height: "19.4%" },
+            { name: "Entwicklung und Test", top: "83.3%", left: "67.7%", width: "26.3%", height: "12.8%" },
+            { name: "Planung des nächsten Zyklus", top: "83.3%", left: "2.3%", width: "30.5%", height: "12.8%" },
+            { name: "Kosten", top: "1.9%", left: "50.6%", width: "5.9%", height: "3.3%" },
+            { name: "Fortschritte", top: "8.1%", left: "52.7%", width: "9.6%", height: "3.3%" },
+            { name: "Zustimmung durch Überprüfung", top: "41.3%", left: "12.9%", width: "10.5%", height: "10.0%" },
+            { name: "Prototyp 1", top: "49.1%", left: "58.0%", width: "6.9%", height: "3.0%" },
+            { name: "Prototyp 2", top: "49.1%", left: "65.6%", width: "7.0%", height: "3.0%" },
+            { name: "betriebsfähiger Prototyp", top: "44.8%", left: "73.4%", width: "6.2%", height: "7.2%" },
+            { name: "Anforderungen", top: "52.6%", left: "57.9%", width: "5.9%", height: "10.2%" },
+            { name: "Grobentwurf", top: "54.4%", left: "65.9%", width: "5.2%", height: "9.3%" },
+            { name: "Feinentwurf", top: "55.6%", left: "74.1%", width: "4.7%", height: "9.4%" },
+            { name: "Code", top: "69.1%", left: "70.6%", width: "4.7%", height: "3.5%" },
+            { name: "Integration", top: "75.2%", left: "63.5%", width: "9.2%", height: "3.9%" },
+            { name: "Test", top: "80.7%", left: "60.4%", width: "4.0%", height: "3.3%" },
+            { name: "Implementierung", top: "82.2%", left: "50.0%", width: "9.2%", height: "7.0%" },
+            { name: "Abnahme", top: "84.3%", left: "40.9%", width: "8.1%", height: "3.3%" },
+            { name: "Entwicklungsplan", top: "62.6%", left: "41.3%", width: "8.1%", height: "5.6%" },
+            { name: "Testplanung", top: "73.5%", left: "41.8%", width: "7.5%", height: "3.3%" }
+        ];
+
+        let remainingTerms = [];
+        let currentTarget = null;
+        let score = 0;
+
+        function initGame() {
+            score = 0;
+            document.getElementById('score').innerText = score;
+            document.getElementById('total').innerText = terms.length;
+            document.getElementById('restart-btn').style.display = 'none';
+            
+            // UI zurücksetzen
+            const termDisplay = document.getElementById('target-term');
+            termDisplay.style.borderColor = "#007bff";
+            termDisplay.style.color = "#007bff";
+            termDisplay.style.background = "#e6f2ff";
+
+            // Begriffe mischen (Fisher-Yates Shuffle)
+            remainingTerms = [...terms];
+            for (let i = remainingTerms.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [remainingTerms[i], remainingTerms[j]] = [remainingTerms[j], remainingTerms[i]];
+            }
+
+            const container = document.getElementById('quiz-container');
+            // Bild neu einfügen
+            container.innerHTML = '<img src="main.png" alt="Spiralmodell">';
+
+            // Boxen generieren
+            terms.forEach(term => {
+                const box = document.createElement('div');
+                box.className = 'occlusion-box';
+                box.style.top = term.top;
+                box.style.left = term.left;
+                box.style.width = term.width;
+                box.style.height = term.height;
+                box.innerText = "?";
+                
+                box.addEventListener('click', () => handleBoxClick(box, term.name));
+                container.appendChild(box);
+            });
+
+            nextTurn();
+        }
+
+        function nextTurn() {
+            if (remainingTerms.length === 0) {
+                // Spielende
+                const termDisplay = document.getElementById('target-term');
+                termDisplay.innerText = "🎉 Alle gefunden! Toll gemacht!";
+                termDisplay.style.borderColor = "#2ecc71";
+                termDisplay.style.color = "#27ae60";
+                termDisplay.style.background = "#e9f7ef";
+                document.getElementById('restart-btn').style.display = 'inline-block';
+                return;
+            }
+            currentTarget = remainingTerms.pop();
+            document.getElementById('target-term').innerText = currentTarget.name;
+        }
+
+        function handleBoxClick(box, clickedName) {
+            // Ignoriere Klicks, wenn Box schon gelöst ist oder gerade eine Animation läuft
+            if (box.classList.contains('revealed') || box.classList.contains('animating')) {
+                return;
+            }
+
+            if (clickedName === currentTarget.name) {
+                // RICHTIG: Box bleibt permanent aufgedeckt
+                box.classList.add('revealed');
+                score++;
+                document.getElementById('score').innerText = score;
+                nextTurn();
+            } else {
+                // FALSCH: Kurz rot aufblinken lassen, dann den Text für 1.5s zeigen und wieder verdecken
+                box.classList.add('animating');
+                box.classList.add('wrong-flash');
+                
+                setTimeout(() => {
+                    // Roten Rahmen wegnehmen und unsichtbar machen (deckt den Text auf dem Bild auf)
+                    box.classList.remove('wrong-flash');
+                    box.classList.add('revealed'); 
+                    
+                    // Nach 1.5 Sekunden wieder abdecken
+                    setTimeout(() => {
+                        box.classList.remove('revealed');
+                        box.classList.remove('animating');
+                    }, 1500);
+                    
+                }, 200); // Sehr kurzes rotes Aufblinken zur Rückmeldung
+            }
+        }
+
+        // Starte das Spiel, wenn die Seite geladen ist
+        window.onload = initGame;
+    </script>
+</body>
+</html>

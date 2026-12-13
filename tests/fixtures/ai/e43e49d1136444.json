@@ -1,0 +1,93 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou write a mini lesson for a German high-school student (Oberstufe) who keeps forgetting one learning goal (\"atomic stat\") from their own notes. German, du-form, Markdown, 80–200 words: a one-line core idea in bold, a short explanation, one concrete example, and a one-line memory hook (\"Merke: …\"). Use only facts from the source block or basic, uncontroversial school knowledge the stat requires. Formulas in LaTeX ($…$). No headings above level 3, no task at the end."
+        },
+        {
+          "role": "user",
+          "content": "Subject: Informatik Systeme LK\nStat: Kann die Funktionsweise, Vor- und Nachteile von RAID 1 (Spiegelung) beschreiben (kind: begriff)\n\nSource block (note: 3.1 RAID, heading: 3.1.4 Raidlevel):\n**RAID 1 (Spiegelung)**"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "markdown": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "markdown"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"ecbfc295-aded-4965-be42-cb1132fe0646\",\"object\":\"chat.completion\",\"created\":1793392401,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_lTEe8buGNEr5iP21bUgL2538\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"title\\\": \\\"RAID 1 – Spiegelung\\\", \\\"markdown\\\": \\\"**Kernidee: Bei RAID 1 werden alle Daten auf zwei (oder mehr) Festplatten identisch gespiegelt, sodass jede Platte eine vollständige Kopie enthält.**\\\\n\\\\n### Funktionsweise\\\\nJeder Schreibvorgang geht an beide Platten des Verbunds, gelesen werden kann von beiden. Fällt eine Platte aus, arbeitet das System mit der verbleibenden weiter – die Daten sind nicht verloren.\\\\n\\\\n### Beispiel\\\\nZwei 1-TB-Platten im RAID 1 ergeben eine nutzbare Kapazität von $1\\\\\\\\,\\\\\\\\text{TB}$: Die zweite Platte ist reine Redundanz. Beim Ausfall von Platte 1 läuft der Betrieb über Platte 2 weiter; die defekte Platte wird ersetzt und gespiegelt.\\\\n\\\\n### Vor- und Nachteile\\\\n- **Vorteil:** hohe Ausfallsicherheit und schnelles Lesen (parallel von beiden Platten).\\\\n- **Nachteil:** nur die Hälfte der Gesamtkapazität ist nutzbar, die Kosten pro Gigabyte sind also doppelt so hoch.\\\\n\\\\nMerke: RAID 1 ist eine 1:1-Kopie – halber Speicher, dafür volle Sicherheit.\\\"}, \\\"reason\\\": null}}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":627,\"completion_tokens\":364,\"total_tokens\":991,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":627},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

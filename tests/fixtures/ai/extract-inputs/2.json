@@ -1,0 +1,71 @@
+{
+ "input": {
+  "file": "Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md",
+  "subject": "Informatik Systeme LK",
+  "area": "Prozessmodellierung",
+  "blocks": [
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md",
+    "kind": "paragraph",
+    "startLine": 6,
+    "endLine": 6,
+    "text": "Der Sinn eines Prozess in der Wirtschaft ist die [[Wertschöpfung]], Betriebliche Informationssysteme dienen dazu die Wertschöpfung zu Unterstützen",
+    "hash": "7783a6d7c887f6",
+    "headingPath": [],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md",
+    "kind": "listItem",
+    "startLine": 7,
+    "endLine": 7,
+    "text": "ich stelle keine Autotür her um die dann einfach auf den Wertstoffhof zu Packen weil das kein Geld bringt (waäre ein Prozess, hätte aber keine Wertschöpfung)",
+    "hash": "993639d329eaea",
+    "headingPath": [],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md",
+    "kind": "listItem",
+    "startLine": 8,
+    "endLine": 8,
+    "text": "Ausnahme wäre z.B. Vandalismus betrug: ich schlage meine eigene Fensterscheibe ein -> trtzdm Wertschöpfend weil Versicherung zahlt",
+    "hash": "798000f17e7958",
+    "headingPath": [],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md",
+    "kind": "listItem",
+    "startLine": 9,
+    "endLine": 9,
+    "text": "⚠️ Destruktive Prozesse sind **selten Wertschöpfend**",
+    "hash": "cc9ed698468100",
+    "headingPath": [],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md",
+    "kind": "paragraph",
+    "startLine": 11,
+    "endLine": 11,
+    "text": "Jeder Prozess sollte so **Medienbruchfrei** wie möglich sein, so weit wie möglich automatisieren (nicht email -> ausdrucken -> fax -> einscannen)",
+    "hash": "46e93f6ac629e3",
+    "headingPath": [],
+    "flashcard": false
+   }
+  ],
+  "outline": [
+   ":flashcards: Flashcards"
+  ],
+  "existing": [],
+  "cards": [
+   {
+    "key": "Fächer/👨‍💻 Informatik Systeme LK/1️⃣ Prozessmodellierung/1. 🧱 Grundlagen/🧠 Prozessverständniss.md#8ecae14fd8dcfe",
+    "question": "Sind <mark style=\"background: #fce7e7;\">destruktive Prozesse</mark> (wie Vandalismus) wertschöpfend?",
+    "answer": "Sie sind <mark style=\"background: #fce7e7;\">selten wertschöpfend</mark>. Das bloße Zerstören einer Scheibe vernichtet Wert. Ausnahme: Ein Versicherungsbetrug, bei dem die Versicherung die Reparatur zahlt und Geld in den Kreislauf bringt"
+   }
+  ]
+ },
+ "maxChunkChars": 24000
+}

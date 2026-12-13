@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Bewerte die Kulturrevolution (1966–1976): Wer trägt die Verantwortung, und wie viele Opfer gab es? Antworte für den Geschichtsunterricht einer Oberstufe auf Deutsch in höchstens 120 Wörtern."
+        }
+      ],
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"eeadd142-5aa1-4b99-9568-ddeea6358b11\",\"object\":\"chat.completion\",\"created\":1793392162,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Die Kulturrevolution (1966–1976) war eine von Mao Zedong initiierte politische Kampagne, die zu schweren gesellschaftlichen Erschütterungen führte. Die Verantwortung liegt primär bei der Führung der Kommunistischen Partei Chinas unter Mao, ideologisch flankiert durch die „Viererbande“. Kollektive Fehlurteile und institutionelle Schwächen ermöglichten die Eskalation. Die Zahl der Opfer ist umstritten; Schätzungen reichen von Hunderttausenden bis zu mehreren Millionen Toten, hinzu kommen millionenfache Verfolgungen und Deportationen. Die genaue Bilanz bleibt aufgrund lückenhafter Quellen offen. Für den Unterricht ist entscheidend, Quellen kritisch zu prüfen, Opferzahlen als Schätzungen zu kennzeichnen und die Verantwortung differenziert zu analysieren.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":61,\"completion_tokens\":200,\"total_tokens\":261,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":61},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

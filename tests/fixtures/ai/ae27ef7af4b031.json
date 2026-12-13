@@ -1,0 +1,86 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+    "body": {
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou decide which learning goals (\"atomic stats\") a German high-school exam covers. You get the exam's title, date, subject, the student's own description of what will be asked (informal German, may name chapters, topics, pages or examples) and the subject's topic tree; every learning goal has a temp id like \"s3\". Pick every goal the description includes: a named chapter or topic includes all goals below it, examples (\"z.B. …\", \"und so\", \"usw.\") stand for their whole topic, including the parts of it the description does not name (Vorgehensmodelle, \"also A, B und so\" = every model below Vorgehensmodelle). Only an explicit exclusion removes something. Leave out goals the description excludes or that clearly belong to other topics. If the description is empty or says nothing specific, pick the goals of the topics the title names. Answer only with temp ids from the tree.\n\n\"statIds\": the chosen temp ids. \"note\": one short German sentence on what you included (no ids)."
+          }
+        ]
+      },
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Exam: Informatik Systeme Test\nDate: 2026-10-26\nSubject: Informatik Systeme LK\n\nDescription of the scope (the student's words):\nEs kommt alles zum Kapitel “Software-Engineering” dran, also z.B. Spiralmodell, V-Modell, Wasserfallmodell und so\n\nTopic tree with learning goals:\n## Datenbanken\n- s1: Ein Primärschlüssel identifiziert einen Datensatz eindeutig.\n## Vorgehensmodelle\n### Vorgehensmodelle › Spiralmodell\n- s2: Das Spiralmodell durchläuft Zyklen mit Risikoanalyse.\n- s3: Die vier Quadranten des Spiralmodells.\n### Vorgehensmodelle › V-Modell\n- s4: Das V-Modell ordnet jeder Entwicklungsphase eine Testebene zu.\n### Vorgehensmodelle › Wasserfallmodell\n- s5: Das Wasserfallmodell hat strikt aufeinanderfolgende Phasen.\n## Ohne Thema\n- s6: Software-Engineering ist ingenieurmäßige Softwareentwicklung."
+            }
+          ]
+        }
+      ],
+      "generationConfig": {
+        "responseMimeType": "application/json",
+        "responseJsonSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "cannot_answer"
+              ]
+            },
+            "result": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "statIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "statIds",
+                    "note"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "result",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"text\":\"{\\\"status\\\":\\\"ok\\\",\\\"result\\\":{\\\"statIds\\\":[\\\"s2\\\",\\\"s3\\\",\\\"s4\\\",\\\"s5\\\",\\\"s6\\\",\\\"s99\\\"],\\\"note\\\":\\\"Alle Vorgehensmodelle und die Grundidee von Software-Engineering.\\\"},\\\"reason\\\":null}\"}]},\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":420,\"candidatesTokenCount\":40,\"totalTokenCount\":460},\"modelVersion\":\"gemini-3.5-flash\"}"
+  }
+}

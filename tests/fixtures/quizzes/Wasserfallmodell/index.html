@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wasserfallmodell Quiz - Finde den Begriff</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .header-panel {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 760px;
+        }
+        h1 { margin: 0 0 10px 0; font-size: 24px; color: #2c3e50; }
+        .instruction { font-size: 20px; font-weight: 600; color: #34495e; margin-bottom: 15px; }
+        .target-term { 
+            color: #007bff; 
+            font-size: 26px; 
+            padding: 4px 12px; 
+            background: #e6f2ff; 
+            border-radius: 6px; 
+            border: 2px dashed #007bff;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .score-board { font-size: 18px; color: #7f8c8d; font-weight: bold; }
+        
+        .quiz-container {
+            position: relative;
+            display: inline-block;
+            max-width: 900px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: white;
+        }
+        .quiz-container img { display: block; width: 100%; height: auto; }
+        
+        .occlusion-box {
+            position: absolute;
+            background-color: #f1c40f;
+            border: 2px solid #f39c12;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.3s ease, background-color 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b87b00;
+            font-weight: 900;
+            font-size: 18px;
+            box-sizing: border-box;
+            opacity: 1;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .occlusion-box:hover { 
+            background-color: #f39c12; 
+            color: white; 
+            transform: scale(1.05); 
+            z-index: 10; 
+        }
+        
+        /* Unsichtbar machen, wenn aufgedeckt */
+        .occlusion-box.revealed { opacity: 0; pointer-events: none; }
+        
+        /* Roter Rahmen kurz vor dem Aufdecken bei falscher Antwort */
+        .occlusion-box.wrong-flash {
+            background-color: #e74c3c !important;
+            border-color: #c0392b !important;
+            color: white !important;
+        }
+
+        #restart-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: none;
+            transition: background 0.2s;
+        }
+        #restart-btn:hover { background-color: #27ae60; }
+    </style>
+</head>
+<body>
+
+    <div class="header-panel">
+        <h1>Interaktives Wasserfallmodell Quiz</h1>
+        <div class="instruction">
+            Finde und klicke auf den gesuchten Begriff: <br>
+            <span class="target-term" id="target-term">Laden...</span>
+        </div>
+        <div class="score-board">Fortschritt: <span id="score">0</span> / <span id="total">8</span> gefunden</div>
+        <button id="restart-btn" onclick="initGame()">Nochmal spielen</button>
+    </div>
+
+    <div class="quiz-container" id="quiz-container">
+        <!-- Das Bild und die generierten Boxen landen hier -->
+    </div>
+
+    <script>
+        // Koordinaten und Namen basierend auf dem Wasserfallmodell-Bild
+        const terms = [
+            { name: "Anforderung", top: "14.2%", left: "10.8%", width: "16.3%", height: "7.5%" },
+            { name: "Entwurf", top: "27.1%", left: "22.9%", width: "16.3%", height: "7.5%" },
+            { name: "Implementierung", top: "37.6%", left: "34.6%", width: "18.5%", height: "9.4%" },
+            { name: "Test", top: "50.5%", left: "48.5%", width: "18.4%", height: "9.4%" },
+            { name: "Einführung", top: "63.3%", left: "61.1%", width: "18.4%", height: "9.4%" },
+            { name: "Wartung", top: "74.9%", left: "74.4%", width: "18.4%", height: "9.4%" },
+            { name: "Entwicklungszeit", top: "37.1%", left: "53.9%", width: "16.2%", height: "4.1%" },
+            { name: "Rückkopplung möglich", top: "58.3%", left: "31.1%", width: "14.8%", height: "7.8%" }
+        ];
+
+        let remainingTerms = [];
+        let currentTarget = null;
+        let score = 0;
+
+        function initGame() {
+            score = 0;
+            document.getElementById('score').innerText = score;
+            document.getElementById('total').innerText = terms.length;
+            document.getElementById('restart-btn').style.display = 'none';
+            
+            // UI zurücksetzen
+            const termDisplay = document.getElementById('target-term');
+            termDisplay.style.borderColor = "#007bff";
+            termDisplay.style.color = "#007bff";
+            termDisplay.style.background = "#e6f2ff";
+
+            // Begriffe mischen (Fisher-Yates Shuffle)
+            remainingTerms = [...terms];
+            for (let i = remainingTerms.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [remainingTerms[i], remainingTerms[j]] = [remainingTerms[j], remainingTerms[i]];
+            }
+
+            const container = document.getElementById('quiz-container');
+            // Bild neu einfügen
+            container.innerHTML = '<img src="main.png" alt="Wasserfallmodell">';
+
+            // Boxen generieren
+            terms.forEach(term => {
+                const box = document.createElement('div');
+                box.className = 'occlusion-box';
+                box.style.top = term.top;
+                box.style.left = term.left;
+                box.style.width = term.width;
+                box.style.height = term.height;
+                box.innerText = "?";
+                
+                box.addEventListener('click', () => handleBoxClick(box, term.name));
+                container.appendChild(box);
+            });
+
+            nextTurn();
+        }
+
+        function nextTurn() {
+            if (remainingTerms.length === 0) {
+                // Spielende
+                const termDisplay = document.getElementById('target-term');
+                termDisplay.innerText = "🎉 Alle gefunden! Toll gemacht!";
+                termDisplay.style.borderColor = "#2ecc71";
+                termDisplay.style.color = "#27ae60";
+                termDisplay.style.background = "#e9f7ef";
+                document.getElementById('restart-btn').style.display = 'inline-block';
+                return;
+            }
+            currentTarget = remainingTerms.pop();
+            document.getElementById('target-term').innerText = currentTarget.name;
+        }
+
+        function handleBoxClick(box, clickedName) {
+            // Ignoriere Klicks, wenn Box schon gelöst ist oder gerade eine Animation läuft
+            if (box.classList.contains('revealed') || box.classList.contains('animating')) {
+                return;
+            }
+
+            if (clickedName === currentTarget.name) {
+                // RICHTIG: Box bleibt permanent aufgedeckt
+                box.classList.add('revealed');
+                score++;
+                document.getElementById('score').innerText = score;
+                nextTurn();
+            } else {
+                // FALSCH: Kurz rot aufblinken lassen, dann den Text für 1.5s zeigen und wieder verdecken
+                box.classList.add('animating');
+                box.classList.add('wrong-flash');
+                
+                setTimeout(() => {
+                    // Roten Rahmen wegnehmen und unsichtbar machen (deckt den Text auf dem Bild auf)
+                    box.classList.remove('wrong-flash');
+                    box.classList.add('revealed'); 
+                    
+                    // Nach 1.5 Sekunden wieder abdecken
+                    setTimeout(() => {
+                        box.classList.remove('revealed');
+                        box.classList.remove('animating');
+                    }, 1500);
+                    
+                }, 200); // Sehr kurzes rotes Aufblinken zur Rückmeldung
+            }
+        }
+
+        // Starte das Spiel, wenn die Seite geladen ist
+        window.onload = initGame;
+    </script>
+</body>
+</html>

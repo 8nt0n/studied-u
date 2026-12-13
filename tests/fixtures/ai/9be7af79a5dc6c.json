@@ -1,0 +1,132 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou clean up a list of \"atomic stats\" (small learning goals) that were proposed for one note of a German high-school student. The list is too long and too much of it is marked core. Return a shorter list.\n\nThe student's Daily session reviews core stats only, for 18 months, so every core stat is a daily cost. Detail stats are only used when preparing for an exam, so a detail stat costs nothing day to day.\n\nYou get: the note's name, existing stats (already accepted, do not repeat them), the limits for this note, and the proposed stats [p1], [p2], … with kind, tier, the block they came from, and the flashcards that test them.\n\nRules:\n1. Merge an idea with its own pitfall, limit, formula or property when they are one thing to learn: \"RAID 0 als Striping erklären\" + \"Weiß, dass RAID 0 keine Redundanz bietet\" become one stat about RAID 0. Several stats about the same model, method or term (its structure, steps, rules, its main role) are normally one stat; a second stat stays only for its pros and cons or for a comparison the note teaches as such. A formula joins the idea it belongs to, not the formula of another idea. Do the same for the parts of one definition and for members of one list that were split apart.\n2. A merged stat must still name what it absorbed, so a test question can come from it: write \"Kann RAID 1 als Spiegelung erklären und nennen, warum es nicht vor Viren schützt\", not \"Kann RAID 1 erklären\". A pitfall (⚠️, \"Achtung\", \"aber nicht\") must never disappear; it stays named in a merged stat or stays a stat of its own.\n3. A stat that a stronger stat already covers goes into that stat's \"from\" without new wording, also when it says the same thing in other words.\n4. Never merge different concepts just to reach the limit. Two terms that are each worth a test question stay two stats. A stat that only repeats an exercise or a question of the worksheet is dropped if nothing else needs it: leave its id out.\n5. Every other proposed id must appear in the \"from\" of exactly one stat. \"anchor\" is the id from \"from\" whose block best states the concept (a definition or explanation, not an example).\n6. Text: German, one sentence, under 20 words, starting with \"Kann\" or \"Weiß, dass\". Self-contained; name the concept, do not write the answer. No colon lists. Keep a proposed text unchanged if it is not merged.\n7. Tier: core = one of the few ideas from which the student could rebuild the note: a central term, the main model, the main mechanism, something a flashcard asks for. Detail = single properties, lists, comparisons of things already known, formulas and numbers for one case, side remarks. If a note teaches several models, methods or terms of equal rank side by side, each of them gets its core stat before anything else does, as far as the limit allows; an introduction or motivation is not one of them. Respect the core limit: most stats of a note are detail.\n8. Put the stats in order of importance, most important first."
+        },
+        {
+          "role": "user",
+          "content": "Note: Fächer/👨‍💻 Informatik Systeme LK/Woche 1.md\nSubject: Informatik Systeme LK\n\nExisting stats:\n(none)\n\nLimits: about 15 stats in total (22 proposed), at most 5 of them core.\n\nProposed stats:\n[p1] (core, zusammenhang) Kann erklären, warum Softwareentwicklung als Kreislauf dargestellt wird\n  block: Auftrag 1 › Auftrag 1.1 (Pflicht): › Warum Darstellung als Kreislauf? Ist man nicht nach dem Testen fertig?: Software ist normalerweise so groß, das man nicht alles planen kann -> Arbeiten in DLC's / patches -> Zyklen\n[p2] (core, fakt) Weiß, dass schon eine sehr kleine Fehlerquote bei Software gravierende Folgen hat\n  block: Auftrag 1 › Auftrag 1.1 (Pflicht): › Warum Darstellung als Kreislauf? Ist man nicht nach dem Testen fertig?: [!box-red] ### :warning_3d: Qualität ist Wichtig 0,01% Fehlerquote = 584 Flugzeugabstürze pro Jahr **Quelle:** Video\n[p3] (core, begriff) Kann den Begriff Hardware definieren\n  block: Auftrag 1 › Auftrag 1.2 (Pflicht): › 1.2 a) Zentrale Begriffe: **Hardware:** Gesamtheit aller physischen bzw. technischen Funktionseinheiten eines Computersystems.\n[p4] (core, begriff) Kann den Begriff Software definieren\n  block: Auftrag 1 › Auftrag 1.2 (Pflicht): › 1.2 a) Zentrale Begriffe: **Software:** Gesamtheit aller Programme und Daten eines Computersystems.\n[p5] (core, begriff) Kann den Begriff Menware definieren\n  block: 5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS › 5.1. Schichtenmodell der Informatik (5 BE):: **Menware:** Damit sind alle Menschen gemeint, die mit einem Computersystem zu tun haben, also diejenigen, die es entwickeln, warten und betreuen, und diejenig…\n[p6] (core, begriff) Kann den Begriff Orgware definieren\n  block: 5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS › 5.1. Schichtenmodell der Informatik (5 BE):: **Orgware:** Die organisatorischen Einheiten und Regelungen in einem Betrieb (z. B. Abteilungen, Abläufe, Zuständigkeiten), die dafür sorgen, dass ein Computer…\n[p7] (detail, begriff) Kann die Softwarealterung als Pendant zur Materialermüdung erklären\n  block: Auftrag 1 › Auftrag 1.2 (Pflicht): › 1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern: [!wikipedia] Softwarealterung Die Softwarealterung ist für Software das Pendant zur Materialermüdung. Im Gegensatz zur allgemeinen Meinung unterliegt auch Soft…\n[p8] (core, zusammenhang) Kann die Verschleißfreiheit als Eigenschaft von Software erklären\n  block: Auftrag 1 › Auftrag 1.2 (Pflicht): › 1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern › **Kernmerkmale**: **Verschleißfreiheit:** Fehler entstehen nicht durch Benutzung und kündigen sich daher nicht an (anders als Verschleiß bei physischen Gütern). `SoftwareEngenee…\n[p9] (core, zusammenhang) Kann die Immaterialität von Software und die Gleichheit von Kopie und Original erklären\n  block: Auftrag 1 › Auftrag 1.2 (Pflicht): › 1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern › **Kernmerkmale**: **Immaterialität:** Software ist immateriell, also nicht greifbar. Deshalb sind Kopie und Original identisch. `SoftwareEngeneering.pdf - Seite 19 \"Kopie- und O…\n[p10] (core, zusammenhang) Kann erklären, warum die Korrektheit von Software durch Tests nicht beweisbar ist\n  block: Auftrag 1 › Auftrag 1.2 (Pflicht): › 1.2 b) Besonderheiten von Software im Vergleich zu physischen Gütern › **Kernmerkmale**: **Testbarkeit: (Korrektheit nicht durch Tests beweisbar)** Bei Software ist die vollständige Korrektheit der Funktionalität durch Tests prinzipiell nicht nachw…\n[p11] (core, ablauf) Kann den Kaskadenaufbau der Phasen im Wasserfallmodell beschreiben\n  block: Auftrag 1 › Auftrag 2.1 (Pflicht):: Phasen bauen als Kaskade aufeinander auf.\n[p12] (core, fakt) Weiß, dass im Wasserfallmodell Rücksprünge aber kein Überspringen von Phasen möglich sind\n  block: Auftrag 1 › Auftrag 2.1 (Pflicht):: Rückspringe zur vorherigen Phase möglich aber: kein überspringen einzelner Phasen möglich\n[p13] (core, methode) Kann das Wasserfallmodell mit seinen sechs Phasen aufzeichnen\n  block: Auftrag 1 › Auftrag 2.1 (Pflicht):: **Schema** ![[Pasted image 20261012130210.png]]\n[p14] (core, zusammenhang) Kann Vor- und Nachteile des Wasserfallmodells nennen\n  block: Auftrag 1 › Auftrag 2.1 (Pflicht):: | Vorteile | Nachteile | | ------------------------------------------------------------------------------------------------------------------------------------…\n[p15] (core, begriff) Kann das V-Modell als Erweiterung des Wasserfallmodells einordnen\n  block: Auftrag 1 › Auftrag 2.2 (Pflicht):: Erweiterung des Wasserfallmodells, in dem aber keine strikten zeitlichen Abfolgen und keine Abnahmen am Ende der einzelnen Phasen vorhanden ist.\n[p16] (core, zusammenhang) Kann Verifikation und Validierung im V-Modell unterscheiden\n  block: Auftrag 1 › Auftrag 2.2 (Pflicht):: **<mark style=\"background: #fce7e7;\">verifiziert</mark>:** Wird ein korrektes Produkt entwickelt? und\n[p17] (core, zusammenhang) Kann das V-Modell mit dem Wasserfallmodell in Aufbau und Anwendung vergleichen\n  block: Auftrag 1 › Auftrag 2.2 (Pflicht): › Aufgabe:: | Aspekt | **Wasserfallmodell** | V-Modell | | ------------- | ------------------------------------------------------------------------------------------------…\n[p18] (core, ablauf) Kann die vier Sektoren eines Durchlaufs im Spiralmodell nennen\n  block: Auftrag 1 › Auftrag 3.1 (Pflicht):: Im Spiralmodell beginnt der Lebenszyklus eines Projekts im Zentrum der Spirale und verläuft auf ihr nach außen hin. Die einzelnen Windungen sind in vier Sektor…\n[p19] (core, zusammenhang) Kann die Rolle des Risikomanagements in jedem Durchlauf des Spiralmodells erklären\n  block: Auftrag 1 › Auftrag 3.1 (Pflicht):: **Rolle des Risikomanagement in jedem Durchlauf:** Das Risikomanagement ist dafür da Alternativen zu Evaluieren und Risiken zu Erkennen, Abzuschätzen und zu Re…\n[p20] (core, begriff) Kann das Grundprinzip von Extreme Programming beschreiben\n  block: Auftrag 1 › Auftrag 3.2 (Pflicht): › **Quellenmaterial:**: XP -> eXtreme Programming Bei XP findet die Entwicklung in kleinen Schritten statt. Dadurch werden Kommunikation und Tests besonders wichtig\n[p21] (core, begriff) Kann Test-driven Development als Testen vor der Implementierung erklären\n  block: Auftrag 1 › Auftrag 3.2 (Pflicht): › **Quellenmaterial:**: [!google] Test-driven development ✨ **AI-Overview** <br><br> Test-driven development (TDD) is <mark style=\"background: #e7f3fb;\">a software design process wher…\n[p22] (core, zusammenhang) Kann den zentralen Unterschied zwischen Spiralmodell und Wasserfallmodell nennen\n  block: 5. ERFOLGSKONTROLLE / ABZUGEBENDES ERGEBNIS › 5.3. Vorgehensmodelle (10 BE):: c) Welcher zentrale Faktor unterscheidet das Spiralmodell nach Boehm vom Wasserfallmodell? (2 BE)"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "stats": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "begriff",
+                                  "zusammenhang",
+                                  "ablauf",
+                                  "formel",
+                                  "methode",
+                                  "fakt"
+                                ]
+                              },
+                              "tier": {
+                                "type": "string",
+                                "enum": [
+                                  "core",
+                                  "detail"
+                                ]
+                              },
+                              "from": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "anchor": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "text",
+                              "kind",
+                              "tier",
+                              "from",
+                              "anchor"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "stats"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"1b9c4410-fed9-4d90-b8b5-c2d5d0f38fd5\",\"object\":\"chat.completion\",\"created\":1793395160,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_l8sxQCr3lS8PUkqpQbFE4473\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"stats\\\": [{\\\"text\\\": \\\"Kann erklären, warum Softwareentwicklung als Kreislauf dargestellt wird\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p1\\\"], \\\"anchor\\\": \\\"p1\\\"}, {\\\"text\\\": \\\"Weiß, dass schon eine sehr kleine Fehlerquote bei Software gravierende Folgen hat\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p2\\\"], \\\"anchor\\\": \\\"p2\\\"}, {\\\"text\\\": \\\"Kann Hardware, Software, Menware und Orgware als Schichten der Informatik definieren\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p3\\\", \\\"p4\\\", \\\"p5\\\", \\\"p6\\\"], \\\"anchor\\\": \\\"p3\\\"}, {\\\"text\\\": \\\"Kann Verschleißfreiheit, Immaterialität (Kopie gleich Original) und Softwarealterung als Besonderheiten von Software erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p7\\\", \\\"p8\\\", \\\"p9\\\"], \\\"anchor\\\": \\\"p8\\\"}, {\\\"text\\\": \\\"Kann erklären, warum die Korrektheit von Software durch Tests nicht beweisbar ist\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p10\\\"], \\\"anchor\\\": \\\"p10\\\"}, {\\\"text\\\": \\\"Kann das Wasserfallmodell mit seinen sechs Phasen als Kaskade aufzeichnen und erklären\\\", \\\"kind\\\": \\\"methode\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p11\\\", \\\"p13\\\"], \\\"anchor\\\": \\\"p13\\\"}, {\\\"text\\\": \\\"Weiß, dass im Wasserfallmodell Rücksprünge zur vorherigen Phase, aber kein Überspringen von Phasen möglich sind\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p12\\\"], \\\"anchor\\\": \\\"p12\\\"}, {\\\"text\\\": \\\"Kann Vor- und Nachteile des Wasserfallmodells nennen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p14\\\"], \\\"anchor\\\": \\\"p14\\\"}, {\\\"text\\\": \\\"Kann das V-Modell als Erweiterung des Wasserfallmodells ohne strikte zeitliche Abfolge und ohne Phasenabnahmen einordnen\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p15\\\"], \\\"anchor\\\": \\\"p15\\\"}, {\\\"text\\\": \\\"Kann Verifikation und Validierung im V-Modell unterscheiden\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p16\\\"], \\\"anchor\\\": \\\"p16\\\"}, {\\\"text\\\": \\\"Kann das V-Modell mit dem Wasserfallmodell in Aufbau und Anwendung vergleichen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p17\\\"], \\\"anchor\\\": \\\"p17\\\"}, {\\\"text\\\": \\\"Kann die vier Sektoren eines Durchlaufs im Spiralmodell nennen\\\", \\\"kind\\\": \\\"ablauf\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p18\\\"], \\\"anchor\\\": \\\"p18\\\"}, {\\\"text\\\": \\\"Kann die Rolle des Risikomanagements in jedem Durchlauf des Spiralmodells erklären und den zentralen Unterschied zum Wasserfallmodell nennen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\", \\\"from\\\": [\\\"p19\\\", \\\"p22\\\"], \\\"anchor\\\": \\\"p19\\\"}, {\\\"text\\\": \\\"Kann das Grundprinzip von Extreme Programming mit kleinen Entwicklungsschritten beschreiben\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p20\\\"], \\\"anchor\\\": \\\"p20\\\"}, {\\\"text\\\": \\\"Kann Test-driven Development als Testen vor der Implementierung erklären\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"detail\\\", \\\"from\\\": [\\\"p21\\\"], \\\"anchor\\\": \\\"p21\\\"}]}, \\\"reason\\\": null}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":3257,\"completion_tokens\":934,\"total_tokens\":4191,\"prompt_tokens_details\":{\"cached_tokens\":128},\"prompt_cache_hit_tokens\":128,\"prompt_cache_miss_tokens\":3129},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

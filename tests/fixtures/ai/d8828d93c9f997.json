@@ -1,0 +1,96 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou decide which learning goals (\"atomic stats\") a German high-school exam covers. You get the exam's title, date, subject, the student's own description of what will be asked (informal German, may name chapters, topics, pages or examples) and the subject's topic tree; every learning goal has a temp id like \"s3\". Pick every goal the description includes: a named chapter or topic includes all goals below it, examples (\"z.B. …\", \"und so\", \"usw.\") stand for their whole topic, including the parts of it the description does not name (Vorgehensmodelle, \"also A, B und so\" = every model below Vorgehensmodelle). Only an explicit exclusion removes something. Leave out goals the description excludes or that clearly belong to other topics. If the description is empty or says nothing specific, pick the goals of the topics the title names. Answer only with temp ids from the tree.\n\n\"statIds\": the chosen temp ids. \"note\": one short German sentence on what you included (no ids)."
+        },
+        {
+          "role": "user",
+          "content": "Exam: Klausur Softwaretechnik\nDate: 2026-11-16\nSubject: Informatik Systeme LK\n\nDescription of the scope (the student's words):\nDie Vorgehensmodelle, also Wasserfall, V-Modell und so, plus was Software von Hardware unterscheidet. XP lässt er weg, RAID kommt auch nicht dran.\n\nTopic tree with learning goals:\n## Hardware, Software, Menware, Orgware\n- s1: Kann den Begriff Hardware als Gesamtheit aller physischen Funktionseinheiten eines Computersystems definieren\n- s2: Kann den Begriff Software als Gesamtheit aller Programme und Daten eines Computersystems definieren\n- s3: Kann den Begriff Menware als alle Menschen definieren, die ein Computersystem entwickeln, warten, betreuen oder benutzen\n- s4: Kann den Begriff Orgware als organisatorische Einheiten und Regelungen eines Betriebs definieren, die ein Computersystem reibungslos funktionieren lassen\n- s5: Kann Begriffe wie Betriebssystem, Server, Entwicklerteam und Sicherheitsrichtlinie den Schichten Hardware, Software, Menware und Orgware zuordnen\n## Besonderheiten von Software\n- s6: Kann die Verschleißfreiheit von Software erklären: Fehler entstehen nicht durch Benutzung und kündigen sich daher nicht an\n- s7: Kann die Immaterialität von Software erklären und begründen, warum Kopie und Original identisch sind\n- s8: Kann erklären, warum die Korrektheit von Software durch Tests prinzipiell nicht nachweisbar ist\n- s9: Weiß, dass Softwarealterung das Pendant zur Materialermüdung ist und Software trotz fehlenden Verschleißes begrenzt lebt\n- s10: Kann begründen, warum Tests nur Stichproben sind und keinen gefundenen Fehler nicht gleich Fehlerfreiheit bedeutet\n## Vorgehensmodelle\n- s11: Kann die sechs Phasen des Wasserfallmodells in ihrer Reihenfolge nennen\n- s12: Kann den Kaskadenaufbau des Wasserfallmodells beschreiben: Phasen bauen aufeinander auf, Rücksprünge sind möglich, Überspringen nicht\n- s13: Kann Vor- und Nachteile des Wasserfallmodells nennen und erklären\n- s14: Kann das V-Modell als Erweiterung des Wasserfallmodells mit festen Prüfphasen beschreiben\n- s15: Kann die Begriffe Verifikation (wird ein korrektes Produkt entwickelt?) und Validierung (wird das richtige Produkt entwickelt?) unterscheiden\n- s16: Kann Vor- und Nachteile des V-Modells nennen und erklären\n- s17: Kann Aufbau und Anwendung von Wasserfallmodell und V-Modell vergleichen\n- s18: Kann die vier Sektoren eines Durchlaufs im Spiralmodell nennen und die Spirale von innen nach außen beschreiben\n- s19: Kann die Rolle des Risikomanagements im Spiralmodell erklären: Alternativen bewerten, Risiken erkennen, abschätzen und reduzieren\n- s20: Kann Vor- und Nachteile des Spiralmodells nennen und erklären\n- s21: Kann das Wasserfallmodell als lineares Modell einem agilen Ansatz wie XP gegenüberstellen\n- s22: Kann die Grundannahme von Extreme Programming erklären, dass Anforderungen zu Projektbeginn oft unklar sind und sich ändern\n- s23: Kann Test-driven Development beschreiben: Tests werden vor dem eigentlichen Produktionscode geschrieben\n- s24: Kann den iterativen Charakter und die Risikoanalyse im Spiralmodell als zentrale Unterschiede zum linearen Wasserfallmodell benennen\n## RAID\n- s25: Kann den Begriff RAID definieren und den Zweck der Hochverfügbarkeit beschreiben\n- s26: Kann das Prinzip der Datenrekonstruktion mittels Paritätsinformationen und Checksummen erklären\n- s27: Kann die Funktionsweise, Vor- und Nachteile von RAID 0 (Striping) beschreiben\n- s28: Kann die Funktionsweise, Vor- und Nachteile von RAID 1 (Spiegelung) beschreiben"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "statIds": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "statIds",
+                        "note"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"8d91f8b7-728f-4830-ba11-f32ad144c46e\",\"object\":\"chat.completion\",\"created\":1793392443,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_FTJmYFCXd097vckcGljg8343\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"statIds\\\": [\\\"s6\\\", \\\"s7\\\", \\\"s8\\\", \\\"s9\\\", \\\"s10\\\", \\\"s11\\\", \\\"s12\\\", \\\"s13\\\", \\\"s14\\\", \\\"s15\\\", \\\"s16\\\", \\\"s17\\\", \\\"s18\\\", \\\"s19\\\", \\\"s20\\\", \\\"s24\\\"], \\\"note\\\": \\\"Vorgehensmodelle ohne XP (Wasserfall, V-Modell, Spiralmodell inkl. Vergleich) sowie die Besonderheiten von Software; RAID und XP ausgelassen.\\\"}, \\\"reason\\\": null}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":1620,\"completion_tokens\":176,\"total_tokens\":1796,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":1620},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

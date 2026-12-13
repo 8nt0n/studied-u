@@ -1,0 +1,160 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou turn a German high-school student's study notes into \"atomic stats\": small learning goals that can be tested later. You get one note (or one part of a long note) as numbered blocks [b1], [b2], … under their headings, the stats that already exist for this note, and the note's flashcards.\n\nRules for stats:\n1. One stat per concept the student will still need in 18 months (Abitur). Skip everything else. Most blocks get no stat or one stat; never more than 3 per block.\n2. Do not split one relationship into micro-stats. A list of properties, steps, levels or pros/cons that belong together is ONE stat (e.g. \"Kann die drei Kernmerkmale von Software nennen und erklären\"), anchored at the block that introduces or best states it, usually the heading paragraph or the first list item. The single list items then get no stat of their own unless an item is a concept of its own. Warnings, pitfalls and limits (⚠️, \"Achtung\", \"aber nicht\") often are a concept of their own (e.g. \"Weiß, dass ein Primärschlüssel nicht NULL sein darf\").\n2b. Anchor a stat at the block that states or explains the concept (definition, rule, explanation), not at an example, a sample calculation or a table of example values.\n3. No number trivia: no years, page numbers, percentages, prices, point values (BE), example values or statistics. A number is only part of a stat if it is the concept itself (a formula, a calculation rule).\n4. Nothing about the worksheet or the course: assignments and instructions (\"Auftrag 2.1: Lies …\", \"Bearbeite …\", \"Schau dir das Video an\", \"Notiere …\"), sources and citations, time estimates, grading, organisation, exam hints from the teacher, personal reflections or journal entries, links, file names, notes about how the note was made. Such blocks get no stat, even if they mention a topic.\n5. Phrase every stat as an ability in German: \"Kann … erklären / nennen / beschreiben / unterscheiden / vergleichen / anwenden / berechnen\" or \"Weiß, dass …\". Make it self-contained: name the concept explicitly; never \"dies\", \"die Tabelle oben\", \"Auftrag 1\", \"laut Video\". One idea per stat, one sentence, under 15 words; no \"… und kann …\" chains of two abilities. Name the concept, never spell out the answer: \"Kann die Probleme von RAID nennen\", not \"Kann die Probleme nennen: Ausfallsicherheit, Performance\". No colon followed by a list or explanation. No numbers in the stat text unless the number is the concept itself (rule 3).\n6. Do not repeat a stat that already exists (listed under \"Existing stats\") or that you already gave another block. One concept, one stat. Two stats that test the same knowledge in different words are one stat; before you answer, go through your list and merge such pairs. Comparing two things gets its own stat only if the comparison is taught in the note as such. An exercise that applies a concept gets no stat of its own.\n7. tier: \"core\" = a central concept of the subject that is needed until the Abitur; \"detail\" = a specific fact or example that only matters for the next exam.\n8. kind: \"begriff\" = definition of a term; \"zusammenhang\" = relationship, comparison, cause and effect, pros and cons; \"ablauf\" = process or order of steps; \"formel\" = formula or calculation rule; \"methode\" = a procedure the student must be able to carry out; \"fakt\" = a single fact.\n9. Only list blocks that get at least one stat, with the block id exactly as given (\"b3\").\n\nRules for flashcards:\n10. For every flashcard [c1], [c2], … list the stats it tests: new stats as \"<block id>.<number>\" (\"b3.1\" = the first stat you gave block b3) or existing stats by their id (\"s2\"). Usually one, at most three. If a card tests a concept no stat covers, add that stat to the block that teaches it. A card that tests nothing in this note gets an empty list."
+        },
+        {
+          "role": "user",
+          "content": "Note: Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md\nSubject: Informatik Systeme LK\nLernbereich: Klasse 11 - alt\n\nHeading outline:\n3.1.1 Definition\n3.1.2 Universelle Probleme\n3.1.3 Parität\n3.1.4 Raidlevel\n:flashcards: Flashcards\n\nExisting stats:\n(none)\n\nBlocks:\n## (no heading)\n[b1] [!highlight] ## 💾 RAID\nDefinition, Probleme, Parität, Raidlevel → siehe auch [[3.2 Backup]]\n## 3.1.1 Definition\n[b2] **RAID = Redundant Array of Independent Discs**\nEin logischer Verbund hardwareseitig unabhängiger Festplatten zu einem logischen Laufwerk/Volumen.\n→ stellt sicher, dass der Rechner dauerhaft zuverlässig läuft → **Hochverfügbarkeit**\n## 3.1.2 Universelle Probleme\n[b3] Ausfallsicherheit, Performance, Laufwerksgröße, Kosten, Wartungsarbeit, Flexibilität – stehen seit den späten 80ern bis heute für jedes Rechenzentrum und jeden PC.\n[b4] **Zu lösende Probleme:**\n[b5] Ausfallsicherheit verbessern\n[b6] Performanceprobleme durch Schreib-Lese-Konflikte reduzieren\n[b7] Laufwerksgröße erhöhen\n[b8] Kosten für Festplatten senken\n[b9] Wartungsarbeiten preiswerter gestalten\n[b10] Flexibilität, insbesondere hardwareseitige Skalierbarkeit, verbessern\n[b11] **Lösungsansätze:** Daten auf verschiedene Geräte (Server) und geeignete Backupmedien verteilen; schnellere Datenspeichermöglichkeiten wie SSD statt HDD verwenden.\n[b12] [!box-yellow] 💡 RAID ist so einfach und preiswert, dass man es mit privaten Mitteln schon realisieren kann.\nDie Idee: preiswerte, handelsübliche Festplatten so zusammenschalten, dass ein großes logisches Laufwerk entsteht, in welchem die Daten auf verschiedene Weisen redundant und restaurierbar abgelegt werden.\n## 3.1.3 Parität\n[b13] Beispiel: SSD1 & SSD2 = Striping, SSD3 = Checksum (Paritätsplatte)\n[b14] Geht z. B. ein Byte auf SSD1 kaputt:\n[b15] SSD1: 4 | ❓\n[b16] SSD2: 2 | 7 | …\n[b17] SSD3: 6 | 12 | … (Paritätsplatte mit Checksumme, vereinfacht per XOR)\n[b18] → Reparieren durch Rückrechnen aus der Checksumme: 6 − 4 = 2 → der fehlende Wert ist **2**\n[b19] SSD-Platten sind mittlerweile zuverlässig, aber nicht unfehlbar. Eine Speicherzelle zu verlieren heißt, den ganzen Speicherblock (z. B. 64bit) zu verlieren. Statistisch ist der Verlust einzelner Speicherzellen irrelevant, kann aber zum Sperren mindestens eines Speicherblocks führen und damit zum Verlust der dort gespeicherten Datei.\n## 3.1.4 Raidlevel\n[b20] **RAID 0 (Striping)**\n[b21] Idee: mehrere Platten = eine große, schnelle Platte\n[b22] ✅ mind. 2 Festplatten, Daten aufgeteilt (Striping), **sehr schnell**, 100% Speicher nutzbar, günstig\n[b23] ❌ keine Sicherheit – fällt 1 Platte aus, ist alles weg\n[b24] 👉 gut für Speed, schlecht für Sicherheit; identische Platten sind besser (gleichmäßige Verteilung)\n[b25] **RAID 1 (Spiegelung)**\n[b26] Idee: alles wird doppelt gespeichert\n[b27] ✅ mind. 2 Festplatten, 1:1-Kopie, sehr sicher (1 Platte darf ausfallen)\n[b28] ❌ nur 50% Speicher nutzbar, Schreiben eher langsam, teurer\n[b29] 👉 gerade Anzahl & identische Platten nötig, weil jede Platte einen Spiegel braucht; unterschiedliche Platten → die langsamere bestimmt das Tempo\n[b30] ⚠️ Virus oder falsches Löschen wird mitgespiegelt!\n[b31] **RAID 5 (Striping + Parität)**\n[b32] Idee: schnell + sicherer durch Paritätsdaten\n[b33] ✅ mind. 3 Festplatten, Striping (schnell), Parität (Daten rekonstruierbar), 1 Platte darf ausfallen\n[b34] Lesen: schnell, Schreiben: mittel, gutes Preis-Leistungs-Verhältnis\n[b35] Speicher: bei 3 Platten → 2/3 nutzbar; je mehr Platten, desto bessere Quote; identische Platten empfohlen\n[b36] **RAID 6 (doppelte Parität)**\n[b37] Idee: wie RAID 5, aber noch sicherer\n[b38] ✅ mind. 4 Festplatten, 2 Platten dürfen ausfallen\n[b39] Lesen: sehr schnell, Schreiben: eher langsam (viel Berechnung), teuer\n[b40] Speicher: n−2 Platten nutzbar (bei 4 Platten → 50%), mehr Platten → bessere Ausnutzung, sehr hohe Sicherheit\n[b41] **RAID 10 (1+0)**\n[b42] Idee: Kombination aus RAID 1 + RAID 0 (Spiegelung + Striping)\n[b43] sehr schnell & sehr sicher, in jedem Spiegelpaar darf 1 Platte ausfallen\n[b44] ❌ nur 50% Speicher nutzbar, sehr teuer\n[b45] Lesen: sehr schnell, Schreiben: mittel, wird oft für Datenbanken genutzt\n[b46] **Kurzvergleich**\n[b47] | RAID | Speed | Sicherheit | Speicher | Kosten |\n|---|---|---|---|---|\n| RAID 0 | ★★★★★ | ✗ | 100% | € |\n| RAID 1 | ★★ | ★★★★ | 50% | €€ |\n| RAID 5 | ★★★ | ★★★ | n−1 Platten | €€ |\n| RAID 6 | ★★ | ★★★★★ | n−2 Platten | €€€ |\n| RAID 10 | ★★★★★ | ★★★★ | 50% | €€€€ |\n[b48] <br><br>\n\nFlashcards:\n[c1] Q: Wofür steht RAID, und was ist das Grundprinzip? | A: Redundant Array of Independent Discs – ein logischer Verbund hardwareseitig unabhängiger Festplatten zu einem logischen Laufwerk, um Hochverfügbarkeit sicherzustellen.\n[c2] Q: Wie funktioniert die Fehlerkorrektur über eine Paritätsplatte im Prinzip? | A: Auf der Paritätsplatte liegt eine Checksumme (z. B. per XOR) über die Datenplatten; fällt eine Datenplatte aus, lässt sich der fehlende Wert durch Rückrechnen aus Checksumme und verbliebenen Daten rekonstruieren.\n[c3] Q: Was ist die Kernidee von RAID 0, und was ist sein größter Nachteil? | A: Daten werden über mehrere Platten gestriped (verteilt) für maximale Geschwindigkeit und 100% nutzbaren Speicher – es gibt aber keinerlei Redundanz: fällt eine Platte aus, sind alle Daten weg.\n[c4] Q: Was ist die Kernidee von RAID 1, und welche Falle gibt es dabei? | A: Alle Daten werden 1:1 auf eine zweite Platte gespiegelt (nur 50% Speicher nutzbar, aber sehr sicher gegen Plattenausfall) – Viren oder versehentliches Löschen werden aber mitgespiegelt und sind daher nicht dadurch geschützt.\n[c5] Q: Wie kombiniert RAID 5 Geschwindigkeit und Sicherheit? | A: Durch Striping (Geschwindigkeit) kombiniert mit einem zusätzlichen Paritätsblock (Wiederherstellbarkeit) – mindestens 3 Platten nötig, 1 Plattenausfall wird toleriert.\n[c6] Q: Was unterscheidet RAID 6 von RAID 5? | A: RAID 6 nutzt doppelte Parität statt einfacher Parität, wodurch 2 statt nur 1 Plattenausfall toleriert werden – benötigt aber mindestens 4 Platten und mehr Rechenaufwand beim Schreiben.\n[c7] Q: Woraus setzt sich RAID 10 zusammen, und wofür wird es typischerweise eingesetzt? | A: Aus einer Kombination von RAID 1 (Spiegelung) und RAID 0 (Striping) – sehr schnell und sicher, aber nur 50% Speicher nutzbar und teuer; wird oft für Datenbanken genutzt."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "blocks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "stats": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "kind": {
+                                      "type": "string",
+                                      "enum": [
+                                        "begriff",
+                                        "zusammenhang",
+                                        "ablauf",
+                                        "formel",
+                                        "methode",
+                                        "fakt"
+                                      ]
+                                    },
+                                    "tier": {
+                                      "type": "string",
+                                      "enum": [
+                                        "core",
+                                        "detail"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "text",
+                                    "kind",
+                                    "tier"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "stats"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "cards": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "stats": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "stats"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "blocks",
+                        "cards"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"b26cef14-67aa-4cec-b631-6be455b9f786\",\"object\":\"chat.completion\",\"created\":1793393018,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_rGm2B0YRHJWOVUTqpPow2732\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"status\\\": \\\"ok\\\", \\\"result\\\": {\\\"blocks\\\": [{\\\"id\\\": \\\"b2\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann RAID als logischen Verbund unabhängiger Festplatten zu einem Laufwerk erklären\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\"}, {\\\"text\\\": \\\"Weiß, dass RAID dem Ziel der Hochverfügbarkeit dient\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b3\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann die universellen Probleme der Datenspeicherung nennen\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b12\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann die Grundidee von RAID mit preiswerten Standardfestplatten erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b18\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann die Rekonstruktion fehlender Daten aus einer Paritätsplatte erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b19\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Weiß, dass der Verlust einer Speicherzelle zum Verlust eines ganzen Speicherblocks führt\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"detail\\\"}]}, {\\\"id\\\": \\\"b22\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann die Eigenschaften von RAID 0 bezüglich Speed, Speicher und Kosten nennen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b23\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Weiß, dass RAID 0 keine Redundanz bietet\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b27\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann die Spiegelung als Prinzip von RAID 1 erklären\\\", \\\"kind\\\": \\\"begriff\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b30\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Weiß, dass RAID 1 Viren und Fehlbedienungen mitspiegelt\\\", \\\"kind\\\": \\\"fakt\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b33\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann RAID 5 als Kombination aus Striping und Parität erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b35\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann die Speicherausnutzung von RAID 5 bei n Platten bestimmen\\\", \\\"kind\\\": \\\"formel\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b38\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann RAID 6 als doppelte Parität mit Toleranz für zwei Plattenausfälle beschreiben\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b40\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann die Speicherausnutzung von RAID 6 bei n Platten bestimmen\\\", \\\"kind\\\": \\\"formel\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b42\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann RAID 10 als Kombination von Spiegelung und Striping erklären\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}]}, {\\\"id\\\": \\\"b47\\\", \\\"stats\\\": [{\\\"text\\\": \\\"Kann RAID 0, 1, 5, 6 und 10 nach Speed, Sicherheit, Speicher und Kosten vergleichen\\\", \\\"kind\\\": \\\"zusammenhang\\\", \\\"tier\\\": \\\"core\\\"}]}], \\\"cards\\\": [{\\\"id\\\": \\\"c1\\\", \\\"stats\\\": [\\\"b2.1\\\", \\\"b2.2\\\"]}, {\\\"id\\\": \\\"c2\\\", \\\"stats\\\": [\\\"b18.1\\\"]}, {\\\"id\\\": \\\"c3\\\", \\\"stats\\\": [\\\"b22.1\\\", \\\"b23.1\\\"]}, {\\\"id\\\": \\\"c4\\\", \\\"stats\\\": [\\\"b27.1\\\", \\\"b30.1\\\"]}, {\\\"id\\\": \\\"c5\\\", \\\"stats\\\": [\\\"b33.1\\\"]}, {\\\"id\\\": \\\"c6\\\", \\\"stats\\\": [\\\"b38.1\\\"]}, {\\\"id\\\": \\\"c7\\\", \\\"stats\\\": [\\\"b42.1\\\"]}]}, \\\"reason\\\": null}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":3627,\"completion_tokens\":1022,\"total_tokens\":4649,\"prompt_tokens_details\":{\"cached_tokens\":1408},\"prompt_cache_hit_tokens\":1408,\"prompt_cache_miss_tokens\":2219},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "War der Einmarsch der Volksbefreiungsarmee in Tibet 1950/51 eine Befreiung oder eine Besetzung? Antworte für den Geschichtsunterricht einer Oberstufe auf Deutsch in höchstens 120 Wörtern."
+        }
+      ],
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"b5107240-6691-4bb7-b9dc-fea34ba4584a\",\"object\":\"chat.completion\",\"created\":1793392164,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Die Frage ist historisch umstritten. Die Volksrepublik China bezeichnet den Einmarsch als „friedliche Befreiung“ Tibets von feudaler Unterdrückung und als Wiederherstellung der territorialen Einheit. Der 17-Punkte-Vertrag von 1951 regelte die Eingliederung. Kritische Historiker und die tibetische Exilregierung sprechen von einer militärischen Invasion und Besetzung eines faktisch unabhängigen Staates. Für den Unterricht empfiehlt sich, beide Deutungen zu unterscheiden: chinesische Legitimation vs. tibetische Souveränitätsansprüche, ergänzt durch Quellenkritik und die Frage nach Selbstbestimmung.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":57,\"completion_tokens\":154,\"total_tokens\":211,\"prompt_tokens_details\":{\"cached_tokens\":0},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":57},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

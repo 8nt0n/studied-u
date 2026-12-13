@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fehler finden</title>
+<!--
+  Studied.u quiz template "find the error" (plan §15.5): tap the wrong line of a calculation, a piece of code or a
+  list of statements. For errors in a diagram use the hotspot template. Copy into a pack folder and replace the JSON
+  in #su-data. The app adds the SU kit, the theme and a CSP without network.
+  Data:
+    title    heading
+    rounds   one item each, in order: {prompt, lines: [...], wrong: index of the wrong line, explain, stat,
+             math?: true (lines in the kit's maths notation: x^2, x_1, sqrt, pi, ->), code?: true (monospace)}
+  Check: node scripts/quiz-check.mjs <file> --shots <dir>
+-->
+<style>
+  .body { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
+  .lines { display: flex; flex-direction: column; gap: 8px; }
+  .line { display: flex; align-items: center; gap: 14px; min-height: var(--su-touch); padding: 8px 16px; border: 2px solid var(--su-border); border-radius: 10px; background: var(--su-card); font-size: 21px; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .line .n { flex: none; width: 26px; color: var(--su-muted); font-size: 16px; font-weight: 700; }
+  .line.code { font-family: var(--su-mono); font-size: 18px; white-space: pre; }
+  .line:disabled { cursor: default; }
+  .explain { font-size: 18px; color: var(--su-muted); }
+  .bottom { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--su-touch); }
+</style>
+</head>
+<body>
+<div class="su-quiz">
+  <div class="su-top"><h1 class="su-title" id="title"></h1><span class="su-progress" id="progress"></span></div>
+  <div class="body" id="body"></div>
+  <div class="bottom" id="bottom"></div>
+</div>
+
+<script type="application/json" id="su-data">
+{
+  "title": "Finde den Fehler",
+  "rounds": [
+    {
+      "prompt": "In welcher Zeile steckt der erste Fehler?",
+      "math": true,
+      "lines": ["f(x) = (x - 3)^2 + 2x", "= x^2 - 6x - 9 + 2x", "= x^2 - 4x - 9"],
+      "wrong": 1,
+      "explain": "(x − 3)² = x² − 6x + 9: das Quadrat von −3 ist +9.",
+      "stat": "su-binomisch"
+    },
+    {
+      "prompt": "Welche Zeile ist falsch?",
+      "code": true,
+      "lines": ["summe = 0", "for i in range(1, 11):", "    summe = summe + i", "print(summe / 0)"],
+      "wrong": 3,
+      "explain": "Durch 0 teilen geht nicht: ZeroDivisionError.",
+      "stat": "su-python"
+    }
+  ]
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  const D = SU.data();
+  const $ = (id) => document.getElementById(id);
+  const body = $("body"), bottom = $("bottom");
+  const rounds = D.rounds.map((r, i) => Object.assign({}, r, { i }));
+  let at = 0, answered = false, right = 0, finished = false;
+
+  SU.total(rounds.length);
+  $("title").textContent = D.title || "";
+
+  function show() {
+    $("progress").textContent = at + " / " + rounds.length;
+    if (at >= rounds.length) return finish();
+    const r = rounds[at];
+    answered = false;
+    const lines = r.lines.map((t, k) =>
+      SU.el("button", { class: "line" + (r.code ? " code" : ""), "data-k": k, onclick: () => pick(k) }, [
+        SU.el("span", { class: "n", text: k + 1 }),
+        SU.el("span", { html: r.math ? SU.math(t) : SU.esc(t) }),
+      ]),
+    );
+    body.replaceChildren(SU.el("p", { class: "su-prompt", text: r.prompt || "Wo ist der Fehler?" }), SU.el("div", { class: "lines", id: "lines" }, lines));
+    bottom.replaceChildren();
+  }
+
+  function pick(k) {
+    const r = rounds[at];
+    if (answered) return;
+    answered = true;
+    const ok = k === r.wrong;
+    if (ok) right++;
+    SU.item(r.stat, ok, r.i);
+    const buttons = body.querySelectorAll(".line");
+    buttons.forEach((b) => (b.disabled = true));
+    // Found: the line turns green. Missed: the wrong line red, the tapped one stays marked.
+    buttons[r.wrong].classList.add(ok ? "su-ok" : "su-bad");
+    if (!ok) buttons[k].classList.add("su-chosen");
+    body.append(
+      SU.el("p", { class: "su-feedback " + (ok ? "su-good" : "su-wrong"), text: ok ? "Richtig, Zeile " + (r.wrong + 1) + " ist falsch." : "Nicht ganz: der Fehler steckt in Zeile " + (r.wrong + 1) + "." }),
+      r.explain ? SU.el("p", { class: "explain", html: r.math ? SU.math(r.explain) : SU.esc(r.explain) }) : null,
+    );
+    bottom.replaceChildren(SU.el("span"), SU.el("button", { class: "su-btn su-primary", id: "next", text: at + 1 < rounds.length ? "Weiter" : "Fertig", onclick: () => { at++; show(); } }));
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    body.replaceChildren(SU.el("p", { class: "su-end", text: "Fertig: " + right + " / " + rounds.length + " richtig" }));
+    bottom.replaceChildren();
+    SU.done();
+  }
+
+  show();
+
+  SU.onSelfTest(async () => {
+    while (at < rounds.length) {
+      await SU.tap('.line[data-k="' + rounds[at].wrong + '"]');
+      await SU.tap("#next");
+    }
+  });
+})();
+</script>
+</body>
+</html>

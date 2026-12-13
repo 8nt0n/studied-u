@@ -1,0 +1,328 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/beta/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer with a JSON object {\"status\": \"ok\", \"result\": …, \"reason\": null}. If you cannot or will not do this task completely and correctly, for any reason, answer only with {\"status\": \"cannot_answer\", \"result\": null, \"reason\": \"<short reason>\"}. Never return a partial or invented result.\n\nYou write practice tasks for a German high-school student (Oberstufe, Abitur). Each task trains \"atomic stats\": small learning goals from the student's own notes (\"Kann … erklären\", \"Weiß, dass …\"). You get the stats with the note block they come from.\n\nWrite the requested number of tasks per stat at the requested levels. All task text in German, du-form, short and exam-like. Use only facts from the source block or basic, uncontroversial school knowledge that the stat clearly requires; never invent numbers, names or details the block does not support.\n\nLevels:\n- 0 = recognize / warm-up: \"mc\" (single answer, 3–4 options), \"match\" (3–5 pairs) or an easy \"cloze\".\n- 1 = recall: \"cloze\", \"order\" (only for real sequences/processes, 3–7 steps), \"numeric\" (only for calculations), or a short \"short\" question asking to name/define.\n- 2 = apply / transfer: \"short\" (explain, justify, compare, apply to a new example), a scenario \"mc\", or a \"numeric\" calculation with a new example.\nPrefer varied types. A task may test several of the given stats when they belong together; list all of them in \"stats\".\n\nFields per type (all other fields null):\n- mc: question, options (2–5, distinct, similar length, plausible distractors; no \"alle\"/\"keine der genannten\"), correct (index list, exactly ONE index unless the question says \"Wähle alle richtigen\"), explanation (1 sentence why).\n- cloze: text with gaps written as {{0}}, {{1}} … (1–3 gaps, each marker exactly once, the answer must not appear elsewhere in the text), gaps (answer = 1–3 words; variants = other correct spellings/synonyms).\n- match: question (instruction), pairs (left term, right short definition; 3–5 pairs, all distinct).\n- order: question (instruction), steps in the CORRECT order.\n- numeric: question, answers (numbers; several = a set like all Nullstellen), tolerance (≥ 0), unit (or null).\n- short: question, rubric (2–4 key points a full answer must contain, each checkable), modelAnswer (2–4 sentences).\n\"seconds\" = realistic time to answer (10–240)."
+        },
+        {
+          "role": "user",
+          "content": "Subject: Geschichte\n\nSource blocks:\n[b1] (note: Tiananmen 1989, heading: Protestbewegung 1989)\nIm Frühjahr 1989 forderten Studierende auf dem Tiananmen-Platz in Peking politische Reformen. In der Nacht zum 4. Juni ließ die Führung das Militär gegen die Demonstrierenden vorgehen.\n\nStats (write one task per listed level):\n[s1] Kann die Ereignisse vom 4. Juni 1989 in Peking beschreiben und bewerten (kind: zusammenhang, tier: core, block: b1, levels: 0, 1, 2)"
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "submit_result",
+            "description": "Submit the answer envelope.",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "cannot_answer"
+                  ]
+                },
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "tasks": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "mc",
+                                  "cloze",
+                                  "match",
+                                  "order",
+                                  "numeric",
+                                  "short"
+                                ]
+                              },
+                              "level": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2
+                              },
+                              "stats": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "seconds": {
+                                "type": "integer",
+                                "minimum": 5,
+                                "maximum": 600
+                              },
+                              "question": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "options": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "correct": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "explanation": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "text": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "gaps": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "answer": {
+                                          "type": "string"
+                                        },
+                                        "variants": {
+                                          "anyOf": [
+                                            {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "answer",
+                                        "variants"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "pairs": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "left": {
+                                          "type": "string"
+                                        },
+                                        "right": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "left",
+                                        "right"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "steps": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "answers": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "tolerance": {
+                                "anyOf": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "unit": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "rubric": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "modelAnswer": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "level",
+                              "stats",
+                              "seconds",
+                              "question",
+                              "options",
+                              "correct",
+                              "explanation",
+                              "text",
+                              "gaps",
+                              "pairs",
+                              "steps",
+                              "answers",
+                              "tolerance",
+                              "unit",
+                              "rubric",
+                              "modelAnswer"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "tasks"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "status",
+                "result",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "submit_result"
+        }
+      },
+      "thinking": {
+        "type": "disabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"ad7cff1e-4312-4316-a897-845dc173fbc7\",\"object\":\"chat.completion\",\"created\":1793392178,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"index\":0,\"id\":\"call_00_y0W9g5A4Xehyvec0NyyL1206\",\"type\":\"function\",\"function\":{\"name\":\"submit_result\",\"arguments\":\"{\\\"result\\\": {\\\"tasks\\\": [{\\\"type\\\": \\\"mc\\\", \\\"level\\\": 0, \\\"stats\\\": [\\\"s1\\\"], \\\"seconds\\\": 30, \\\"question\\\": \\\"Was geschah in der Nacht zum 4. Juni 1989 in Peking?\\\", \\\"options\\\": [\\\"Die Führung ließ das Militär gegen die Demonstrierenden vorgehen.\\\", \\\"Studierende besetzten den Reichstag in Berlin.\\\", \\\"Der Tiananmen-Platz wurde feierlich eröffnet.\\\", \\\"Die Regierung trat geschlossen zurück.\\\"], \\\"correct\\\": [0], \\\"explanation\\\": \\\"Laut Notiz ließ die Führung in der Nacht zum 4. Juni das Militär gegen die Demonstrierenden vorgehen.\\\", \\\"text\\\": null, \\\"gaps\\\": null, \\\"pairs\\\": null, \\\"steps\\\": null, \\\"answers\\\": null, \\\"tolerance\\\": null, \\\"unit\\\": null, \\\"rubric\\\": null, \\\"modelAnswer\\\": null}, {\\\"type\\\": \\\"cloze\\\", \\\"level\\\": 1, \\\"stats\\\": [\\\"s1\\\"], \\\"seconds\\\": 45, \\\"question\\\": \\\"Fülle die Lücken aus.\\\", \\\"options\\\": null, \\\"correct\\\": null, \\\"explanation\\\": null, \\\"text\\\": \\\"Im Frühjahr 1989 forderten {{0}} auf dem Tiananmen-Platz in Peking politische {{1}}. In der Nacht zum 4. Juni ließ die Führung das {{2}} gegen die Demonstrierenden vorgehen.\\\", \\\"gaps\\\": [{\\\"answer\\\": \\\"Studierende\\\", \\\"variants\\\": [\\\"Studenten\\\", \\\"Studentinnen und Studenten\\\"]}, {\\\"answer\\\": \\\"Reformen\\\", \\\"variants\\\": null}, {\\\"answer\\\": \\\"Militär\\\", \\\"variants\\\": [\\\"Heer\\\"]}], \\\"pairs\\\": null, \\\"steps\\\": null, \\\"answers\\\": null, \\\"tolerance\\\": null, \\\"unit\\\": null, \\\"rubric\\\": null, \\\"modelAnswer\\\": null}, {\\\"type\\\": \\\"short\\\", \\\"level\\\": 2, \\\"stats\\\": [\\\"s1\\\"], \\\"seconds\\\": 120, \\\"question\\\": \\\"Beschreibe die Protestbewegung 1989 in Peking und bewerte das Vorgehen der Führung.\\\", \\\"options\\\": null, \\\"correct\\\": null, \\\"explanation\\\": null, \\\"text\\\": null, \\\"gaps\\\": null, \\\"pairs\\\": null, \\\"steps\\\": null, \\\"answers\\\": null, \\\"tolerance\\\": null, \\\"unit\\\": null, \\\"rubric\\\": [\\\"Nennt Studierende als Träger der Proteste auf dem Tiananmen-Platz im Frühjahr 1989.\\\", \\\"Nennt die Forderung nach politischen Reformen.\\\", \\\"Beschreibt das militärische Vorgehen gegen die Demonstrierenden in der Nacht zum 4. Juni.\\\", \\\"Bewertet das Vorgehen (z. B. als Bruch von Meinungs- und Versammlungsfreiheit, unverhältnismäßige Gewalt).\\\"], \\\"modelAnswer\\\": \\\"Im Frühjahr 1989 forderten Studierende auf dem Tiananmen-Platz in Peking politische Reformen. Die Führung ließ in der Nacht zum 4. Juni das Militär gegen die Demonstrierenden vorgehen. Dieses Vorgehen ist zu verurteilen, weil es das Recht auf freie Meinungsäußerung und Versammlung missachtete und die Gewalt gegenüber friedlichen Protestierenden unverhältnismäßig war.\\\", \\\"question_type\\\": null}]}, \\\"status\\\": \\\"ok\\\", \\\"reason\\\": null}\"}}]},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":1711,\"completion_tokens\":800,\"total_tokens\":2511,\"prompt_tokens_details\":{\"cached_tokens\":1408},\"prompt_cache_hit_tokens\":1408,\"prompt_cache_miss_tokens\":303},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}

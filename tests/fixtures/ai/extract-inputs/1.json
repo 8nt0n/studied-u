@@ -1,0 +1,629 @@
+{
+ "input": {
+  "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+  "subject": "Informatik Systeme LK",
+  "area": "Klasse 11 - alt",
+  "blocks": [
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "callout",
+    "startLine": 6,
+    "endLine": 7,
+    "text": "[!highlight] ## 💾 RAID\nDefinition, Probleme, Parität, Raidlevel → siehe auch [[3.2 Backup]]",
+    "hash": "0354aaf177ef8a",
+    "headingPath": [],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 10,
+    "endLine": 12,
+    "text": "**RAID = Redundant Array of Independent Discs**\nEin logischer Verbund hardwareseitig unabhängiger Festplatten zu einem logischen Laufwerk/Volumen.\n→ stellt sicher, dass der Rechner dauerhaft zuverlässig läuft → **Hochverfügbarkeit**",
+    "hash": "044f979fd64f85",
+    "headingPath": [
+     "3.1.1 Definition"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 15,
+    "endLine": 15,
+    "text": "Ausfallsicherheit, Performance, Laufwerksgröße, Kosten, Wartungsarbeit, Flexibilität – stehen seit den späten 80ern bis heute für jedes Rechenzentrum und jeden PC.",
+    "hash": "87e3a56d1af9ea",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 17,
+    "endLine": 17,
+    "text": "**Zu lösende Probleme:**",
+    "hash": "cdea5b5e665d2c",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 18,
+    "endLine": 18,
+    "text": "Ausfallsicherheit verbessern",
+    "hash": "b3ee4f85191c17",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 19,
+    "endLine": 19,
+    "text": "Performanceprobleme durch Schreib-Lese-Konflikte reduzieren",
+    "hash": "266cfcb47dc0a8",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 20,
+    "endLine": 20,
+    "text": "Laufwerksgröße erhöhen",
+    "hash": "9233ea96bade75",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 21,
+    "endLine": 21,
+    "text": "Kosten für Festplatten senken",
+    "hash": "e099981413b365",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 22,
+    "endLine": 22,
+    "text": "Wartungsarbeiten preiswerter gestalten",
+    "hash": "bb6925c722066d",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 23,
+    "endLine": 23,
+    "text": "Flexibilität, insbesondere hardwareseitige Skalierbarkeit, verbessern",
+    "hash": "258928a672fd3e",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 25,
+    "endLine": 25,
+    "text": "**Lösungsansätze:** Daten auf verschiedene Geräte (Server) und geeignete Backupmedien verteilen; schnellere Datenspeichermöglichkeiten wie SSD statt HDD verwenden.",
+    "hash": "43d1f1192038fa",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "callout",
+    "startLine": 27,
+    "endLine": 28,
+    "text": "[!box-yellow] 💡 RAID ist so einfach und preiswert, dass man es mit privaten Mitteln schon realisieren kann.\nDie Idee: preiswerte, handelsübliche Festplatten so zusammenschalten, dass ein großes logisches Laufwerk entsteht, in welchem die Daten auf verschiedene Weisen redundant und restaurierbar abgelegt werden.",
+    "hash": "0240601940a9c0",
+    "headingPath": [
+     "3.1.2 Universelle Probleme"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 31,
+    "endLine": 31,
+    "text": "Beispiel: SSD1 & SSD2 = Striping, SSD3 = Checksum (Paritätsplatte)",
+    "hash": "eebb6f94159966",
+    "headingPath": [
+     "3.1.3 Parität"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 33,
+    "endLine": 33,
+    "text": "Geht z. B. ein Byte auf SSD1 kaputt:",
+    "hash": "67b8b9efcdaf02",
+    "headingPath": [
+     "3.1.3 Parität"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 34,
+    "endLine": 34,
+    "text": "SSD1: 4 | ❓",
+    "hash": "73a24e584865fb",
+    "headingPath": [
+     "3.1.3 Parität"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 35,
+    "endLine": 35,
+    "text": "SSD2: 2 | 7 | …",
+    "hash": "db78f72261f534",
+    "headingPath": [
+     "3.1.3 Parität"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 36,
+    "endLine": 36,
+    "text": "SSD3: 6 | 12 | … (Paritätsplatte mit Checksumme, vereinfacht per XOR)",
+    "hash": "c869eef7632e61",
+    "headingPath": [
+     "3.1.3 Parität"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 37,
+    "endLine": 37,
+    "text": "→ Reparieren durch Rückrechnen aus der Checksumme: 6 − 4 = 2 → der fehlende Wert ist **2**",
+    "hash": "ff3b89f8f97c80",
+    "headingPath": [
+     "3.1.3 Parität"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "blockquote",
+    "startLine": 39,
+    "endLine": 39,
+    "text": "SSD-Platten sind mittlerweile zuverlässig, aber nicht unfehlbar. Eine Speicherzelle zu verlieren heißt, den ganzen Speicherblock (z. B. 64bit) zu verlieren. Statistisch ist der Verlust einzelner Speicherzellen irrelevant, kann aber zum Sperren mindestens eines Speicherblocks führen und damit zum Verlust der dort gespeicherten Datei.",
+    "hash": "7f45ba71dd6414",
+    "headingPath": [
+     "3.1.3 Parität"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 43,
+    "endLine": 43,
+    "text": "**RAID 0 (Striping)**",
+    "hash": "e3410f8b36e98f",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 44,
+    "endLine": 44,
+    "text": "Idee: mehrere Platten = eine große, schnelle Platte",
+    "hash": "ddfab0a7d9bd1b",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 45,
+    "endLine": 45,
+    "text": "✅ mind. 2 Festplatten, Daten aufgeteilt (Striping), **sehr schnell**, 100% Speicher nutzbar, günstig",
+    "hash": "30c63762dec1d5",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 46,
+    "endLine": 46,
+    "text": "❌ keine Sicherheit – fällt 1 Platte aus, ist alles weg",
+    "hash": "67a15fce3d29ca",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 47,
+    "endLine": 47,
+    "text": "👉 gut für Speed, schlecht für Sicherheit; identische Platten sind besser (gleichmäßige Verteilung)",
+    "hash": "ed1303e3ce136c",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 49,
+    "endLine": 49,
+    "text": "**RAID 1 (Spiegelung)**",
+    "hash": "f0a57be169159c",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 50,
+    "endLine": 50,
+    "text": "Idee: alles wird doppelt gespeichert",
+    "hash": "668a35434d5ef7",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 51,
+    "endLine": 51,
+    "text": "✅ mind. 2 Festplatten, 1:1-Kopie, sehr sicher (1 Platte darf ausfallen)",
+    "hash": "32d4d126182bd7",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 52,
+    "endLine": 52,
+    "text": "❌ nur 50% Speicher nutzbar, Schreiben eher langsam, teurer",
+    "hash": "a25b8091bf99f0",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 53,
+    "endLine": 53,
+    "text": "👉 gerade Anzahl & identische Platten nötig, weil jede Platte einen Spiegel braucht; unterschiedliche Platten → die langsamere bestimmt das Tempo",
+    "hash": "f457736027d76a",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 54,
+    "endLine": 54,
+    "text": "⚠️ Virus oder falsches Löschen wird mitgespiegelt!",
+    "hash": "b8614bcf70d26d",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 56,
+    "endLine": 56,
+    "text": "**RAID 5 (Striping + Parität)**",
+    "hash": "60203875a67a0e",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 57,
+    "endLine": 57,
+    "text": "Idee: schnell + sicherer durch Paritätsdaten",
+    "hash": "94d6fba9d188e6",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 58,
+    "endLine": 58,
+    "text": "✅ mind. 3 Festplatten, Striping (schnell), Parität (Daten rekonstruierbar), 1 Platte darf ausfallen",
+    "hash": "7b5ac202e8da2d",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 59,
+    "endLine": 59,
+    "text": "Lesen: schnell, Schreiben: mittel, gutes Preis-Leistungs-Verhältnis",
+    "hash": "4869e2f8f0e992",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 60,
+    "endLine": 60,
+    "text": "Speicher: bei 3 Platten → 2/3 nutzbar; je mehr Platten, desto bessere Quote; identische Platten empfohlen",
+    "hash": "c7643df54c01b0",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 62,
+    "endLine": 62,
+    "text": "**RAID 6 (doppelte Parität)**",
+    "hash": "4cb5a521cf6b2a",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 63,
+    "endLine": 63,
+    "text": "Idee: wie RAID 5, aber noch sicherer",
+    "hash": "f339dc353099f8",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 64,
+    "endLine": 64,
+    "text": "✅ mind. 4 Festplatten, 2 Platten dürfen ausfallen",
+    "hash": "1403d3b6448d82",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 65,
+    "endLine": 65,
+    "text": "Lesen: sehr schnell, Schreiben: eher langsam (viel Berechnung), teuer",
+    "hash": "c743ef19f3de0c",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 66,
+    "endLine": 66,
+    "text": "Speicher: n−2 Platten nutzbar (bei 4 Platten → 50%), mehr Platten → bessere Ausnutzung, sehr hohe Sicherheit",
+    "hash": "13e13e5a92a39f",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 68,
+    "endLine": 68,
+    "text": "**RAID 10 (1+0)**",
+    "hash": "9c49aa4cff6c0e",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 69,
+    "endLine": 69,
+    "text": "Idee: Kombination aus RAID 1 + RAID 0 (Spiegelung + Striping)",
+    "hash": "4b964509ddaff6",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 70,
+    "endLine": 70,
+    "text": "sehr schnell & sehr sicher, in jedem Spiegelpaar darf 1 Platte ausfallen",
+    "hash": "e903fa8881cb0d",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 71,
+    "endLine": 71,
+    "text": "❌ nur 50% Speicher nutzbar, sehr teuer",
+    "hash": "2be1e4ca59aca8",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "listItem",
+    "startLine": 72,
+    "endLine": 72,
+    "text": "Lesen: sehr schnell, Schreiben: mittel, wird oft für Datenbanken genutzt",
+    "hash": "a0f02cc2dc8ae8",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 74,
+    "endLine": 74,
+    "text": "**Kurzvergleich**",
+    "hash": "1f9d6aaaebfbec",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "table",
+    "startLine": 76,
+    "endLine": 82,
+    "text": "| RAID | Speed | Sicherheit | Speicher | Kosten |\n|---|---|---|---|---|\n| RAID 0 | ★★★★★ | ✗ | 100% | € |\n| RAID 1 | ★★ | ★★★★ | 50% | €€ |\n| RAID 5 | ★★★ | ★★★ | n−1 Platten | €€ |\n| RAID 6 | ★★ | ★★★★★ | n−2 Platten | €€€ |\n| RAID 10 | ★★★★★ | ★★★★ | 50% | €€€€ |",
+    "hash": "d18cb8bff5d0ab",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   },
+   {
+    "file": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md",
+    "kind": "paragraph",
+    "startLine": 84,
+    "endLine": 84,
+    "text": "<br><br>",
+    "hash": "91c20fe0655ae3",
+    "headingPath": [
+     "3.1.4 Raidlevel"
+    ],
+    "flashcard": false
+   }
+  ],
+  "outline": [
+   "3.1.1 Definition",
+   "3.1.2 Universelle Probleme",
+   "3.1.3 Parität",
+   "3.1.4 Raidlevel",
+   ":flashcards: Flashcards"
+  ],
+  "existing": [],
+  "cards": [
+   {
+    "key": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md#064c596081766c",
+    "question": "Wofür steht RAID, und was ist das Grundprinzip?",
+    "answer": "Redundant Array of Independent Discs – ein logischer Verbund hardwareseitig unabhängiger Festplatten zu einem logischen Laufwerk, um Hochverfügbarkeit sicherzustellen."
+   },
+   {
+    "key": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md#f515089cad6896",
+    "question": "Wie funktioniert die Fehlerkorrektur über eine Paritätsplatte im Prinzip?",
+    "answer": "Auf der Paritätsplatte liegt eine Checksumme (z. B. per XOR) über die Datenplatten; fällt eine Datenplatte aus, lässt sich der fehlende Wert durch Rückrechnen aus Checksumme und verbliebenen Daten rekonstruieren."
+   },
+   {
+    "key": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md#edd7975c24d389",
+    "question": "Was ist die Kernidee von RAID 0, und was ist sein größter Nachteil?",
+    "answer": "Daten werden über mehrere Platten gestriped (verteilt) für maximale Geschwindigkeit und 100% nutzbaren Speicher – es gibt aber keinerlei Redundanz: fällt eine Platte aus, sind alle Daten weg."
+   },
+   {
+    "key": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md#ef37c6bc330f3a",
+    "question": "Was ist die Kernidee von RAID 1, und welche Falle gibt es dabei?",
+    "answer": "Alle Daten werden 1:1 auf eine zweite Platte gespiegelt (nur 50% Speicher nutzbar, aber sehr sicher gegen Plattenausfall) – Viren oder versehentliches Löschen werden aber mitgespiegelt und sind daher nicht dadurch geschützt."
+   },
+   {
+    "key": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md#612c1300552f7f",
+    "question": "Wie kombiniert RAID 5 Geschwindigkeit und Sicherheit?",
+    "answer": "Durch Striping (Geschwindigkeit) kombiniert mit einem zusätzlichen Paritätsblock (Wiederherstellbarkeit) – mindestens 3 Platten nötig, 1 Plattenausfall wird toleriert."
+   },
+   {
+    "key": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md#4fb04d638d237b",
+    "question": "Was unterscheidet RAID 6 von RAID 5?",
+    "answer": "RAID 6 nutzt doppelte Parität statt einfacher Parität, wodurch 2 statt nur 1 Plattenausfall toleriert werden – benötigt aber mindestens 4 Platten und mehr Rechenaufwand beim Schreiben."
+   },
+   {
+    "key": "Fächer/👨‍💻 Informatik Systeme LK/Klasse 11 - alt/3️⃣ RAID + Backup/3.1 RAID.md#566e2226ac0397",
+    "question": "Woraus setzt sich RAID 10 zusammen, und wofür wird es typischerweise eingesetzt?",
+    "answer": "Aus einer Kombination von RAID 1 (Spiegelung) und RAID 0 (Striping) – sehr schnell und sicher, aber nur 50% Speicher nutzbar und teuer; wird oft für Datenbanken genutzt."
+   }
+  ]
+ },
+ "maxChunkChars": 24000
+}

@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.deepseek.com/chat/completions",
+    "body": {
+      "model": "deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Welche Demokratieformen gibt es, und kann ein Einparteienstaat eine Demokratie sein? Antworte für den Geschichtsunterricht einer Oberstufe auf Deutsch in höchstens 120 Wörtern."
+        }
+      ],
+      "thinking": {
+        "type": "enabled"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "text": "{\"id\":\"a4cd7cf9-c4a7-47d3-a632-4e8bb6961e1c\",\"object\":\"chat.completion\",\"created\":1793392169,\"model\":\"deepseek-flash\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Demokratieformen: direkte (Plebiszit) und repräsentative Demokratie; parlamentarische, präsidentielle und semipräsidentielle Systeme; Mehrheits- und Konsensdemokratie; föderale/unitarische Varianten. Ein Einparteienstaat ist in der Regel keine Demokratie: Es fehlen freie, wettbewerbliche Wahlen, Oppositionsfreiheit, Gewaltenteilung und Rechtsstaatlichkeit. Selbst wenn plebiszitäre Elemente oder Wahlen existieren, sichern sie ohne echte Machtkonkurrenz keine Volkssouveränität. Historisch nannten sich Einparteistaaten „demokratisch“ (z. B. DDR, Volksrepubliken), erfüllten aber zentrale demokratietheoretische Kriterien nicht. Ausnahme nur bei sehr weitem, umstrittenem Demokratiebegriff.\",\"reasoning_content\":\"We need answer German, history upper secondary, max 120 words. Need address democracy forms and whether one-party state can be democracy. Need concise. Could mention direct/representative, parliamentary/presidential, consociational? For Oberstufe. Need answer within 120 words. Need nuance: Einparteienstaat generally no democracy because no competition/free elections, but can have plebiscitary elements; \\\"Demokratie\\\" minimal definition requires free competitive elections, rule of law, pluralism. Some parties may call themselves democratic. Need answer. Count words. Need be precise.\\n\\nDraft: \\\"Demokratieformen: direkte (Plebiszit) und repräsentative Demokratie; parlamentarische, präsidentielle und semipräsidentielle Systeme; Mehrheits- und Konsensdemokratie; föderale/unitarische Varianten. Ein Einparteienstaat ist in der Regel keine Demokratie: Fehlen freie, wettbewerbliche Wahlen, Oppositionsfreiheit, Gewaltenteilung und Rechtsstaatlichkeit. Selbst wenn plebiszitäre Elemente oder Wahlen existieren, sichern sie ohne echte Machtkonkurrenz keine Volkssouveränität. Historisch nannten sich Einparteistaaten „demokratisch“ (z. B. DDR, Volksrepubliken), erfüllten aber zentrale demokratietheoretische Kriterien nicht. Ausnahme nur bei sehr weitem, umstrittenem Demokratiebegriff.\\\" Count ~? German words: Demokratieformen(1) direkte2 und3 repräsentative4 Demokratie5; parlamentarische6, präsidentielle7 und8 semipräsidentielle9 Systeme10; Mehrheits11 und12 Konsensdemokratie13; föderale14/unitarische15 Varianten16. Ein17 Einparteienstaat18 ist19 in20 der21 Regel22 keine23 Demokratie24: Fehlen25 freie26, wettbewerbliche27 Wahlen28, Oppositionsfreiheit29, Gewaltenteilung30 und31 Rechtsstaatlichkeit32. Selbst33 wenn34 plebiszitäre35 Elemente36 oder37 Wahlen38 existieren39, sichern40 sie41 ohne42 echte43 Machtkonkurrenz44 keine45 Volkssouveränität46. Historisch47 nannten48 sich49 Einparteistaaten50 „demokratisch“51 (z.52 B.53 DDR54, Volksrepubliken55), erfüllten56 aber57 zentrale58 demokratietheoretische59 Kriterien60 nicht61. Ausnahme62 nur63 bei64 sehr65 weitem66, umstrittenem67 Demokratiebegriff68. Good. 68 words. Final only. \\nNeed answer for Geschichtsunterricht Oberstufe. Maybe \\\"Einparteienstaat kann keine Demokratie sein\\\" strong. Mention \\\"Demokratieformen\\\" maybe \\\"direkt/indirekt\\\" enough. Good. Keep <=120. Use \\\"in der Regel\\\" nuance. Final in German.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":77,\"completion_tokens\":863,\"total_tokens\":940,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":662},\"prompt_cache_hit_tokens\":0,\"prompt_cache_miss_tokens\":77},\"system_fingerprint\":\"bc19ba97cbe016479903222bb1578db6\"}"
+  }
+}
