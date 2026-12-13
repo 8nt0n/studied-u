@@ -28,11 +28,11 @@ export function isIsoDate(s: string): boolean {
 
 /** Splits "---\n…\n---\n" off the text. yaml = null when there is no frontmatter. */
 export function splitFrontmatter(text: string): { yaml: string | null; body: string } {
-  const t = text.replace(/^﻿/, "");
+  const t = text.replace(/^\uFEFF/, "");
   // The closing --- must be a line of its own ("note: x---" inside the YAML does not end it).
   const m = /^---\r?\n((?:[^\n]*\n)*?)---[ \t]*(?:\r?\n|$)/.exec(t);
   if (!m) return { yaml: null, body: t };
-  return { yaml: m[1]!.replace(/\r?\n$/, ""), body: t.slice(m[0].length).replace(/^\r?\n/, "") };
+  return { yaml: m[1].replace(/\r?\n$/, ""), body: t.slice(m[0].length).replace(/^\r?\n/, "") };
 }
 
 function scalar(raw: string): unknown {
@@ -62,7 +62,7 @@ export function parseFrontmatterYaml(yaml: string): Record<string, unknown> {
     const item = /^\s*-\s*(.*)$/.exec(line);
     if (item && listKey) {
       const arr = (Array.isArray(out[listKey]) ? out[listKey] : []) as unknown[];
-      arr.push(scalar(item[1]!));
+      arr.push(scalar(item[1]));
       out[listKey] = arr;
       continue;
     }
@@ -71,8 +71,8 @@ export function parseFrontmatterYaml(yaml: string): Record<string, unknown> {
       if (!/^\s/.test(line)) listKey = null;
       continue;
     }
-    const key = kv[1]!;
-    const rest = kv[2]!.trim();
+    const key = kv[1];
+    const rest = kv[2].trim();
     listKey = null;
     if (rest === "") {
       out[key] = null;
@@ -158,7 +158,7 @@ export function appendEmbeds(text: string, vaultPaths: readonly string[]): strin
 
 /** Embedded files of a body (`![[…]]`, alias/heading parts removed). */
 export function embedsOf(body: string): string[] {
-  return [...body.matchAll(/!\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/g)].map((m) => m[1]!.trim());
+  return [...body.matchAll(/!\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/g)].map((m) => m[1].trim());
 }
 
 /** Heading of the exam analysis in an event note (plan §7.3). */

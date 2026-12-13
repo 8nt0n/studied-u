@@ -78,7 +78,7 @@ function headingPathAt(headings: readonly HeadingInfo[], line: number): string[]
   const stack: HeadingInfo[] = [];
   for (const h of headings) {
     if (h.line >= line) break;
-    while (stack.length && stack[stack.length - 1]!.level >= h.level) stack.pop();
+    while (stack.length && stack[stack.length - 1].level >= h.level) stack.pop();
     stack.push(h);
   }
   return stack.map((h) => cleanHeading(h.heading));

@@ -10,7 +10,7 @@ const sameSection = (a: readonly string[], b: readonly string[]) => a.length ===
 export function statSource(blocks: readonly Block[], anchor: string): { headingPath: string[]; text: string } | null {
   const i = blocks.findIndex((b) => b.anchor === anchor);
   if (i < 0) return null;
-  const b = blocks[i]!;
+  const b = blocks[i];
   let text = b.text;
   if (/:\s*$/.test(b.text)) {
     let end = b.endLine;

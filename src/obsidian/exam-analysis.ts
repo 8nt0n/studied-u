@@ -20,7 +20,7 @@ export interface ExamHost extends UiServiceHost {
 }
 
 function canvasOf(width: number, height: number): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
-  const canvas = document.createElement("canvas");
+  const canvas = createEl("canvas");
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext("2d");

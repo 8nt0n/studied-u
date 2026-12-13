@@ -96,12 +96,12 @@ function parse(text: string, style: Style, out: Run[]): void {
     push(text.slice(last, m.index), style);
     last = m.index + m[0].length;
     if (m[1] !== undefined) push(m[1], { ...style, code: true });
-    else if (m[2] !== undefined || m[3] !== undefined) parse(m[2] ?? m[3]!, { ...style, strong: true }, out);
+    else if (m[2] !== undefined || m[3] !== undefined) parse(m[2] ?? m[3], { ...style, strong: true }, out);
     else if (m[4] !== undefined) parse(m[4], { ...style, em: true }, out);
     else if (m[6] !== undefined) parse(m[6], { ...style, strong: true }, out);
     else if (m[8] !== undefined) parse(m[8], { ...style, em: true }, out);
     else if (m[9] !== undefined) push(m[9], { ...style, code: true });
-    else if (m[11] !== undefined) parse(m[11], { ...style, [m[10]!.toLowerCase() === "sup" ? "sup" : "sub"]: true }, out);
+    else if (m[11] !== undefined) parse(m[11], { ...style, [m[10].toLowerCase() === "sup" ? "sup" : "sub"]: true }, out);
     else if (/^<br/i.test(m[0])) push(" ", style);
   }
   push(text.slice(last), style);

@@ -279,7 +279,7 @@ export function createChatTools(h: ChatHost): ChatTool[] {
         const date = text(a.date) || today;
         if (!isIsoDate(date)) return fail(`"${date}" is not a date; use YYYY-MM-DD.`);
         if (date < today) return fail(`${date} is in the past.`);
-        const label = topic || stats[0]!.text.slice(0, 40);
+        const label = topic || stats[0].text.slice(0, 40);
         const days = typeof a.repeat_days === "number" ? a.repeat_days : 1;
         const s = await h.createFocus({ statIds: stats.map((x) => x.id), label, when: date, repeatDays: days });
         const when = `${dayLabel(s.day)}${s.days > 1 ? ` + ${s.days - 1} more day${s.days === 2 ? "" : "s"}` : ""}`;
@@ -313,7 +313,7 @@ export function createChatTools(h: ChatHost): ChatTool[] {
       run: async (a) => {
         const name = text(a.name);
         if (!(CHAT_VIEWS as readonly string[]).includes(name)) return fail(`Unknown page "${name}".`);
-        const title = name[0]!.toUpperCase() + name.slice(1);
+        const title = name[0].toUpperCase() + name.slice(1);
         return { result: { ok: true }, card: { kind: "view", title, route: name }, navigate: { route: name } };
       },
     },

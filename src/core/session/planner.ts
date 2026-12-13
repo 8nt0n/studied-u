@@ -162,7 +162,7 @@ const capacity = (budget: number) => (budget > EXTEND_RESERVE_SECONDS * 2 ? budg
 function split(total: number, weights: readonly number[]): number[] {
   const sum = weights.reduce((a, b) => a + b, 0);
   const parts = weights.map((w) => Math.floor(sum > 0 ? (total * w) / sum : total / weights.length));
-  if (parts.length) parts[0]! += total - parts.reduce((a, b) => a + b, 0);
+  if (parts.length) parts[0] += total - parts.reduce((a, b) => a + b, 0);
   return parts;
 }
 
@@ -235,7 +235,7 @@ export function planDaily(input: DailyInput): DailyPlan {
 
   const toItems = (segment: string, picks: readonly TaskPick[]): SessionPlanItem[] =>
     picks.map((p) => {
-      const first = statById.get(p.statIds[0]!);
+      const first = statById.get(p.statIds[0]);
       const topic = first?.topic ?? `${segment}/${NO_TOPIC}`;
       return { task: p.task.id, statIds: [...p.statIds], subject: segment, topic, estSeconds: p.task.estSeconds, type: p.task.type, level: p.task.level };
     });
@@ -258,12 +258,12 @@ export function planDaily(input: DailyInput): DailyPlan {
   // 4. Subject budgets: half equal, half by urgency.
   const urg = chosen.map((c) => c.score.urgency);
   const urgSum = urg.reduce((a, b) => a + b, 0);
-  const weights = chosen.map((_, i) => 0.5 / chosen.length + (urgSum > 0 ? (0.5 * urg[i]!) / urgSum : 0.5 / chosen.length));
+  const weights = chosen.map((_, i) => 0.5 / chosen.length + (urgSum > 0 ? (0.5 * urg[i]) / urgSum : 0.5 / chosen.length));
   const budgets = split(rest, weights);
   const overflow: string[] = [];
   const newStats: string[] = [];
   chosen.forEach((c, i) => {
-    const budget = budgets[i]!;
+    const budget = budgets[i];
     const { taken, left } = fit(c.picks, capacity(budget));
     const freshIds = new Set(c.fresh.map((s) => s.id));
     for (const p of taken) for (const id of p.statIds) if (freshIds.has(id)) newStats.push(id);

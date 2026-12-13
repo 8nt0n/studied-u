@@ -46,7 +46,7 @@ export function runId(sessionId: string, day: string): string {
 
 export function parseRunId(id: string): { session: string; day: string } | null {
   const m = /^(.+)--(\d{4}-\d{2}-\d{2})$/.exec(id);
-  return m ? { session: m[1]!, day: m[2]! } : null;
+  return m ? { session: m[1], day: m[2] } : null;
 }
 
 /** Study days a stored session runs on (Repeatly: its day; Focus: scheduledFor + repeatDays − 1). */
@@ -203,10 +203,10 @@ export function explainSource(
 ): ExplainSource | null {
   const i = blocks.findIndex((b) => b.anchor === anchor);
   if (i < 0) return null;
-  const first = blocks[i]!;
+  const first = blocks[i];
   const key = first.headingPath.join("\u0000");
   const parts = [first.text.trim()];
-  let len = parts[0]!.length;
+  let len = parts[0].length;
   for (const b of blocks.slice(i + 1)) {
     if (b.anchor || b.headingPath.join("\u0000") !== key) break;
     const t = b.text.trim();
@@ -250,7 +250,7 @@ export interface FocusRequest {
   /** "Spiralmodell" (topic or stat label). */
   label: string;
   /** "now" = today, or a study day. */
-  when: "now" | string;
+  when: string;
   /** Repeat on N consecutive days (default 1). */
   repeatDays?: number;
   today: string;
@@ -335,7 +335,7 @@ export function packsByExam(tasks: Iterable<Task>, flagged?: { has(id: string): 
     const folder = t.origin?.file;
     if (t.source !== "pack" || !exam || !folder || !t.statIds.length || isLesson(t.type) || flagged?.has(t.id)) continue;
     let byFolder = out.get(exam);
-    if (!byFolder) out.set(exam, (byFolder = new Map()));
+    if (!byFolder) out.set(exam, (byFolder = new Map<string, number>()));
     byFolder.set(folder, (byFolder.get(folder) ?? 0) + 1);
   }
   return out;

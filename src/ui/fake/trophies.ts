@@ -9,8 +9,9 @@ export function createFakeTrophies(): TrophyService {
   return {
     load: async () => ({ earned: all.filter((t) => t.dateLabel), locked: all.filter((t) => !t.dateLabel) }),
     subscribe(fn) {
-      const timer = globalThis.location?.hash.includes("trophy=1") ? setTimeout(() => fn(all[0]!), 50) : undefined;
-      return () => clearTimeout(timer);
+      const preview = window.location?.hash.includes("trophy=1"); // no location in the Node tests
+      const timer = preview ? window.setTimeout(() => fn(all[0]), 50) : undefined;
+      return () => window.clearTimeout(timer);
     },
   };
 }

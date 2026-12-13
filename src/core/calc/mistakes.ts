@@ -4,7 +4,7 @@
 // (TaskService knownTraps). "Not now" is stored in <data>/inbox/mistakes.json, and only mistakes after it count again.
 
 import { sameSkill } from "../exams/skills";
-import type { AnswerEvent, DeviceLogEvent, LogEvent } from "../model/log";
+import type { DeviceLogEvent, LogEvent } from "../model/log";
 import { MISTAKE_CATEGORIES, type MistakeCategory } from "../prompts/grade-calc";
 import type { StorageAdapter } from "../storage/adapter";
 import { readJson, writeJson, type JsonSpec } from "../storage/json";
@@ -80,7 +80,7 @@ export function mistakeProposals(
   const groups = new Map<string, MistakeProposal>();
   for (const e of events) {
     if (e.ev !== "answer") continue;
-    const a = e as AnswerEvent;
+    const a = e;
     if (!isCategory(a.mistake) || !MISTAKE_SKILLS[a.mistake] || a.t < since || a.t > now) continue;
     const subject = o.subjectOf(a.task);
     if (!subject) continue;

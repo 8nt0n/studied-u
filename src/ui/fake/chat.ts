@@ -57,7 +57,7 @@ export function createFakeChat(): ChatService {
       chat ??= { id: "chat-fake", title: text, created: at, updated: at, entries: [] };
       chat.entries.push({ role: "user", text, at });
       onprogress({ phase: "tool", tool: "search_notes" });
-      await new Promise((r) => setTimeout(r, 600));
+      await new Promise((r) => window.setTimeout(r, 600));
       chat.entries.push({ role: "assistant", text: "This is the preview: no AI here.", at, sources: [], cards: [] });
       return { chat: structuredClone(chat) };
     },

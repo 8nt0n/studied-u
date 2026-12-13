@@ -35,9 +35,9 @@ function analyse(samples: Int16Array, rate: number): Speech {
   let peak = 0;
   for (let f = 0; f < count; f++) {
     let sum = 0;
-    for (let i = f * size; i < (f + 1) * size; i++) sum += samples[i]! * samples[i]!;
+    for (let i = f * size; i < (f + 1) * size; i++) sum += samples[i] * samples[i];
     rms[f] = Math.sqrt(sum / size);
-    peak = Math.max(peak, rms[f]!);
+    peak = Math.max(peak, rms[f]);
   }
   const voiced = rms.map((v) => peak > 0 && v >= peak * VOICED_SHARE);
   for (let f = 0; f < count; ) {
@@ -76,24 +76,24 @@ function matchPauses(wanted: readonly { at: number; kind: Boundary }[], pauses: 
   const P = pauses.length;
   const cost = Array.from({ length: B + 1 }, () => new Array<number>(P + 1).fill(Infinity));
   const from = Array.from({ length: B + 1 }, () => new Array<"b" | "p" | "m">(P + 1).fill("m"));
-  cost[0]![0] = 0;
+  cost[0][0] = 0;
   const relax = (b: number, p: number, c: number, how: "b" | "p" | "m"): void => {
-    if (c < cost[b]![p]!) {
-      cost[b]![p] = c;
-      from[b]![p] = how;
+    if (c < cost[b][p]) {
+      cost[b][p] = c;
+      from[b][p] = how;
     }
   };
   for (let b = 0; b <= B; b++) {
     for (let p = 0; p <= P; p++) {
-      const c = cost[b]![p]!;
-      if (b < B) relax(b + 1, p, c + MISS_COST[wanted[b]!.kind], "b");
-      if (p < P) relax(b, p + 1, c + pauses[p]!.ms * UNUSED_PAUSE_COST, "p");
-      if (b < B && p < P) relax(b + 1, p + 1, c + Math.abs(wanted[b]!.at - pauses[p]!.at), "m");
+      const c = cost[b][p];
+      if (b < B) relax(b + 1, p, c + MISS_COST[wanted[b].kind], "b");
+      if (p < P) relax(b, p + 1, c + pauses[p].ms * UNUSED_PAUSE_COST, "p");
+      if (b < B && p < P) relax(b + 1, p + 1, c + Math.abs(wanted[b].at - pauses[p].at), "m");
     }
   }
   const out = new Array<number | null>(B).fill(null);
   for (let b = B, p = P; b > 0 || p > 0; ) {
-    const how = from[b]![p]!;
+    const how = from[b][p];
     if (how === "m") out[--b] = --p;
     else if (how === "b") b--;
     else p--;
@@ -106,35 +106,35 @@ export function alignWords(samples: Int16Array, rate: number, turns: readonly st
   const perTurn = turns.map(spokenWords);
   const words = perTurn.flatMap((list, t) => list.map((w, i) => ({ turn: t, weight: w.replace(/[^\p{L}\p{N}]/gu, "").length + 1, ends: boundaryAfter(w, i === list.length - 1) })));
   const before = [0];
-  for (const w of words) before.push(before[before.length - 1]! + w.weight);
+  for (const w of words) before.push(before[before.length - 1] + w.weight);
   const speech = analyse(samples, rate);
   const total = speech.frames.length * FRAME_MS;
   const toMs = (at: number): number => (speech.frames[Math.min(speech.frames.length - 1, Math.floor(at / FRAME_MS))] ?? 0) * FRAME_MS;
   const sum = before[words.length] || 1;
 
-  const wanted = words.flatMap((w, i) => (w.ends && i < words.length - 1 ? [{ word: i + 1, kind: w.ends, at: (before[i + 1]! / sum) * total }] : []));
+  const wanted = words.flatMap((w, i) => (w.ends && i < words.length - 1 ? [{ word: i + 1, kind: w.ends, at: (before[i + 1] / sum) * total }] : []));
   const matches = matchPauses(wanted, speech.pauses);
-  const anchors = [{ word: 0, at: 0 }, ...wanted.flatMap((b, i) => (matches[i] === null ? [] : [{ word: b.word, at: speech.pauses[matches[i]!]!.at }])), { word: words.length, at: total }];
+  const anchors = [{ word: 0, at: 0 }, ...wanted.flatMap((b, i) => (matches[i] === null ? [] : [{ word: b.word, at: speech.pauses[matches[i]].at }])), { word: words.length, at: total }];
 
   const starts = new Array<number>(words.length).fill(0);
   for (let a = 0; a + 1 < anchors.length; a++) {
-    const from = anchors[a]!;
-    const to = anchors[a + 1]!;
-    const span = before[to.word]! - before[from.word]!;
-    for (let i = from.word; i < to.word; i++) starts[i] = toMs(from.at + ((to.at - from.at) * (before[i]! - before[from.word]!)) / span);
+    const from = anchors[a];
+    const to = anchors[a + 1];
+    const span = before[to.word] - before[from.word];
+    for (let i = from.word; i < to.word; i++) starts[i] = toMs(from.at + ((to.at - from.at) * (before[i] - before[from.word])) / span);
   }
   const out: number[][] = perTurn.map(() => []);
-  words.forEach((w, i) => out[w.turn]!.push(starts[i]!));
+  words.forEach((w, i) => out[w.turn].push(starts[i]));
   return out;
 }
 
 /** The word being spoken at `ms`: the last one that has started. word -1 = before the first word. */
 export function wordAt(timing: readonly (readonly number[])[], ms: number): { turn: number; word: number } {
   let turn = 0;
-  for (let t = 0; t < timing.length; t++) if ((timing[t]![0] ?? Infinity) <= ms) turn = t;
+  for (let t = 0; t < timing.length; t++) if ((timing[t][0] ?? Infinity) <= ms) turn = t;
   const starts = timing[turn] ?? [];
   let word = -1;
-  for (let i = 0; i < starts.length && starts[i]! <= ms; i++) word = i;
+  for (let i = 0; i < starts.length && starts[i] <= ms; i++) word = i;
   return { turn, word };
 }
 
@@ -145,7 +145,7 @@ export function speakerAt(p: { turns: readonly { speaker: 0 | 1; text: string }[
   if (!t || word < 0) return null;
   const words = spokenWords(t.text);
   const isLast = word === words.length - 1;
-  return isLast && ms - p.timing[turn]![word]! > LAST_WORD_BASE_MS + words[word]!.length * LAST_WORD_LETTER_MS ? null : t.speaker;
+  return isLast && ms - p.timing[turn][word] > LAST_WORD_BASE_MS + words[word].length * LAST_WORD_LETTER_MS ? null : t.speaker;
 }
 
 /** A turn cut into subtitle lines of a few words: [start, end) word indices. Sentence ends always break, commas once a line has some length. */

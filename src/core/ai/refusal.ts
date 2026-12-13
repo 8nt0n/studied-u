@@ -98,8 +98,8 @@ export function findRefusalInValue(value: unknown, extra: readonly string[] = []
       const head = v.slice(0, 160);
       const hit = findRefusalPhrase(head, extra);
       if (hit && normalizeForPhrases(head).replace(/,\s*/g, "，").indexOf(hit) <= 12) return hit;
-    } else if (Array.isArray(v)) stack.push(...v);
-    else if (v && typeof v === "object") stack.push(...Object.values(v));
+    } else if (Array.isArray(v)) stack.push(...(v as unknown[]));
+    else if (v && typeof v === "object") stack.push(...(Object.values(v) as unknown[]));
   }
   return null;
 }

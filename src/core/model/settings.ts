@@ -214,7 +214,7 @@ function normalizeAiSettings(raw: unknown): AiSettings {
     const pp = p as Record<string, unknown>;
     if (typeof pp.input !== "number" || typeof pp.output !== "number") continue;
     prices[model] = { input: pp.input, output: pp.output };
-    if (typeof pp.cachedInput === "number") prices[model]!.cachedInput = pp.cachedInput;
+    if (typeof pp.cachedInput === "number") prices[model].cachedInput = pp.cachedInput;
   }
   const models = strList(r.geminiModels, d.geminiModels).filter((m) => m.trim());
   return {
@@ -281,7 +281,7 @@ export function normalizeSharedSettings(raw: unknown): SharedSettings {
 export interface DeviceSettings {
   /** Open the Studied.u view when Obsidian starts, so the tablet launches straight into the app. */
   openOnStartup: boolean;
-  /** Registers the "Studied.u dev: …" commands. Off for real installs; `npm run deploy` turns it on in the dev vaults. */
+  /** Registers the "Dev: …" commands. Off for real installs; `npm run deploy` turns it on in the dev vaults. */
   devMode: boolean;
   /** Only the main device writes IDs into notes, stats.json, topics.json, Skills.md (plan §2). */
   isMainDevice: boolean;

@@ -1,8 +1,9 @@
 /** Bundled by scripts/ai-smoke.mjs. Keys come in as arguments and are never printed. */
+import "./node-window";
 import { createAiLayer } from "../src/ai/create";
 import { replayTransport, type ReplayMode } from "../src/ai/replay";
 import { SMOKE_JOB, type SmokeResult } from "../src/ai/smoke-job";
-import { fetchTransport } from "../src/core/ai/transport";
+import { fetchTransport } from "./fetch-transport";
 import { defaultSharedSettings } from "../src/core/model/settings";
 import type { LogEventInput } from "../src/core/model/log";
 import { FileReplayStore } from "./lib/replay-files";

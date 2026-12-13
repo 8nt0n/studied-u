@@ -19,7 +19,7 @@ function int16s(bytes: Uint8Array, start: number, end: number): Int16Array {
   return out;
 }
 
-const tag = (b: Uint8Array, at: number): string => String.fromCharCode(b[at]!, b[at + 1]!, b[at + 2]!, b[at + 3]!);
+const tag = (b: Uint8Array, at: number): string => String.fromCharCode(b[at], b[at + 1], b[at + 2], b[at + 3]);
 
 /** null = not 16-bit mono PCM. */
 function parseWav(bytes: Uint8Array): Pcm | null {

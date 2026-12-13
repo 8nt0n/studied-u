@@ -37,10 +37,10 @@ export function scopeTree(subjects: readonly OverviewSubject[]): ScopeNode[] {
     .filter((s) => s.statCount > 0)
     .map((s): ScopeNode => {
       const areas = s.areas.map(fromOverview);
-      const children = areas.length === 1 ? areas[0]!.children : areas;
+      const children = areas.length === 1 ? areas[0].children : areas;
       return { id: s.id, label: s.name, mastery: s.mastery, statIds: areas.flatMap((a) => a.statIds), children };
     });
-  return subjectNodes.length === 1 ? subjectNodes[0]!.children : subjectNodes;
+  return subjectNodes.length === 1 ? subjectNodes[0].children : subjectNodes;
 }
 
 /** Scope ids that are still stats (deleted stats are ignored for Standing/readiness; the note keeps them). */

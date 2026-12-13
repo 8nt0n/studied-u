@@ -33,7 +33,7 @@ export class SessionController {
   busy = $state(false);
   /** Plan index of the answered task that was flagged while its feedback showed. */
   flaggedFeedback: number | null = $state(null);
-  private holdTimer: ReturnType<typeof setTimeout> | null = null;
+  private holdTimer: number | null = null;
   private presentedCache = new Map<number, PresentedTask>();
 
   constructor(
@@ -96,12 +96,12 @@ export class SessionController {
     const hold = feedbackHoldMs(shown.task.type, v);
     if (hold !== 0) this.feedback = { ...shown, result, verdict: v };
     this.apply(R.submit(this.state, submitInput(result)));
-    if (hold) this.holdTimer = setTimeout(this.next, hold);
+    if (hold) this.holdTimer = window.setTimeout(this.next, hold);
   };
 
   /** Ends the feedback and shows the next task (or the results). */
   next = (): void => {
-    if (this.holdTimer) clearTimeout(this.holdTimer);
+    if (this.holdTimer) window.clearTimeout(this.holdTimer);
     this.holdTimer = null;
     if (!this.feedback) return;
     this.feedback = null;
@@ -129,7 +129,7 @@ export class SessionController {
 
   /** The flag reasons opened on a feedback: it waits for "Next" (a no-op since beta.7, where all feedback waits). */
   keepFeedback = (): void => {
-    if (this.holdTimer) clearTimeout(this.holdTimer);
+    if (this.holdTimer) window.clearTimeout(this.holdTimer);
     this.holdTimer = null;
   };
 
@@ -178,7 +178,7 @@ export class SessionController {
     return () => {
       win.clearInterval(id);
       doc.removeEventListener("visibilitychange", onVisibility);
-      if (this.holdTimer) clearTimeout(this.holdTimer);
+      if (this.holdTimer) window.clearTimeout(this.holdTimer);
     };
   }
 }

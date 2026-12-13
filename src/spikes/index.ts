@@ -18,10 +18,10 @@ interface SpikeState {
 type SpikeWindow = Window & { __suSpike?: Record<string, SpikeState | (() => void)> };
 
 const SPIKES: { id: string; key: string; name: string; run: (app: App) => Promise<unknown> }[] = [
-  { id: "dev-spike-anchors", key: "anchors", name: "Studied.u dev: spike 2 anchors", run: runAnchorSpike },
-  { id: "dev-spike-ai", key: "ai", name: "Studied.u dev: spike 3 AI plumbing + PDF", run: runAiSpike },
-  { id: "dev-spike-audio", key: "audio", name: "Studied.u dev: spike 4 audio", run: runAudioSpike },
-  { id: "dev-spike-html-task", key: "htmlTask", name: "Studied.u dev: spike 5 HTML task sandbox", run: runHtmlTaskSpike },
+  { id: "dev-spike-anchors", key: "anchors", name: "Dev: spike 2 anchors", run: runAnchorSpike },
+  { id: "dev-spike-ai", key: "ai", name: "Dev: spike 3 AI plumbing + PDF", run: runAiSpike },
+  { id: "dev-spike-audio", key: "audio", name: "Dev: spike 4 audio", run: runAudioSpike },
+  { id: "dev-spike-html-task", key: "htmlTask", name: "Dev: spike 5 HTML task sandbox", run: runHtmlTaskSpike },
 ];
 
 export function registerDevSpikes(plugin: Plugin): void {
@@ -39,7 +39,7 @@ export function registerDevSpikes(plugin: Plugin): void {
           .run(plugin.app)
           .then((result) => {
             state[spike.key] = { status: "done", ms: Math.round(performance.now() - t0), result };
-            console.log(`[studied-u] spike ${spike.key} done`, result);
+            console.debug(`[studied-u] spike ${spike.key} done`, result);
           })
           .catch((e: unknown) => {
             state[spike.key] = { status: "error", ms: Math.round(performance.now() - t0), error: String(e) };

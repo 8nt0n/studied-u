@@ -117,7 +117,7 @@ export function createCalendarService(p: CalendarHost): CalendarService {
       const exams = examDays(events);
       const eventIds = eventIdsByDay(events);
       const keys = calendarMonths(ctx.today, since, events.map((e) => e.date));
-      const records = await Promise.all(events.map((e) => (e.type === "exam" ? readAnalysis(p.data.storage, e.id) : null)));
+      const records = await Promise.all(events.map((e) => (e.type === "exam" ? readAnalysis(p.data.storage, e.id) : Promise.resolve(null))));
       return {
         today: ctx.today,
         title: "Calendar",

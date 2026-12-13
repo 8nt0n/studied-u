@@ -60,7 +60,7 @@ function latexArg(s: string, i: number): { text: string; end: number } | null {
   }
   const cmd = /^\\[a-zA-Z]+/.exec(s.slice(i));
   if (cmd) return { text: cmd[0], end: i + cmd[0].length };
-  return { text: s[i]!, end: i + 1 };
+  return { text: s[i], end: i + 1 };
 }
 
 /** \frac{a}{b} → ((a)/(b)), \sqrt[n]{a} → root((a), (n)), \sqrt{a} → sqrt(a), other braces → parentheses. */
@@ -98,7 +98,7 @@ function latexGroups(s: string): string {
         continue;
       }
     }
-    const c = s[i]!;
+    const c = s[i];
     out += c === "{" ? "(" : c === "}" ? ")" : c;
     i++;
   }
@@ -112,14 +112,14 @@ function tokenize(src: string): Tok[] | string {
   const out: Tok[] = [];
   let i = 0;
   while (i < src.length) {
-    const c = src[i]!;
+    const c = src[i];
     if (/\s/.test(c)) {
       i++;
       continue;
     }
     const num = /^(\d+(?:[.,]\d+)?|[.,]\d+)/.exec(src.slice(i));
     if (num) {
-      const text = num[1]!;
+      const text = num[1];
       out.push({ t: "num", v: Number(text.replace(",", ".")), text });
       i += text.length;
       continue;
@@ -135,7 +135,7 @@ function tokenize(src: string): Tok[] | string {
       }
       // Subscripted variables: x_1, a_n, x_{12} (braces are parentheses by now: x_(12)).
       const sub = /^_(\(\w+\)|\w)/.exec(src.slice(i + 1));
-      out.push({ t: "name", v: sub ? `${c}_${sub[1]!.replace(/[()]/g, "")}` : c });
+      out.push({ t: "name", v: sub ? `${c}_${sub[1].replace(/[()]/g, "")}` : c });
       i += 1 + (sub ? sub[0].length : 0);
       continue;
     }
@@ -169,7 +169,7 @@ class Parser {
 
   parse(): Expr {
     const e = this.sum();
-    if (this.i < this.toks.length) throw new Error(`unexpected "${String(this.toks[this.i]!.v)}"`);
+    if (this.i < this.toks.length) throw new Error(`unexpected "${String(this.toks[this.i].v)}"`);
     return e;
   }
 
@@ -451,7 +451,7 @@ export function sameFunction(a: Expr, b: Expr, rel = 1e-6): boolean {
   let counted = 0;
   for (let i = 0; i < SAMPLE_POINTS.length; i++) {
     const env: Record<string, number> = {};
-    vars.forEach((v, j) => (env[v] = SAMPLE_POINTS[(i + 3 * j) % SAMPLE_POINTS.length]! + 0.07 * j));
+    vars.forEach((v, j) => (env[v] = SAMPLE_POINTS[(i + 3 * j) % SAMPLE_POINTS.length] + 0.07 * j));
     const x = evaluate(a, env);
     const y = evaluate(b, env);
     if (!Number.isFinite(x) && !Number.isFinite(y)) continue;

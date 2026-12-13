@@ -89,7 +89,7 @@ export function srSeeds(scanner: VaultScanner, dayStart: string): Map<string, Fs
     const keys = cardKeys(path, note.cards);
     note.cards.forEach((card, i) => {
       const states = card.schedules.map((s) => srToFsrs(s, { dayStart }));
-      seeds.set(keys[i]!, states.length ? states.reduce((a, b) => (b.stability < a.stability ? b : a)) : null);
+      seeds.set(keys[i], states.length ? states.reduce((a, b) => (b.stability < a.stability ? b : a)) : null);
     });
   }
   return seeds;

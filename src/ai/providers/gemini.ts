@@ -94,7 +94,7 @@ export class GeminiProvider implements AIProvider {
         const parsed = parseJson(res.text);
         if (!parsed.ok || !parsed.value || typeof parsed.value !== "object")
           return { ok: false, reason: "http", detail: `${model}: http 200 with a non-JSON body` };
-        return { ok: true, json: parsed.value as GResponse, model };
+        return { ok: true, json: parsed.value, model };
       }
       const detail = res.status === 0 ? res.text : httpErrorDetail(res);
       errors.push(`${model}: ${detail}`);
@@ -136,7 +136,7 @@ export class GeminiProvider implements AIProvider {
     const usage = this.usage(r.json, r.model);
     const problem = this.blockProblem(r.json, usage);
     if (problem) return problem;
-    const cand = r.json.candidates![0]!;
+    const cand = r.json.candidates![0];
     const raw = (cand.content?.parts ?? []).filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("");
     if (!raw.trim()) return { ok: false, reason: "filter", detail: "empty content", usage };
     const parsed = parseModelJson(raw);
@@ -165,7 +165,7 @@ export class GeminiProvider implements AIProvider {
     const usage = this.usage(r.json, r.model);
     const problem = this.blockProblem(r.json, usage);
     if (problem) return problem;
-    const audio = r.json.candidates![0]!.content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
+    const audio = r.json.candidates![0].content?.parts?.find((p) => p.inlineData?.data)?.inlineData;
     if (!audio?.data) return { ok: false, reason: "filter", detail: "no audio in the response", usage };
     return { ok: true, value: { data: audio.data, mimeType: audio.mimeType ?? "" }, usage };
   }
@@ -184,7 +184,7 @@ export class GeminiProvider implements AIProvider {
     const usage = this.usage(r.json, r.model);
     const problem = this.blockProblem(r.json, usage);
     if (problem) return problem;
-    const cand = r.json.candidates![0]!;
+    const cand = r.json.candidates![0];
     const parts = cand.content?.parts ?? [];
     const text = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("");
     const toolCalls: ToolCall[] = parts

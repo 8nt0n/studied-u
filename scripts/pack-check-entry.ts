@@ -1,6 +1,7 @@
 // Bundled by scripts/pack-check.mjs: checks quiz packs on the PC with the plugin's own code (core/packs), before
 // they go into the vault, plus what only matters while making one (types, levels, exam scope coverage).
 
+import "./node-window";
 import path from "node:path";
 import { parseEventNote } from "../src/core/events/notes";
 import { PACKS_DIR, scanPacks, type PackScanHost, type ParsedPack } from "../src/core/packs";

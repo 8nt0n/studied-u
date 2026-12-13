@@ -1,7 +1,7 @@
-// "Remove all Studied.u IDs from the vault" (plan §3.1): dry-run count first, then strip with vault.process.
+// "Remove all stat IDs (^su-…) from the vault" (plan §3.1): dry-run count first, then strip with vault.process.
 // Stats are not deleted: they become orphaned at the next scan (history kept) and come back if the IDs return.
 
-import { type App, Modal, Notice, Setting, type TFile } from "obsidian";
+import { type App, Modal, Notice, requireApiVersion, Setting, type TFile } from "obsidian";
 import { stripAnchors } from "../core/anchors/strip";
 
 export interface AnchorCount {
@@ -68,15 +68,15 @@ class ConfirmModal extends Modal {
     this.contentEl.createEl("p", { text: this.text });
     new Setting(this.contentEl)
       .addButton((b) => b.setButtonText("Cancel").onClick(() => this.close()))
-      .addButton((b) =>
-        b
-          .setButtonText("Remove")
-          .setWarning()
-          .onClick(() => {
-            this.close();
-            void this.onConfirm().catch((e: unknown) => new Notice(`Studied.u: removing IDs failed: ${String(e)}`));
-          }),
-      );
+      .addButton((b) => {
+        b.setButtonText("Remove").onClick(() => {
+          this.close();
+          void this.onConfirm().catch((e: unknown) => new Notice(`Studied.u: removing IDs failed: ${String(e)}`));
+        });
+        // What the deprecated setWarning() does: setDestructive().setCta() since Obsidian 1.13, this class before
+        if (requireApiVersion("1.13.0")) b.setDestructive().setCta();
+        else b.buttonEl.addClass("mod-warning");
+      });
   }
 
   override onClose(): void {

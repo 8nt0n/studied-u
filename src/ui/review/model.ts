@@ -24,7 +24,7 @@ export function statCount(notes: readonly ReviewNoteVM[]): number {
 }
 
 export function sameStats(a: readonly ReviewStatVM[], b: readonly ReviewStatVM[]): boolean {
-  return a.length === b.length && a.every((s, i) => s.text === b[i]!.text && s.tier === b[i]!.tier && s.kind === b[i]!.kind);
+  return a.length === b.length && a.every((s, i) => s.text === b[i].text && s.tier === b[i].tier && s.kind === b[i].kind);
 }
 
 export const KIND_LABELS: Record<string, string> = {

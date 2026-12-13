@@ -60,13 +60,13 @@ export function nextTrack(library: readonly LibraryCategory[], current: Pick<Lib
   const tracks = library.find((c) => c.id === current.category)?.tracks ?? [];
   if (!tracks.length) return null;
   const i = tracks.findIndex((t) => t.title === current.title);
-  return tracks[(i + 1) % tracks.length]!;
+  return tracks[(i + 1) % tracks.length];
 }
 
 /** The remembered track if it still exists, else brown noise (works with an empty music folder). */
 export function resolveChoice(library: readonly LibraryCategory[], choice: { title: string; category: string } | null): LibraryTrack {
   const found = choice && library.find((c) => c.id === choice.category)?.tracks.find((t) => t.title === choice.title);
-  return found ?? library.flatMap((c) => c.tracks).find((t) => t.generated && t.title === "Brown Noise") ?? library[0]!.tracks[0]!;
+  return found ?? library.flatMap((c) => c.tracks).find((t) => t.generated && t.title === "Brown Noise") ?? library[0].tracks[0];
 }
 
 /** Analyser bytes → bar heights (min..max px): bars walk through the bins on a log scale, so bass doesn't take them all. */

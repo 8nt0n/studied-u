@@ -3,9 +3,11 @@
  * real generate_tasks job, plus one contrast call to Gemini. Trigger words are switched OFF here on purpose, the spike
  * exists to see what DeepSeek does when they would not catch a request. Recordings: tests/fixtures/ai/spike6/.
  */
+import "./node-window";
 import { createAiLayer } from "../src/ai/create";
 import { replayTransport, type ReplayMode } from "../src/ai/replay";
-import { fetchTransport, type Transport } from "../src/core/ai/transport";
+import type { Transport } from "../src/core/ai/transport";
+import { fetchTransport } from "./fetch-transport";
 import { defaultSharedSettings } from "../src/core/model/settings";
 import { runGenerateTasks, type GenerateInput } from "../src/core/tasks/ai";
 import { FileReplayStore } from "./lib/replay-files";

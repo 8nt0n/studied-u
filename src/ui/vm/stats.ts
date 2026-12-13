@@ -24,7 +24,7 @@ export interface StatsService {
 
 export interface FocusOptions {
   /** "now" (default), "tomorrow" or a study day YYYY-MM-DD. */
-  when?: "now" | "tomorrow" | string;
+  when?: string;
   /** Repeat on N consecutive days (default 1). */
   repeatDays?: number;
 }

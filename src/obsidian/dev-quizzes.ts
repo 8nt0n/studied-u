@@ -1,4 +1,4 @@
-// devMode only: "Studied.u dev: create stats for the label quizzes and link them". The emulator vault has no stats
+// devMode only: "Dev: create stats for the label quizzes and link them". The emulator vault has no stats
 // for the Software-Engineering notes that embed the Spiralmodell / V-Modell / Wasserfallmodell quizzes, so the quiz
 // tasks would never reach a Daily. For each such note this links the quiz card (`X beschriften::![[…/index.html]]`)
 // to a stat of the note: an existing one, or a new "Kann die Elemente des X im Diagramm benennen" stat proposed
@@ -32,14 +32,14 @@ export async function linkQuizStats(scanner: VaultScanner, stats: StatsPipeline,
     const { file, note, card } = hit;
     const linked = stats.stats.cardLinks[card.key];
     if (linked?.length) {
-      out.push({ quiz, file, stat: linked[0]!, how: "already" });
+      out.push({ quiz, file, stat: linked[0], how: "already" });
       continue;
     }
     const existing = stats.stats.byFile(file).filter((s) => s.status === "active");
     if (existing.length) {
-      await stats.stats.linkCard(card.key, [existing[0]!.id]);
+      await stats.stats.linkCard(card.key, [existing[0].id]);
       await stats.stats.save();
-      out.push({ quiz, file, stat: existing[0]!.id, how: "existing" });
+      out.push({ quiz, file, stat: existing[0].id, how: "existing" });
       continue;
     }
     const blocks = note.blocks.filter((b) => !b.flashcard && !b.anchor && !b.foreignId);

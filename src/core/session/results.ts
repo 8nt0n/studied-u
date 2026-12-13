@@ -88,7 +88,7 @@ export function sessionTotals(state: RunnerState): SessionTotals {
 export function repeatlyOffer(state: RunnerState): RepeatlyOffer | null {
   const tasks: RepeatlyOffer["tasks"] = [];
   state.outcomes.forEach((o, i) => {
-    const it = state.plan.items[i]!;
+    const it = state.plan.items[i];
     if (o?.status === "skip" || o?.status === "timeout") tasks.push({ task: it.task, statIds: [...it.statIds], reason: o.status });
     // A calculation with a wrong result comes back with other numbers (a variant, core/session/extras.ts).
     else if (o?.status === "answer" && it.type === "calc" && (o.score ?? 1) <= FINAL_WRONG_CAP) tasks.push({ task: it.task, statIds: [...it.statIds], reason: "wrong" });
@@ -105,7 +105,7 @@ export function sessionResults(state: RunnerState, before: (id: string) => numbe
   const ids = new Set<string>();
   state.outcomes.forEach((o, i) => {
     // A flagged task says nothing about its stats.
-    if (o && o.status !== "unreached" && o.status !== "flag") for (const id of state.plan.items[i]!.statIds) ids.add(id);
+    if (o && o.status !== "unreached" && o.status !== "flag") for (const id of state.plan.items[i].statIds) ids.add(id);
   });
   const stats = [...ids].sort().map((id) => {
     const b = before(id);
@@ -115,7 +115,7 @@ export function sessionResults(state: RunnerState, before: (id: string) => numbe
   const failed = new Set<string>();
   state.outcomes.forEach((o, i) => {
     if (!o) return;
-    for (const id of state.plan.items[i]!.statIds) {
+    for (const id of state.plan.items[i].statIds) {
       if (o.status === "skip" || o.status === "timeout" || (o.status === "answer" && o.ratings?.[id] === AGAIN)) failed.add(id);
     }
   });
@@ -137,7 +137,7 @@ export function masteryAroundSession(
 ): { before: (id: string) => number; after: (id: string) => number } {
   const startIdx = events.findIndex((e) => e.ev === "session_start" && e.session === session);
   const head = startIdx < 0 ? events : events.slice(0, startIdx);
-  const startAt = startIdx < 0 ? opts.now : new Date(events[startIdx]!.t);
+  const startAt = startIdx < 0 ? opts.now : new Date(events[startIdx].t);
   const snapBefore = replayLog(head, { seeds: opts.seeds, scheduler: opts.scheduler });
   const snapAfter = replayLog(events, { seeds: opts.seeds, scheduler: opts.scheduler, from: snapBefore });
   const mb = fsrsMastery(snapBefore, { ...opts, now: startAt });
@@ -173,7 +173,7 @@ export function timelineRows(state: RunnerState): TimelineSubjectRow[] {
     const stateOf = (is: number[]): RowState =>
       running !== null && is.includes(running) ? "active" : is.length && is.every((i) => state.outcomes[i]) ? "done" : "pending";
     const topics = seg.topics.map((t) => {
-      const ti = idx.filter((i) => plan.items[i]!.topic === t.id);
+      const ti = idx.filter((i) => plan.items[i].topic === t.id);
       const st = stateOf(ti);
       return { id: t.id, name: t.name, budgetSeconds: t.budgetSeconds, remainingSeconds: st === "done" ? 0 : Math.max(0, Math.round(t.budgetSeconds - usedOf(ti) / 1000)), state: st };
     });

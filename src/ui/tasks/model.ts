@@ -47,7 +47,7 @@ export function splitMath(text: string): MathSegment[] {
       continue;
     }
     pushText(text.slice(last, m.index));
-    out.push(m[1] !== undefined ? { kind: "math", tex: m[1].trim(), display: true } : { kind: "math", tex: m[2]!.trim(), display: false });
+    out.push(m[1] !== undefined ? { kind: "math", tex: m[1].trim(), display: true } : { kind: "math", tex: m[2].trim(), display: false });
     last = m.index + m[0].length;
   }
   pushText(text.slice(last));
@@ -61,9 +61,9 @@ export function splitCloze(text: string): ClozePart[] {
   const out: ClozePart[] = [];
   let last = 0;
   for (const m of text.matchAll(/\{\{(\d+)\}\}/g)) {
-    if (m.index! > last) out.push({ kind: "text", text: text.slice(last, m.index) });
+    if (m.index > last) out.push({ kind: "text", text: text.slice(last, m.index) });
     out.push({ kind: "gap", gap: Number(m[1]) });
-    last = m.index! + m[0].length;
+    last = m.index + m[0].length;
   }
   if (last < text.length) out.push({ kind: "text", text: text.slice(last) });
   return out;
@@ -76,7 +76,7 @@ export function moveItem<T>(list: readonly T[], from: number, to: number): T[] {
   const out = [...list];
   if (from < 0 || from >= out.length) return out;
   const [x] = out.splice(from, 1);
-  out.splice(Math.max(0, Math.min(out.length, to)), 0, x!);
+  out.splice(Math.max(0, Math.min(out.length, to)), 0, x);
   return out;
 }
 

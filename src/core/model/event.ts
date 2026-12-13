@@ -46,5 +46,5 @@ export function parseEventFrontmatter(raw: unknown): EventNoteFrontmatter | null
 export function parseEventFileName(path: string): { date: string; title: string } | null {
   const name = path.split("/").pop() ?? "";
   const m = /^(\d{4}-\d{2}-\d{2}) (.+)\.md$/.exec(name);
-  return m ? { date: m[1]!, title: m[2]! } : null;
+  return m ? { date: m[1], title: m[2] } : null;
 }

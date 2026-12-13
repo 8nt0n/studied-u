@@ -44,7 +44,7 @@ function stageOverlay(): HTMLElement {
   document.getElementById(OVERLAY_ID)?.remove();
   const stage = document.querySelector<HTMLElement>("[data-su-stage]");
   if (!stage) throw new Error("Studied.u view is not open (no [data-su-stage])");
-  const box = document.createElement("div");
+  const box = createDiv();
   box.id = OVERLAY_ID;
   // Same place as the session task square (TaskPanel: left 875, top 32, 1000x1000 canvas px).
   box.setAttr("style", "position:absolute;left:875px;top:32px;width:1000px;height:1000px;z-index:50;background:#fff;border-radius:24px;overflow:hidden");
@@ -54,7 +54,7 @@ function stageOverlay(): HTMLElement {
 
 async function runInSandbox(box: HTMLElement, srcdoc: string, waitMs = 4000) {
   box.empty();
-  const iframe = document.createElement("iframe");
+  const iframe = createEl("iframe");
   iframe.setAttribute("sandbox", "allow-scripts");
   iframe.setAttr("style", "width:1000px;height:1000px;border:0;display:block");
   const messages: SuMessage[] = [];
@@ -99,8 +99,12 @@ export async function runHtmlTaskSpike(app: App) {
   return {
     basic,
     quiz: { pngResourceUrl: pngUrl.slice(0, 90), plain, base, inlined: { ...inlined, srcdocChars: dataUrl.length + html.length } },
-    overlayRect: box.getBoundingClientRect().toJSON(),
+    overlayRect: rectJson(box.getBoundingClientRect()),
   };
+}
+
+function rectJson(r: DOMRect) {
+  return { x: r.x, y: r.y, width: r.width, height: r.height, top: r.top, right: r.right, bottom: r.bottom, left: r.left };
 }
 
 export function clearTaskOverlay(): void {

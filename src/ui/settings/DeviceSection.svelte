@@ -28,7 +28,7 @@
   <TextInput bind:value={folder} label="Data folder" width={260} onsubmit={() => set({ dataFolder: folder })} />
   <ActionButton disabled={folder === vm.device.dataFolder} onclick={() => set({ dataFolder: folder })}>Save</ActionButton>
 </Row>
-<Row label="Developer mode" desc="Adds the “Studied.u dev: …” commands. Reload the plugin after changing it.">
+<Row label="Developer mode" desc="Adds the “Dev: …” commands. Reload the plugin after changing it.">
   <Toggle on={vm.device.devMode} label="Developer mode" onchange={(on) => set({ devMode: on })} />
 </Row>
 <Row label="This device" desc="Device ID {vm.device.deviceId} (names this device's log folder)." />

@@ -81,5 +81,5 @@ export async function loadQuotes(storage: StorageAdapter): Promise<QuoteFile> {
 /** The quote of a study day: walks through the list, one per day, so a quote comes back only after all the others. */
 export function quoteOfDay(list: readonly Quote[], day: string): Quote {
   const n = diffDays("2000-01-01", day);
-  return list[((n % list.length) + list.length) % list.length]!;
+  return list[((n % list.length) + list.length) % list.length];
 }

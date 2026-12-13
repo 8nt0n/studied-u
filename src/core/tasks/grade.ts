@@ -70,7 +70,7 @@ export function gradeMc(p: TaskPayloads["mc"], selected: readonly number[]): { s
   const correct = new Set(p.correct);
   const sel = new Set(selected);
   const items = p.options.map((_, i) => correct.has(i) === sel.has(i));
-  if (correct.size <= 1) return { score: [...sel].length === 1 && correct.has(selected[0]!) ? 1 : 0, items };
+  if (correct.size <= 1) return { score: [...sel].length === 1 && correct.has(selected[0]) ? 1 : 0, items };
   // "Select all that apply": hits minus wrong picks, over the number of correct options.
   let hits = 0;
   let wrong = 0;
@@ -88,7 +88,7 @@ export function gradeMatch(p: TaskPayloads["match"], assign: readonly number[]):
   // Pairs with the same right text are interchangeable.
   const items = p.pairs.map((pair, i) => {
     const a = assign[i];
-    return a !== undefined && a >= 0 && a < p.pairs.length && p.pairs[a]!.right.trim() === pair.right.trim();
+    return a !== undefined && a >= 0 && a < p.pairs.length && p.pairs[a].right.trim() === pair.right.trim();
   });
   return { score: mean(items.map((x) => (x ? 1 : 0))), items };
 }
@@ -101,7 +101,7 @@ function lis(xs: readonly number[]): number {
     let hi = tails.length;
     while (lo < hi) {
       const mid = (lo + hi) >> 1;
-      if (tails[mid]! < x) lo = mid + 1;
+      if (tails[mid] < x) lo = mid + 1;
       else hi = mid;
     }
     tails[lo] = x;
@@ -136,7 +136,7 @@ const UNIT_POWER = new RegExp(String.raw`([A-Za-zµμ°Ω])(?:[⁻${SUP}]+|\^\s*
 function toNumber(tok: string): number {
   const t = tok.replace(/−/g, "-").replace(/\s+/g, "");
   const [a, b] = t.split("/");
-  const v = Number(a!.replace(",", "."));
+  const v = Number(a.replace(",", "."));
   return b !== undefined ? v / Number(b.replace(",", ".")) : v;
 }
 
@@ -155,7 +155,7 @@ export function parseNumbers(text: string): number[] {
   const out: number[] = [];
   const re = new RegExp(String.raw`(±|\+-|\+/-)?\s*(${NUM})`, "g");
   for (const m of t.matchAll(re)) {
-    const v = toNumber(m[2]!);
+    const v = toNumber(m[2]);
     if (!Number.isFinite(v)) continue;
     if (m[1]) out.push(Math.abs(v), -Math.abs(v));
     else out.push(v);
@@ -168,7 +168,7 @@ export function gradeNumeric(p: TaskPayloads["numeric"], text: string): { score:
   const tol = Math.max(0, p.tolerance ?? 0) + 1e-9;
   const ok = (a: number, b: number) => Math.abs(a - b) <= tol;
   if (!p.set) {
-    const items = p.answers.map((a, i) => given[i] !== undefined && ok(given[i]!, a));
+    const items = p.answers.map((a, i) => given[i] !== undefined && ok(given[i], a));
     const extra = Math.max(0, given.length - p.answers.length);
     return { score: Math.max(0, items.filter(Boolean).length - extra) / p.answers.length, items };
   }

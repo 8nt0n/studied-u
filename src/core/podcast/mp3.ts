@@ -8,7 +8,7 @@ const BLOCK = 1152;
 /** Blocks between two breaks, about 1.5 s of audio: a tablet needs the UI thread too. */
 const BLOCKS_PER_SLICE = 32;
 
-export async function encodeMp3(pcm: Pcm, breather: () => Promise<void> = () => new Promise((r) => setTimeout(r, 0))): Promise<Uint8Array> {
+export async function encodeMp3(pcm: Pcm, breather: () => Promise<void> = () => new Promise((r) => window.setTimeout(r, 0))): Promise<Uint8Array> {
   const enc = new Mp3Encoder(1, pcm.rate, KBPS);
   const parts: Uint8Array[] = [];
   for (let at = 0, block = 0; at < pcm.samples.length; at += BLOCK, block++) {

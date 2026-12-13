@@ -39,8 +39,8 @@ export function parseQuizTerms(html: string): QuizTerm[] {
   const out: QuizTerm[] = [];
   for (const obj of body.matchAll(/\{([^{}]*)\}/g)) {
     const fields: Record<string, string> = {};
-    for (const kv of obj[1]!.matchAll(/["']?(\w+)["']?\s*:\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([-\d.]+))/g)) {
-      fields[kv[1]!] = (kv[2] ?? kv[3] ?? kv[4] ?? "").replace(/\\(.)/g, "$1");
+    for (const kv of obj[1].matchAll(/["']?(\w+)["']?\s*:\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|([-\d.]+))/g)) {
+      fields[kv[1]] = (kv[2] ?? kv[3] ?? kv[4] ?? "").replace(/\\(.)/g, "$1");
     }
     const term = { name: (fields.name ?? "").trim(), top: num(fields.top), left: num(fields.left), width: num(fields.width), height: num(fields.height) };
     if (term.name && [term.top, term.left, term.width, term.height].every(Number.isFinite)) out.push(term);

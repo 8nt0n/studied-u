@@ -47,8 +47,14 @@ export function searchNotes(query: string, docs: Iterable<SearchDoc>, limit = 6)
       let score = pathHits.size * 2;
       const words = new Set(pathHits);
       for (const t of tokens) {
-        if (head.includes(t)) (score += 2), words.add(t);
-        if (text.includes(t)) (score += 3), words.add(t);
+        if (head.includes(t)) {
+          score += 2;
+          words.add(t);
+        }
+        if (text.includes(t)) {
+          score += 3;
+          words.add(t);
+        }
       }
       if (score > best.score) best = { b, score, words: words.size };
     }
@@ -61,14 +67,14 @@ export function searchNotes(query: string, docs: Iterable<SearchDoc>, limit = 6)
 
 /** The vault path meant by a path the model wrote: exact, without ".md", or a unique file name. */
 export function resolveNotePath(path: string, known: readonly string[]): string | null {
-  const p = path.normalize("NFC").split("#")[0]!.replace(/^\/+/, "").trim();
+  const p = path.normalize("NFC").split("#")[0].replace(/^\/+/, "").trim();
   const withMd = /\.md$/i.test(p) ? p : `${p}.md`;
   const norm = known.map((k) => ({ k, n: k.normalize("NFC") }));
   const exact = norm.find((x) => x.n === withMd);
   if (exact) return exact.k;
   const name = withMd.split("/").pop()!;
   const same = norm.filter((x) => x.n.split("/").pop() === name);
-  return same.length === 1 ? same[0]!.k : null;
+  return same.length === 1 ? same[0].k : null;
 }
 
 export const NOTE_EXCERPT_CHARS = 6000;
@@ -88,11 +94,11 @@ export function noteExcerpt(text: string, heading?: string | null, max = NOTE_EX
     const start = lines.findIndex((l) => /^#{1,6}\s/.test(l) && fold(l).includes(want));
     if (start >= 0) {
       headingFound = true;
-      const level = /^#+/.exec(lines[start]!)![0].length;
+      const level = /^#+/.exec(lines[start])![0].length;
       let end = lines.length;
       for (let i = start + 1; i < lines.length; i++) {
-        const m = /^(#{1,6})\s/.exec(lines[i]!);
-        if (m && m[1]!.length <= level) {
+        const m = /^(#{1,6})\s/.exec(lines[i]);
+        if (m && m[1].length <= level) {
           end = i;
           break;
         }
@@ -139,7 +145,7 @@ export function standingSummary(subjects: readonly OverviewSubject[], subject?: 
     }
     if (!subject) return { error: `No topic matches "${topic}".`, subjects: visible.map((s) => s.name) };
   }
-  const s = pool[0]!;
+  const s = pool[0];
   const rows = s.areas.flatMap((a) => (s.areas.length === 1 ? a.children : [a])).filter((n) => n.statCount > 0);
   return { subject: row(s), topics: rows.slice(0, 16).map(row), more_topics: Math.max(0, rows.length - 16), weakest_stats: weakest(s.areas.flatMap(allStats), 6) };
 }

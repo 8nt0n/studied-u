@@ -1,6 +1,6 @@
 {
   "name": "studied-u",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Turn your notes into daily study sessions: learning goals, FSRS spaced repetition, AI-written practice tasks, exam prep and quiz packs.",
   "private": true,
   "type": "module",
@@ -8,9 +8,10 @@
     "build": "node esbuild.config.mjs production",
     "dev": "node esbuild.config.mjs",
     "test": "vitest run",
-    "check": "tsc --noEmit -p . && tsc --noEmit -p tests && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "check": "tsc --noEmit -p . && tsc --noEmit -p tests && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && eslint .",
     "preview": "node scripts/preview.mjs",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "lint": "eslint ."
   },
   "license": "MIT",
   "author": "8nt0n",
@@ -26,10 +27,18 @@
     "@types/node": "^24.19.2",
     "esbuild": "^0.28.2",
     "esbuild-svelte": "^0.9.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "1.14.4",
     "svelte-check": "^4.7.7",
     "tslib": "^2.8.1",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.0.5"
+  },
+  "overrides": {
+    "@microsoft/eslint-plugin-sdl": {
+      "eslint-plugin-n": "17.24.0"
+    }
   }
 }

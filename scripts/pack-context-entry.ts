@@ -3,6 +3,7 @@
 // (replay of the synced logs + SR seeds of the linked cards), the notes they come from and the tasks that already
 // exist for them, so a pack fills the gaps instead of repeating. Read-only.
 
+import "./node-window";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Card as FsrsCard } from "ts-fsrs";

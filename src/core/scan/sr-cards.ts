@@ -82,7 +82,7 @@ function tagRegex(tags: readonly string[]): RegExp {
 /** Line range of a leading YAML frontmatter block (inclusive), or null. */
 export function frontmatterRange(lines: readonly string[]): { start: number; end: number } | null {
   if (lines[0]?.trim() !== "---") return null;
-  for (let i = 1; i < lines.length; i++) if (lines[i]!.trim() === "---") return { start: 0, end: i };
+  for (let i = 1; i < lines.length; i++) if (lines[i].trim() === "---") return { start: 0, end: i };
   return null;
 }
 
@@ -91,7 +91,7 @@ function frontmatterTagsFromText(lines: readonly string[], fm: { start: number; 
   const out: string[] = [];
   let inTags = false;
   for (let i = fm.start + 1; i < fm.end; i++) {
-    const line = lines[i]!;
+    const line = lines[i];
     const key = /^(\w[\w-]*):\s*(.*)$/.exec(line);
     if (key) {
       inTags = key[1] === "tags" || key[1] === "tag";
@@ -116,7 +116,7 @@ function chunksOf(lines: readonly string[], from: number): { chunks: Chunk[]; in
   let fence = false;
   let start = -1;
   for (let i = from; i < lines.length; i++) {
-    const line = lines[i]!;
+    const line = lines[i];
     const isFenceLine = FENCE_RE.test(line);
     inFence[i] = fence || isFenceLine;
     if (isFenceLine) fence = !fence;
@@ -147,7 +147,7 @@ export function parseSrNote(text: string, opts: SrParseOptions = {}): SrNote {
   const tags: { line: number; tag: string }[] = [];
   for (let i = bodyStart; i < lines.length; i++) {
     if (inFence[i]) continue;
-    for (const m of lines[i]!.matchAll(tagRe)) tags.push({ line: i, tag: m[1]! });
+    for (const m of lines[i].matchAll(tagRe)) tags.push({ line: i, tag: m[1] });
   }
   const isFlashTag = (t: string) => flashTags.some((f) => t === f || t.startsWith(f + "/"));
   const fmTags = (opts.frontmatterTags ?? frontmatterTagsFromText(lines, fm)).map((t) => t.replace(/^#/, "")).filter(isFlashTag);
@@ -165,7 +165,7 @@ export function parseSrNote(text: string, opts: SrParseOptions = {}): SrNote {
   for (const chunk of chunks) {
     let sep = -1;
     for (let i = chunk.start; i <= chunk.end; i++) {
-      const t = lines[i]!.trim();
+      const t = lines[i].trim();
       if (!inFence[i] && (t === "?" || t === "??")) {
         sep = i;
         break;
@@ -174,14 +174,14 @@ export function parseSrNote(text: string, opts: SrParseOptions = {}): SrNote {
 
     if (sep >= 0) {
       let qStart = chunk.start;
-      while (qStart < sep && isTagOnly(lines[qStart]!)) qStart++;
+      while (qStart < sep && isTagOnly(lines[qStart])) qStart++;
       const question = lines.slice(qStart, sep).join("\n").trim();
       const answerLines = lines.slice(sep + 1, chunk.end + 1);
       const comment = answerLines.find((l) => SR_COMMENT_RE.test(l)) ?? "";
       const answer = stripSrComments(answerLines.filter((l) => !isSrOnly(l)).join("\n")).trim();
       if (question && answer) {
         cards.push({
-          kind: lines[sep]!.trim() === "??" ? "multiReversed" : "multi",
+          kind: lines[sep].trim() === "??" ? "multiReversed" : "multi",
           startLine: qStart,
           endLine: chunk.end,
           question,
@@ -196,7 +196,7 @@ export function parseSrNote(text: string, opts: SrParseOptions = {}): SrNote {
 
     let singles = 0;
     for (let i = chunk.start; i <= chunk.end; i++) {
-      const line = lines[i]!;
+      const line = lines[i];
       if (inFence[i] || isTagOnly(line) || isSrOnly(line)) continue;
       const reversed = line.includes(":::");
       const sepStr = reversed ? ":::" : "::";
@@ -227,7 +227,7 @@ export function parseSrNote(text: string, opts: SrParseOptions = {}): SrNote {
     if (singles > 0) continue;
 
     let cStart = chunk.start;
-    while (cStart <= chunk.end && isTagOnly(lines[cStart]!)) cStart++;
+    while (cStart <= chunk.end && isTagOnly(lines[cStart])) cStart++;
     if (cStart > chunk.end) continue;
     const body = lines.slice(cStart, chunk.end + 1);
     const clozeText = stripSrComments(body.filter((l) => !isSrOnly(l)).join("\n")).trim();
@@ -244,7 +244,7 @@ export function parseSrNote(text: string, opts: SrParseOptions = {}): SrNote {
       answer: clozeText.replace(CLOZE_RE, (_m, inner: string) => parseCloze(inner).answer),
       deck: deckFor(cStart),
       schedules: parseSrSchedules(comment),
-      clozes: found.map((m) => parseCloze(m[1]!)),
+      clozes: found.map((m) => parseCloze(m[1])),
       clozeText,
     });
   }

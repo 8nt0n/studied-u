@@ -64,7 +64,7 @@ export function segmentBudgetMs(plan: SessionPlan, segment: string): number {
 
 /** Time left in a segment, counting the running task's elapsed time. */
 export function segmentRemainingMs(state: RunnerState, segment: string): number {
-  const running = state.cursor !== null && state.timer && segOf(state.plan.items[state.cursor]!) === segment ? state.timer.elapsedMs : 0;
+  const running = state.cursor !== null && state.timer && segOf(state.plan.items[state.cursor]) === segment ? state.timer.elapsedMs : 0;
   return Math.max(0, segmentBudgetMs(state.plan, segment) - (state.usedMs[segment] ?? 0) - running);
 }
 
@@ -73,7 +73,7 @@ function advanceCursor(state: RunnerState, extendedTasks: ReadonlySet<number> = 
   const outcomes = [...state.outcomes];
   for (let i = 0; i < outcomes.length; i++) {
     if (outcomes[i]) continue;
-    const item = state.plan.items[i]!;
+    const item = state.plan.items[i];
     const seg = segOf(item);
     const left = segmentBudgetMs(state.plan, seg) - (state.usedMs[seg] ?? 0);
     if (item.estSeconds * 1000 <= left) {
@@ -111,7 +111,7 @@ export function startSession(plan: SessionPlan, session = plan.id ?? `${plan.kin
 /** Records the running task's outcome and moves on. */
 function close(state: RunnerState, outcome: ItemOutcome): RunnerState {
   const i = state.cursor!;
-  const seg = segOf(state.plan.items[i]!);
+  const seg = segOf(state.plan.items[i]);
   const outcomes = [...state.outcomes];
   outcomes[i] = outcome;
   return advanceCursor({ ...state, outcomes, usedMs: { ...state.usedMs, [seg]: (state.usedMs[seg] ?? 0) + outcome.ms } });
@@ -124,7 +124,7 @@ export function tick(state: RunnerState, deltaMs: number): Step {
   if (idle(state) || state.paused) return { state, events: [] };
   const timer = T.advance(state.timer!, deltaMs);
   if (timer.ended !== "timeout") return { state: { ...state, timer }, events: [] };
-  const item = state.plan.items[state.cursor!]!;
+  const item = state.plan.items[state.cursor!];
   const events: LogEventInput[] = [{ ev: "timeout", session: state.session, task: item.task, statIds: [...item.statIds], ms: timer.elapsedMs }];
   return finishIfDone(close(state, { status: "timeout", ms: timer.elapsedMs, extended: timer.extended }), events);
 }
@@ -136,7 +136,7 @@ export function tick(state: RunnerState, deltaMs: number): Step {
  */
 export function passUnavailable(state: RunnerState, has: (taskId: string) => boolean): Step {
   let s = state;
-  while (!idle(s) && !has(s.plan.items[s.cursor!]!.task)) s = close(s, { status: "unreached", ms: 0, extended: false });
+  while (!idle(s) && !has(s.plan.items[s.cursor!].task)) s = close(s, { status: "unreached", ms: 0, extended: false });
   return s === state ? { state, events: [] } : finishIfDone(s, []);
 }
 
@@ -144,7 +144,7 @@ export function passUnavailable(state: RunnerState, has: (taskId: string) => boo
 export function extend(state: RunnerState): Step {
   if (idle(state) || !T.canTopUp(state.timer!)) return { state, events: [] };
   const timer = T.topUp(state.timer!);
-  const item = state.plan.items[state.cursor!]!;
+  const item = state.plan.items[state.cursor!];
   return { state: { ...state, timer }, events: [{ ev: "extend", session: state.session, task: item.task, seconds: timer.topUpMs / 1000 }] };
 }
 
@@ -157,7 +157,7 @@ export function dismissToast(state: RunnerState): Step {
 /** Skip button. */
 export function skip(state: RunnerState): Step {
   if (idle(state)) return { state, events: [] };
-  const item = state.plan.items[state.cursor!]!;
+  const item = state.plan.items[state.cursor!];
   const ms = state.timer!.elapsedMs;
   const events: LogEventInput[] = [{ ev: "skip", session: state.session, task: item.task, statIds: [...item.statIds], ms }];
   return finishIfDone(close(state, { status: "skip", ms, extended: state.timer!.extended }), events);
@@ -170,7 +170,7 @@ export function skip(state: RunnerState): Step {
  */
 export function flag(state: RunnerState, reason: FlagReason): Step {
   if (idle(state)) return { state, events: [] };
-  const item = state.plan.items[state.cursor!]!;
+  const item = state.plan.items[state.cursor!];
   const ms = state.timer!.elapsedMs;
   const events: LogEventInput[] = [{ ev: "flag_task", task: item.task, reason, session: state.session, ms }];
   return finishIfDone(close(state, { status: "flag", ms, extended: state.timer!.extended }), events);
@@ -192,7 +192,7 @@ export interface SubmitInput {
 /** The task was submitted. */
 export function submit(state: RunnerState, input: SubmitInput): Step {
   if (idle(state)) return { state, events: [] };
-  const item = state.plan.items[state.cursor!]!;
+  const item = state.plan.items[state.cursor!];
   const timer = state.timer!;
   const ms = timer.elapsedMs;
   const ratings =
@@ -234,7 +234,7 @@ export function current(state: RunnerState) {
   const t = state.timer!;
   return {
     index: state.cursor!,
-    item: state.plan.items[state.cursor!]!,
+    item: state.plan.items[state.cursor!],
     secondsLeft: T.secondsLeft(t),
     phase: T.phase(t),
     toast: T.isToastVisible(t),
@@ -282,7 +282,7 @@ export function resumeSession(events: readonly AnyEvent[], o: ResumeOptions = {}
   const session = plan.id!;
   let state = advanceCursor(initial(plan, session));
   const extended = new Set<number>();
-  const indexOf = (task: string) => state.outcomes.findIndex((x, i) => !x && plan.items[i]!.task === task);
+  const indexOf = (task: string) => state.outcomes.findIndex((x, i) => !x && plan.items[i].task === task);
   for (const e of events) {
     if (!("session" in e) || e.session !== session) continue;
     if (e.ev === "extend") {

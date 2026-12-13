@@ -190,7 +190,7 @@ export function mapGeneratedCalc(res: GenerateCalcResponse, ids: ReadonlyMap<str
     if (level === null) problems.push(`level ${g.level}`);
     const payload = generatedCalcPayload(g, ids, statIds);
     problems.push(...validatePayload("calc", payload));
-    if (!problems.length) for (const i of uncoveredFinals(payload)) problems.push(`final ${i} (${payload.final[i]!.label}) is not covered by any check`);
+    if (!problems.length) for (const i of uncoveredFinals(payload)) problems.push(`final ${i} (${payload.final[i].label}) is not covered by any check`);
     const k = statIds[0] && level !== null ? key(statIds[0], level) : null;
     if (problems.length) return void out.rejected.push({ index, key: k, problems });
     // Variants of a stat level share a family: Repeatly picks another one after a wrong answer.

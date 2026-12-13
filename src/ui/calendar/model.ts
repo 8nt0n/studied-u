@@ -86,7 +86,7 @@ export function resolveSelection(vm: CalendarVM, params: RouteParams): CalendarS
     if (!square) return { mode: "none", square: null };
     const events = eventsOfSquare(vm, square);
     if (events.length === 0) return { mode: "day", square };
-    if (events.length === 1) return { mode: "event", square, event: events[0]!, siblings: events };
+    if (events.length === 1) return { mode: "event", square, event: events[0], siblings: events };
     return { mode: "selector", square, events };
   }
 
@@ -148,7 +148,7 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 /** "2026-10-26" -> "Monday" (calendar date, no time zone involved). */
 export function weekdayOf(date: IsoDate): string {
   const [y, m, d] = date.split("-").map(Number);
-  return WEEKDAYS[new Date(Date.UTC(y!, m! - 1, d!)).getUTCDay()]!;
+  return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
 }
 
 /** "2026-10-26" -> "26.10.2026" */

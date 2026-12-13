@@ -60,9 +60,9 @@ export function nextField(
   if (fields.length === 0) return null;
   if (backwards) {
     for (let i = fields.length - 1; i >= 0; i--) {
-      if (fields[i]!.end <= selection.start) return fields[i]!;
+      if (fields[i].end <= selection.start) return fields[i];
     }
-    return fields[fields.length - 1]!;
+    return fields[fields.length - 1];
   }
-  return fields.find((f) => f.start >= selection.end) ?? fields[0]!;
+  return fields.find((f) => f.start >= selection.end) ?? fields[0];
 }

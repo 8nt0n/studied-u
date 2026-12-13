@@ -314,13 +314,13 @@ export default class StudiedUPlugin extends Plugin {
     });
     this.addCommand({
       id: "remove-all-ids",
-      name: "Remove all Studied.u IDs from the vault",
+      name: "Remove all stat IDs (^su-…) from the vault",
       callback: () => void removeAllAnchorsCommand(this.app, this.settings.isMainDevice),
     });
     if (this.settings.devMode)
       this.addCommand({
         id: "dev-load-recorded-proposals",
-        name: "Studied.u dev: load recorded proposals",
+        name: "Dev: load recorded proposals",
         callback: () => {
           if (!mainOnly()) return;
           const w = window as Window & { __suDevProposals?: unknown };
@@ -340,7 +340,7 @@ export default class StudiedUPlugin extends Plugin {
     if (this.settings.devMode)
       this.addCommand({
         id: "dev-link-quizzes",
-        name: "Studied.u dev: create stats for the label quizzes and link them",
+        name: "Dev: create stats for the label quizzes and link them",
         callback: () => {
           if (!mainOnly()) return;
           const w = window as Window & { __suDevQuizzes?: unknown };
@@ -360,7 +360,7 @@ export default class StudiedUPlugin extends Plugin {
     if (this.settings.devMode)
       this.addCommand({
         id: "dev-accept-current-note",
-        name: "Studied.u dev: accept all proposals of the current note",
+        name: "Dev: accept all proposals of the current note",
         checkCallback: (checking) => {
           const file = this.app.workspace.getActiveFile();
           if (!file) return false;

@@ -1,4 +1,4 @@
-/** HTTP transport: requestUrl in Obsidian (src/obsidian/ai-transport.ts), fetch in Node/vitest. */
+/** HTTP transport: requestUrl in Obsidian (src/obsidian/ai-transport.ts), fetch in Node (scripts/fetch-transport.ts). */
 
 export interface HttpRequest {
   url: string;
@@ -26,32 +26,9 @@ export class TimeoutError extends Error {
 /** Races a promise against a timer (requestUrl has no timeout of its own). */
 export function withTimeout<T>(p: Promise<T>, ms: number | undefined): Promise<T> {
   if (!ms) return p;
-  return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => reject(new TimeoutError(ms)), ms);
-    p.then(
-      (v) => {
-        clearTimeout(timer);
-        resolve(v);
-      },
-      (e: unknown) => {
-        clearTimeout(timer);
-        reject(e);
-      },
-    );
+  let timer: number | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = window.setTimeout(() => reject(new TimeoutError(ms)), ms);
   });
+  return Promise.race([p, late]).finally(() => window.clearTimeout(timer));
 }
-
-/** fetch-based transport for Node (scripts, tests). Not for the plugin: fetch hits CORS there. */
-export const fetchTransport: Transport = async (req) => {
-  const ctrl = new AbortController();
-  const timer = req.timeoutMs ? setTimeout(() => ctrl.abort(), req.timeoutMs) : null;
-  try {
-    const res = await fetch(req.url, { method: req.method, headers: req.headers, body: req.body, signal: ctrl.signal });
-    return { status: res.status, text: await res.text() };
-  } catch (e) {
-    if (ctrl.signal.aborted) throw new TimeoutError(req.timeoutMs ?? 0);
-    throw e;
-  } finally {
-    if (timer) clearTimeout(timer);
-  }
-};

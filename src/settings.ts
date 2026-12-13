@@ -70,7 +70,7 @@ export class StudiedUSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Developer mode")
-      .setDesc('Adds the "Studied.u dev: …" spike commands. Reload the plugin after changing it.')
+      .setDesc('Adds the "Dev: …" spike commands. Reload the plugin after changing it.')
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.devMode).onChange(async (value) => {
           this.plugin.settings.devMode = value;

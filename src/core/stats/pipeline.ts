@@ -334,7 +334,7 @@ export class StatsPipeline {
     const linked = new Set([...Object.keys(this.stats.cardLinks), ...prev.cardLinks.map((l) => l.card)]);
     const keys = cardKeys(file, note.cards);
     const cards: ExtractCard[] = note.cards
-      .map((c, i) => ({ key: keys[i]!, question: c.question, answer: c.answer }))
+      .map((c, i) => ({ key: keys[i], question: c.question, answer: c.answer }))
       .filter((c) => !linked.has(c.key));
     const existing = this.stats.byFile(file).filter((s) => s.status === "active" || s.status === "check");
     let run: Pick<ExtractionRun, "sent" | "stats" | "cardLinks" | "warnings">;
@@ -556,7 +556,7 @@ export class StatsPipeline {
         const taken = this.stats.takenIds();
         const now = isoTimestamp(this.clock.now());
         const made = fresh.map((it, n): AtomicStat => {
-          const w = written[n]!;
+          const w = written[n];
           return { id: this.newStatId(taken, w.anchor.replace(/^su-/, "")), anchor: w.anchor, file: w.file, text: it.text, kind: "skill", tier: "core", sourceHash: w.hash, status: "active", created: now, subject: it.subject };
         });
         await this.stats.add(made);

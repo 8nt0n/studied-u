@@ -13,7 +13,7 @@ export function parseJson(text: string): { ok: true; value: unknown } | { ok: fa
 export function parseModelJson(text: string): { ok: true; value: unknown } | { ok: false; error: string } {
   const t = text.trim();
   const fenced = /^```(?:json)?\s*\n([\s\S]*?)\n?```$/i.exec(t);
-  const body = fenced ? fenced[1]! : t;
+  const body = fenced ? fenced[1] : t;
   const first = parseJson(body);
   if (first.ok) return first;
   // DeepSeek's strict tool call once returned a complete object plus one extra "}" (30.10.2026). Cheaper than a retry.
@@ -52,7 +52,7 @@ export function httpErrorDetail(res: HttpResponse): string {
   if (parsed.ok && parsed.value && typeof parsed.value === "object") {
     const err = (parsed.value as { error?: Record<string, unknown> }).error;
     if (err && typeof err === "object") {
-      const code = [err.status, err.type, err.code].find((x) => typeof x === "string") as string | undefined;
+      const code = [err.status, err.type, err.code].find((x): x is string => typeof x === "string");
       const m = typeof err.message === "string" ? err.message : "";
       msg = [code, m.slice(0, 300)].filter(Boolean).join(": ");
     }

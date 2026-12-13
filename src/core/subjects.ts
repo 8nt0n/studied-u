@@ -49,7 +49,7 @@ export type SubjectSettings = Pick<SharedSettings, "subjectsRoot" | "excludedFol
 
 // Leading emoji: pictographs, flags (regional indicators), keycaps (1️⃣), joiners, variation selectors, skin tones.
 const LEADING_EMOJI_RE =
-  /^(?:[0-9#*]️?⃣|[\p{Extended_Pictographic}\p{Regional_Indicator}\p{Emoji_Modifier}‍️])+/u;
+  /^(?:[0-9#*]\uFE0F?\u20E3|[\p{Extended_Pictographic}\p{Regional_Indicator}\p{Emoji_Modifier}]|\u200D|\uFE0F)+/u;
 
 /** "👨‍💻 Informatik Systeme LK" → { emoji: "👨‍💻", name: "Informatik Systeme LK" }. */
 export function splitLeadingEmoji(folderName: string): { emoji?: string; name: string } {
@@ -111,9 +111,9 @@ export function detectSubjects(
   const addFolder = (folderPath: string) => {
     if (!inFolder(folderPath, root) || folderPath === root || isExcluded(folderPath)) return;
     const rest = folderPath.slice(root.length + 1).split("/");
-    const areas = subjectFolders.get(rest[0]!) ?? new Set<string>();
-    subjectFolders.set(rest[0]!, areas);
-    if (rest.length >= 2 && !isExcluded(`${root}/${rest[0]}/${rest[1]}`)) areas.add(rest[1]!);
+    const areas = subjectFolders.get(rest[0]) ?? new Set<string>();
+    subjectFolders.set(rest[0], areas);
+    if (rest.length >= 2 && !isExcluded(`${root}/${rest[0]}/${rest[1]}`)) areas.add(rest[1]);
   };
   for (const f of opts.folders ?? []) addFolder(f);
   for (const p of paths) {
@@ -161,7 +161,7 @@ export function detectSubjects(
       }
     }
     const key = assignmentKeys.find((k) => inFolder(path, k.replace(/^\/+|\/+$/g, "")));
-    const target = key ? byId.get(settings.assignments[key]!) : undefined;
+    const target = key ? byId.get(settings.assignments[key]) : undefined;
     if (target && !target.hidden) return { kind: "subject", subject: target.id };
     return { kind: "unassigned" };
   };

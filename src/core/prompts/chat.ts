@@ -28,7 +28,7 @@ If you cannot or will not answer completely and correctly, for any reason, call 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
 
 export function dayName(day: string): string {
-  return DAY_NAMES[weekday(day)]!;
+  return DAY_NAMES[weekday(day)];
 }
 
 /** "Fri 06.11." */

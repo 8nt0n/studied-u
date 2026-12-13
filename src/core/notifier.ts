@@ -1,4 +1,5 @@
 // Debounced "something changed" signal: many triggers in a burst (a sync writing several log files) call the
+
 // listeners once. Pure; timers are injected so it is unit-testable.
 
 export interface ChangeNotifier {
@@ -13,8 +14,8 @@ export interface ChangeNotifier {
 export function createChangeNotifier(
   delayMs: number,
   timers: { set: (fn: () => void, ms: number) => unknown; clear: (id: unknown) => void } = {
-    set: (fn, ms) => setTimeout(fn, ms),
-    clear: (id) => clearTimeout(id as ReturnType<typeof setTimeout>),
+    set: (fn, ms) => window.setTimeout(fn, ms),
+    clear: (id) => window.clearTimeout(id as number),
   },
 ): ChangeNotifier {
   const listeners = new Set<() => void>();

@@ -219,7 +219,7 @@ export class AIRouter {
 
     let last: Fail = { ok: false, reason: "http", detail: "no AI provider available (API key missing?)" };
     for (let i = 0; i < chain.length; i++) {
-      const id = chain[i]!;
+      const id = chain[i];
       const provider = this.opts.providers[id]!;
       let prompt = envReq.prompt;
       let result: AIResult<T> | null = null;
@@ -267,7 +267,7 @@ export class AIRouter {
 
     let last: Fail = { ok: false, reason: "http", detail: "no AI provider available (API key missing?)" };
     for (let i = 0; i < chain.length; i++) {
-      const id = chain[i]!;
+      const id = chain[i];
       const provider = this.opts.providers[id]!;
       const r = await this.call(job, provider, () => provider.chat(full), s, usages);
       const outcome = this.checkChat(r);
@@ -320,7 +320,7 @@ export class AIRouter {
     }
     let value = r.value;
     if (repair && value && typeof value === "object" && (value as { status?: unknown }).status === "ok" && "result" in value)
-      value = { ...value, result: repair((value as { result: unknown }).result) };
+      value = { ...value, result: repair((value).result) };
     const env = checkEnvelope<T>(schema, value);
     if (env.kind === "declined") return { ok: false, reason: "declined", detail: env.reason, usage: r.usage };
     if (env.kind === "invalid") {

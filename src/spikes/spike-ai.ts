@@ -78,20 +78,35 @@ async function probe(p: Probe) {
   }
 }
 
+/** The few pdf.js calls this spike makes (loadPdfJs() comes untyped). */
+interface PdfJs {
+  version: string;
+  getDocument(src: { data: Uint8Array }): { promise: Promise<PdfDocument> };
+}
+interface PdfDocument {
+  numPages: number;
+  getPage(n: number): Promise<PdfPage>;
+  destroy?: () => Promise<void>;
+}
+interface PdfPage {
+  getViewport(o: { scale: number }): { width: number; height: number };
+  render(o: { canvasContext: CanvasRenderingContext2D; viewport: unknown }): { promise: Promise<void> };
+}
+
 async function renderPdf(app: App, path?: string) {
   const file = path
     ? app.vault.getAbstractFileByPath(path)
     : app.vault.getFiles().find((f) => f.extension === "pdf");
   if (!(file instanceof TFile)) return { error: "no PDF in the vault" };
   const t0 = performance.now();
-  const pdfjs: any = await loadPdfJs();
+  const pdfjs = (await loadPdfJs()) as PdfJs;
   const tLoad = performance.now();
   const data = await app.vault.readBinary(file);
   const pdfBytes = data.byteLength; // pdf.js transfers (detaches) the buffer to its worker
   const doc = await pdfjs.getDocument({ data: new Uint8Array(data) }).promise;
   const page = await doc.getPage(1);
   const viewport = page.getViewport({ scale: 1.5 });
-  const canvas = document.createElement("canvas");
+  const canvas = createEl("canvas");
   canvas.width = Math.ceil(viewport.width);
   canvas.height = Math.ceil(viewport.height);
   const ctx = canvas.getContext("2d");

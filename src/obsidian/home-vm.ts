@@ -24,7 +24,7 @@ export function dateLabel(day: string): string {
   return `${d}.${m}.${y}`;
 }
 
-export const weekdayName = (day: string) => WEEKDAYS[weekday(day)]!;
+export const weekdayName = (day: string) => WEEKDAYS[weekday(day)];
 
 /**
  * The month of `today` as the Calendar page draws it: rows of 10 squares (a 31st day stays on the third row),
@@ -52,7 +52,7 @@ export function monthVM(
   }
   return {
     key,
-    label: MONTHS[m - 1]!,
+    label: MONTHS[m - 1],
     score: since === null || key > today.slice(0, 7) ? null : monthScore(records, key, today, since),
     rows: [squares.slice(0, 10), squares.slice(10, 20), squares.slice(20)],
   };
@@ -72,7 +72,7 @@ export function todoDaysVM(days: readonly TodoDay[]): TodoDayVM[] {
       kind: it.kind,
       title: it.title,
       minutes: it.minutes,
-      weekday: WEEKDAYS[d.weekday]!,
+      weekday: WEEKDAYS[d.weekday],
       icon: TODO_ICONS[it.kind],
       done: it.done,
       sessionId: it.sessionId,

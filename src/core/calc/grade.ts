@@ -137,14 +137,14 @@ export function findExcerpt(working: string, excerpt: string): { start: number; 
   const pos: number[] = [];
   let squeezed = "";
   for (let k = 0; k < working.length; k++) {
-    if (/\s/.test(working[k]!)) continue;
+    if (/\s/.test(working[k])) continue;
     pos.push(k);
     squeezed += working[k];
   }
   const target = ex.replace(/\s+/g, "");
   const j = squeezed.indexOf(target);
   if (j < 0 || !target) return null;
-  return { start: pos[j]!, end: pos[j + target.length - 1]! + 1 };
+  return { start: pos[j], end: pos[j + target.length - 1] + 1 };
 }
 
 /** Grades a calculation; never throws for AI trouble (falls back to self-rating). */
@@ -166,7 +166,7 @@ export async function gradeCalc(router: Router, p: CalcPayload, statIds: readonl
       caps: ["noWorking"],
     };
   }
-  const fields = p.final.map((f, i) => ({ label: f.label, typed: input.finals[i] ?? "", state: finals[i]!.state }));
+  const fields = p.final.map((f, i) => ({ label: f.label, typed: input.finals[i] ?? "", state: finals[i].state }));
   let r: RoutedResult<GradeCalcResponse>;
   try {
     r = await router.generateJSON<GradeCalcResponse>(

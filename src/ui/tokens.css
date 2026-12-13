@@ -129,6 +129,7 @@
   letter-spacing: normal;
   text-align: left;
   text-transform: none;
+  /* stylelint-disable-next-line -- only text-indent's each-line/hanging keywords lack support; 0 works everywhere */
   text-indent: 0;
   white-space: normal;
   word-spacing: normal;
@@ -164,6 +165,7 @@
 }
 
 .su-root:not(#\#) :where(button, input, textarea, select) {
+  /* stylelint-disable-next-line -- strips Obsidian's and themes' control styles inside the plugin view; below: what it needs */
   all: unset;
   box-sizing: border-box;
   display: inline-block;

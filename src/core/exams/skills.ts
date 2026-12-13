@@ -28,7 +28,7 @@ export function addSkillLines(text: string, subjectName: string, lines: readonly
   if (head < 0) return `${base}\n\n## ${subjectName}\n\n${add.join("\n")}\n`;
   let end = all.findIndex((l, i) => i > head && /^#{1,2} /.test(l));
   if (end < 0) end = all.length;
-  while (end > head + 1 && !all[end - 1]!.trim()) end--;
+  while (end > head + 1 && !all[end - 1].trim()) end--;
   all.splice(end, 0, ...add);
   return `${all.join("\n").replace(/\s*$/, "")}\n`;
 }

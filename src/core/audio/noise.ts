@@ -44,7 +44,7 @@ export function loopableNoise(kind: NoiseKind, length: number, fade: number, ran
   const out = raw.slice(0, length);
   for (let i = 0; i < fade; i++) {
     const t = i / fade;
-    out[i] = raw[i]! * t + raw[length + i]! * (1 - t);
+    out[i] = raw[i] * t + raw[length + i] * (1 - t);
   }
   return out;
 }

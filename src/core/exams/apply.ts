@@ -58,7 +58,7 @@ export interface ExamAnalysisRecord {
   tempIds: Record<string, string>;
 }
 
-const SPEC: JsonSpec<ExamAnalysisRecord> = { version: 1, defaults: () => null as unknown as ExamAnalysisRecord, migrate: (d) => d as ExamAnalysisRecord };
+const SPEC: JsonSpec<ExamAnalysisRecord> = { version: 1, defaults: () => null as unknown as ExamAnalysisRecord, migrate: (d) => d };
 
 export const analysisPath = (eventId: string) => `${ANALYSIS_FOLDER}/${eventId}.json`;
 
@@ -167,8 +167,8 @@ export async function applyExamAnalysis(d: ApplyDeps, input: ApplyInput): Promis
   const wanted = unreadable || skills.length ? [] : res.skills.filter((k) => k.text.trim() && k.questions.length);
   const made = wanted.length ? await d.addSkills(wanted.map((k) => ({ subject: event.subject, subjectName: event.subjectName, text: k.text.trim() }))) : [];
   wanted.forEach((k, i) => {
-    ids.set(k.id, made[i]!.id);
-    skills.push({ statId: made[i]!.id, text: made[i]!.text });
+    ids.set(k.id, made[i].id);
+    skills.push({ statId: made[i].id, text: made[i].text });
   });
 
   const questions = mapQuestions(res, ids);
@@ -187,7 +187,7 @@ export async function applyExamAnalysis(d: ApplyDeps, input: ApplyInput): Promis
     const fresh = new Set(mapped.tasks.map((t) => t.id));
     const flagged = flaggedTasks(input.events);
     for (const id of fresh) if (flagged.get(id)?.note === REPLACED_NOTE) await d.log.append({ ev: "flag_task", task: id, cleared: true });
-    const failed = new Set(mapped.rejected.map((r) => res.tasks[r.index]!.question).filter((label) => questions.some((q) => normLabel(q.label) === normLabel(label) && lostPoints(q))).map((label) => examTaskId(examKey, label)));
+    const failed = new Set(mapped.rejected.map((r) => res.tasks[r.index].question).filter((label) => questions.some((q) => normLabel(q.label) === normLabel(label) && lostPoints(q))).map((label) => examTaskId(examKey, label)));
     // run.warnings = the tasks were held back (Gemini unreachable): says nothing about the old ones.
     if (!run.warnings.length)
       for (const t of (await d.bank.load(event.subject)).tasks)

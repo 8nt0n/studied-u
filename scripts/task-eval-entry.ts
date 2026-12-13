@@ -5,11 +5,12 @@
  * scope use the DeepSeek stats of Woche 1. Inputs are saved to tests/fixtures/ai/task-inputs/ for the replay tests.
  * Keys are never printed.
  */
+import "./node-window";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createAiLayer } from "../src/ai/create";
 import { replayTransport, type ReplayMode } from "../src/ai/replay";
-import { fetchTransport } from "../src/core/ai/transport";
+import { fetchTransport } from "./fetch-transport";
 import { defaultSharedSettings } from "../src/core/model/settings";
 import type { TaskPayloads } from "../src/core/model/task";
 import { runExtraction, runGrouping, type ExtractNoteInput, type GroupInput } from "../src/core/stats/jobs";

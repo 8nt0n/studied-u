@@ -94,7 +94,7 @@ const fileLocks = new WeakMap<StorageAdapter, Map<string, Promise<unknown>>>();
 
 function withFileLock<T>(storage: StorageAdapter, path: string, fn: () => Promise<T>): Promise<T> {
   let locks = fileLocks.get(storage);
-  if (!locks) fileLocks.set(storage, (locks = new Map()));
+  if (!locks) fileLocks.set(storage, (locks = new Map<string, Promise<unknown>>()));
   const run = (locks.get(path) ?? Promise.resolve()).then(fn);
   const tail = run.catch(() => undefined);
   locks.set(path, tail);
@@ -142,7 +142,7 @@ export class TaskBank {
       const m = /\/([^/]+)\.json$/.exec(f);
       if (!m) continue;
       try {
-        parts.push({ device: m[1]!, tasks: (await this.readFile(f)).tasks });
+        parts.push({ device: m[1], tasks: (await this.readFile(f)).tasks });
       } catch (e) {
         // A newer schema (or a broken file) from another device must not take the whole bank down.
         console.warn(`[studied-u] skipping task file ${f}`, e);

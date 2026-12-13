@@ -56,7 +56,7 @@ export function importCards(file: string, text: string, opts: SrParseOptions = {
 export function toImportedCards(file: string, cards: readonly SrCard[]): ImportedCard[] {
   const keys = cardKeys(file, cards);
   return cards.map((c, i) => {
-    const key = keys[i]!;
+    const key = keys[i];
     const out: ImportedCard = {
       key,
       file,

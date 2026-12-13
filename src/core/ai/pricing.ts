@@ -15,13 +15,13 @@ export function isDeepSeekPeak(d: Date): boolean {
 
 /** Exact key first, then keys with "*" as wildcards (longest pattern first). */
 export function findPrice(prices: Record<string, ModelPrice>, model: string): ModelPrice | null {
-  if (prices[model]) return prices[model]!;
+  if (prices[model]) return prices[model];
   const patterns = Object.keys(prices)
     .filter((k) => k.includes("*"))
     .sort((a, b) => b.length - a.length);
   for (const k of patterns) {
     const re = new RegExp(`^${k.split("*").map((p) => p.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`, "i");
-    if (re.test(model)) return prices[k]!;
+    if (re.test(model)) return prices[k];
   }
   return null;
 }

@@ -135,7 +135,7 @@ export function mapGenerated(res: GenerateResponse, ids: ReadonlyMap<string, str
     const statIds = [...new Set(g.stats.map((s) => ids.get(s.trim())).filter((x): x is string => !!x))];
     const problems: string[] = [];
     if (!statIds.length) problems.push(`unknown stats ${JSON.stringify(g.stats)}`);
-    const level = g.level === 0 || g.level === 1 || g.level === 2 ? (g.level as TaskLevel) : null;
+    const level = g.level === 0 || g.level === 1 || g.level === 2 ? (g.level) : null;
     if (level === null) problems.push(`level ${g.level}`);
     const { type, payload } = generatedPayload(g);
     problems.push(...validatePayload(type, payload));
@@ -225,7 +225,7 @@ export function buildGradeShortPrompt(p: TaskPayloads["short"], answer: string):
 export function mapGradeShort(p: TaskPayloads["short"], res: GradeShortResponse): { score: number; points: { rubric: string; verdict: ShortVerdict }[] } {
   const points = p.rubric.map((rubric, i) => {
     const v = res.points.find((x) => x.id.trim() === `k${i + 1}`)?.verdict;
-    return { rubric, verdict: (v && v in VERDICT_SCORE ? v : "missing") as ShortVerdict };
+    return { rubric, verdict: (v && v in VERDICT_SCORE ? v : "missing") };
   });
   const score = points.length ? points.reduce((s, x) => s + VERDICT_SCORE[x.verdict], 0) / points.length : 0;
   return { score: Math.round(score * 1000) / 1000, points };
@@ -290,7 +290,7 @@ export type PodcastScript = Pick<PodcastPayload, "title" | "points" | "turns">;
 /** Model output → payload parts. Formatting left in a turn would be read out loud. */
 export function mapPodcastScript(r: PodcastResponse): PodcastScript {
   const turns = r.turns
-    .map((t) => ({ speaker: (t.speaker === "Tom" ? 1 : 0) as 0 | 1, text: t.text.replace(/[*_#`]/g, "").replace(/\s+/g, " ").trim() }))
+    .map((t): PodcastScript["turns"][number] => ({ speaker: t.speaker === "Tom" ? 1 : 0, text: t.text.replace(/[*_#`]/g, "").replace(/\s+/g, " ").trim() }))
     .filter((t) => t.text);
   const last = Math.max(0, turns.length - 1);
   return { title: r.title.trim(), turns, points: r.points.map((p) => ({ text: p.text.trim(), turn: Math.min(last, Math.max(0, p.turn)) })) };

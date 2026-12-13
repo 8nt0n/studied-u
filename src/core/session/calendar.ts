@@ -108,7 +108,7 @@ export function dayRecords(events: readonly AnyEvent[]): Map<string, DayRecord> 
   }
   const all = sessions(events);
   for (const r of out.values()) {
-    const last = r.dailyRuns.length ? all.get(r.dailyRuns[r.dailyRuns.length - 1]!) : undefined;
+    const last = r.dailyRuns.length ? all.get(r.dailyRuns[r.dailyRuns.length - 1]) : undefined;
     r.planned = last ? last.plan.items.length + (r.done - last.done) : 0;
     r.share = r.dailyFinished ? 1 : r.planned > 0 ? Math.min(1, r.done / r.planned) : 0;
     r.level = levelOf(r);
@@ -161,7 +161,7 @@ export interface ExamDay {
 const LEVEL_KINDS: SquareKind[] = ["missed", "g1", "g2", "g3", "g4"];
 
 export function levelKind(level: DayLevel): SquareKind {
-  return LEVEL_KINDS[level]!;
+  return LEVEL_KINDS[level];
 }
 
 /** Grade → the green scale: 0–6 g1, 7–9 g2, 10–12 g3, 13–15 g4. */
@@ -272,7 +272,7 @@ export function todoList(input: TodoInput): TodoDay[] {
   ];
   return days.map(([label, day]) => {
     const rec = dayRecord(records, day);
-    const lastRun = rec.dailyRuns.length ? all.get(rec.dailyRuns[rec.dailyRuns.length - 1]!)!.plan : undefined;
+    const lastRun = rec.dailyRuns.length ? all.get(rec.dailyRuns[rec.dailyRuns.length - 1])!.plan : undefined;
     const plan = lastRun ?? input.plans?.[day];
     const run = dailyRun(input.events, day);
     const items: TodoEntry[] = [

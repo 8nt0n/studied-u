@@ -47,8 +47,8 @@ const typeMatches = (v: unknown, t: string): boolean => {
 function resolveRef(root: JsonSchema, ref: string): JsonSchema | null {
   const m = /^#\/(\$defs|definitions|\$def)\/(.+)$/.exec(ref);
   if (!m) return null;
-  const defs = (root[m[1]!] ?? null) as Record<string, JsonSchema> | null;
-  return defs?.[m[2]!] ?? null;
+  const defs = (root[m[1]] ?? null) as Record<string, JsonSchema> | null;
+  return defs?.[m[2]] ?? null;
 }
 
 /** Returns a list of "path: problem" strings; empty = valid. */
@@ -161,7 +161,7 @@ export function stripOptionalNulls(schema: object, value: unknown): unknown {
   const walk = (s: JsonSchema | undefined, v: unknown, depth: number): unknown => {
     if (!s || depth > 64) return v;
     if (s.$ref) s = resolveRef(root, s.$ref) ?? s;
-    if (Array.isArray(v)) return v.map((x) => walk(s!.items, x, depth + 1));
+    if (Array.isArray(v)) return v.map((x) => walk(s.items, x, depth + 1));
     if (v && typeof v === "object") {
       const alts = s.anyOf ?? s.oneOf;
       if (alts && !s.properties) {

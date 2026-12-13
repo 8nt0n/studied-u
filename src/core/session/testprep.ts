@@ -105,7 +105,7 @@ export function testPrepSessionId(day: string, eventId: string): string {
 /** "testprep-2026-10-30-2026-11-02-informatik-systeme-test" → {day, slug}. */
 export function parseTestPrepId(id: string): { day: string; slug: string } | null {
   const m = /^testprep-(\d{4}-\d{2}-\d{2})-(.+)$/.exec(id);
-  return m ? { day: m[1]!, slug: m[2]! } : null;
+  return m ? { day: m[1], slug: m[2] } : null;
 }
 
 export function testPrepTitle(subjectName: string | undefined): string {
@@ -143,7 +143,7 @@ export function planTestPrep(input: TestPrepInput): TestPrepPlan {
     .sort(byId);
   const rnd = seededRandom(`${day}|testprep|${exam.id}`);
   const subjectOf = new Map(stats.map((s) => [s.id, s.subject]));
-  const segment = exam.subject ?? stats[0]!.subject;
+  const segment = exam.subject ?? stats[0].subject;
   const pushGen = (g: readonly GenerateRequest[]) => {
     for (const r of g) out.generate.push({ ...r, subject: subjectOf.get(r.statId) ?? segment });
   };

@@ -221,9 +221,9 @@ export function mapExtractResponse(res: ExtractResponse, p: ExtractChunkPrompt, 
       const r = ref.trim();
       const m = /^(b\d+)\.(\d+)$/.exec(r);
       if (m) {
-        const b = p.blocks.get(m[1]!);
+        const b = p.blocks.get(m[1]);
         const idx = Number(m[2]) - 1;
-        if (b && byId.get(m[1]!) && idx >= 0 && idx < byId.get(m[1]!)!.length) link.proposed.push({ block: b.hash, index: idx });
+        if (b && byId.get(m[1]) && idx >= 0 && idx < byId.get(m[1])!.length) link.proposed.push({ block: b.hash, index: idx });
         else warnings.push(`card ${rc.id}: unknown stat ${r}`);
         continue;
       }
@@ -263,7 +263,7 @@ export async function runExtraction(router: Pick<AIRouter, "generateJSON">, note
   const earlier: EarlierProposal[] = [];
   const links = new Map<string, ProposedCardLink>();
   for (let i = 0; i < chunks.length; i++) {
-    const p = buildExtractPrompt(meta, chunks[i]!, earlier, { index: i, count: chunks.length }, maxBlock);
+    const p = buildExtractPrompt(meta, chunks[i], earlier, { index: i, count: chunks.length }, maxBlock);
     run.prompts.push(p.prompt);
     const r = await router.generateJSON<ExtractResponse>(
       "extract_stats",
@@ -273,7 +273,7 @@ export async function runExtraction(router: Pick<AIRouter, "generateJSON">, note
     run.results.push(r);
     if (!r.ok) throw new AiJobError("extract_stats", r);
     const m = mapExtractResponse(r.value, p, questions);
-    run.sent.push(...chunks[i]!);
+    run.sent.push(...chunks[i]);
     run.warnings.push(...m.warnings);
     for (const [h, s] of m.stats) {
       run.stats.set(h, s);
@@ -400,7 +400,7 @@ export function mapConsolidateResponse(res: ConsolidateResponse, proposals: read
     if (!STAT_START_RE.test(text)) warnings.push(`not phrased as an ability: "${text}"`);
     from.forEach((id) => used.add(id));
     // The anchor must be a block the merged stats came from, so it is always a valid block of this note.
-    const anchor = from.includes(s.anchor.trim()) ? s.anchor.trim() : from[0]!;
+    const anchor = from.includes(s.anchor.trim()) ? s.anchor.trim() : from[0];
     entries.push({ block: byId.get(anchor)!.block, stat: { text, kind: s.kind, tier: s.tier }, from });
   }
   // A left-out stat is dropped on purpose, unless a flashcard tests it: a card is the user's own proof that it matters.
@@ -422,7 +422,7 @@ async function consolidateRun(router: Pick<AIRouter, "generateJSON">, note: Extr
   if (!proposals.length) return;
   let entries = proposals.map((p) => ({ block: p.block, stat: p.stat, from: [p.id] }));
   const hasCard = new Set(proposals.filter((p) => p.cards.length).map((p) => p.id));
-  let ranked = [...entries].sort((a, b) => Number(hasCard.has(b.from[0]!)) - Number(hasCard.has(a.from[0]!)));
+  let ranked = [...entries].sort((a, b) => Number(hasCard.has(b.from[0])) - Number(hasCard.has(a.from[0])));
   if (proposals.length >= MIN_CONSOLIDATE_STATS && !run.results.some((r) => r.provider === "gemini")) {
     const r = await router.generateJSON<ConsolidateResponse>(
       "consolidate_stats",

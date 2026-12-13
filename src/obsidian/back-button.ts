@@ -39,7 +39,7 @@ export function registerBackButton(plugin: Plugin, options: BackButtonOptions): 
   const takeNotices = (records: MutationRecord[]): void => {
     for (const record of records) {
       for (const node of Array.from(record.addedNodes)) {
-        if (!(node instanceof HTMLElement)) continue;
+        if (!node.instanceOf(HTMLElement)) continue;
         const notice = node.classList.contains("notice") ? node : node.querySelector<HTMLElement>(".notice");
         if (notice) lastNotice = { el: notice, at: Date.now() };
       }

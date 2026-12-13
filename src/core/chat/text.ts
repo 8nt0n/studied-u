@@ -21,7 +21,7 @@ export interface ChatLine {
 const INLINE = /\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]|\[([^\]\n]+)\]\(([^)\n]+\.md(?:#[^)\n]*)?)\)|\*\*([^*\n]+)\*\*|`([^`\n]+)`|\$\$([^\n]+?)\$\$|\$([^\s$](?:[^$\n]*?[^\s$])?)\$(?![\w$])/g;
 
 export function noteTitle(path: string): string {
-  return (path.split("#")[0]!.split("/").pop() ?? path).replace(/\.md$/i, "");
+  return (path.split("#")[0].split("/").pop() ?? path).replace(/\.md$/i, "");
 }
 
 export function parseSpans(line: string): ChatSpan[] {
@@ -62,8 +62,8 @@ export function parseChatText(text: string): ChatLine[] {
     if (!line) continue;
     const li = /^(?:[-*+•]|\d+[.)])\s+(.*)$/.exec(line);
     const h = /^#{1,6}\s+(.*)$/.exec(line);
-    if (li) out.push({ type: "li", spans: parseSpans(li[1]!) });
-    else if (h) out.push({ type: "h", spans: parseSpans(h[1]!) });
+    if (li) out.push({ type: "li", spans: parseSpans(li[1]) });
+    else if (h) out.push({ type: "h", spans: parseSpans(h[1]) });
     else out.push({ type: "p", spans: parseSpans(line) });
   }
   return out;
@@ -71,6 +71,6 @@ export function parseChatText(text: string): ChatLine[] {
 
 /** Note links in an answer, without #heading parts. */
 export function linkedPaths(text: string): string[] {
-  const paths = parseChatText(text).flatMap((l) => l.spans.flatMap((s) => (s.t === "link" ? [s.path.split("#")[0]!] : [])));
+  const paths = parseChatText(text).flatMap((l) => l.spans.flatMap((s) => (s.t === "link" ? [s.path.split("#")[0]] : [])));
   return [...new Set(paths)];
 }

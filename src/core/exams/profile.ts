@@ -17,7 +17,7 @@ export interface TeacherProfile {
   exams: Record<string, ProfileExam>;
 }
 
-const SPEC: JsonSpec<TeacherProfile> = { version: 1, defaults: () => ({ subject: "", exams: {} }), migrate: (d) => d as TeacherProfile };
+const SPEC: JsonSpec<TeacherProfile> = { version: 1, defaults: () => ({ subject: "", exams: {} }), migrate: (d) => d };
 
 export const profilePath = (subject: string) => `profiles/${subject}.json`;
 

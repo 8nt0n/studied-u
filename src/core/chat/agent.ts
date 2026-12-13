@@ -88,16 +88,16 @@ async function runTool(tool: ChatTool | undefined, call: ToolCall, timeoutMs: nu
   const args = stripOptionalNulls(tool.spec.parameters, call.args) as Record<string, unknown>;
   const problems = validateSchema(tool.spec.parameters, args);
   if (problems.length) return { result: { error: `Bad arguments: ${problems.join("; ").slice(0, 300)}` } };
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let timer: number | undefined;
   const late = new Promise<ToolOutcome>((resolve) => {
-    timer = setTimeout(() => resolve({ result: { error: `${call.name} took too long.` } }), timeoutMs);
+    timer = window.setTimeout(() => resolve({ result: { error: `${call.name} took too long.` } }), timeoutMs);
   });
   try {
     return await Promise.race([tool.run(args), late]);
   } catch (e) {
     return { result: { error: e instanceof Error ? e.message.slice(0, 300) : String(e).slice(0, 300) } };
   } finally {
-    clearTimeout(timer);
+    window.clearTimeout(timer);
   }
 }
 
@@ -128,7 +128,11 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
 
   const finish = (): TurnResult => {
     const seen = new Set(out.sources.map((s) => s.path));
-    for (const p of linkedPaths(out.text)) if (!seen.has(p)) seen.add(p), out.sources.push({ path: p, title: noteTitle(p) });
+    for (const p of linkedPaths(out.text)) {
+      if (seen.has(p)) continue;
+      seen.add(p);
+      out.sources.push({ path: p, title: noteTitle(p) });
+    }
     return out;
   };
 

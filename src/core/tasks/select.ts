@@ -127,7 +127,7 @@ export function selectTasks(input: readonly DueStat[], tasks: readonly Task[], o
         return { t, sameTopic, outside, r: rnd() };
       });
       scored.sort((a, b) => b.sameTopic - a.sameTopic || a.outside - b.outside || a.r - b.r);
-      return scored[0]!.t;
+      return scored[0].t;
     };
     const atLevel = (level: TaskLevel) => (byStat.get(s.id) ?? []).filter((t) => t.level === level && !used.has(t.id));
     if (fromExam) chosen = fromExam;
@@ -175,7 +175,7 @@ export function permutation(n: number, random: () => number = Math.random): numb
   const p = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
-    [p[i], p[j]] = [p[j]!, p[i]!];
+    [p[i], p[j]] = [p[j], p[i]];
   }
   return p;
 }
@@ -212,7 +212,7 @@ export function presentTask(task: Task, random: () => number = Math.random): Pre
   }
   let order = permutation(n, random);
   for (let tries = 0; task.type === "order" && n > 1 && isIdentity(order) && tries < 10; tries++) order = permutation(n, random);
-  if (task.type === "order" && n > 1 && isIdentity(order)) order = [...order.slice(1), order[0]!];
+  if (task.type === "order" && n > 1 && isIdentity(order)) order = [...order.slice(1), order[0]];
   return { task, order };
 }
 

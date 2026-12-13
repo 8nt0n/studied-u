@@ -5,11 +5,12 @@
  * (sympy, stricter); everything else is listed with its problems in <out>/report.json. Responses are recorded under
  * tests/fixtures/ai/calc-gen, so a re-run replays them at no cost. Keys are never printed.
  */
+import "./node-window";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { createAiLayer } from "../src/ai/create";
 import { replayTransport, type ReplayMode } from "../src/ai/replay";
-import { fetchTransport } from "../src/core/ai/transport";
+import { fetchTransport } from "./fetch-transport";
 import { CALC_KINDS, CALC_LEVELS, GENERATE_CALC_BATCH, runGenerateCalc, type CalcStatRequest, type GenerateCalcRun } from "../src/core/calc/generate";
 import { defaultSharedSettings } from "../src/core/model/settings";
 import type { AtomicStat } from "../src/core/model/stat";

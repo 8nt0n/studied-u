@@ -72,7 +72,7 @@ export function fieldText(raw: string, unit?: string): { text: string; percent: 
 /** Decimal places of a plain typed number ("1,41" → 2), null for anything else. */
 function decimals(t: string): number | null {
   const m = /^[-+]?\d*[.,](\d+)$/.exec(t.trim());
-  return m ? m[1]!.length : null;
+  return m ? m[1].length : null;
 }
 
 /**
@@ -130,11 +130,11 @@ export function checkFinals(finals: readonly CalcFinal[], typed: readonly string
   for (const idx of sets.values()) {
     if (idx.length < 2) continue;
     // ok[a][b]: field idx[a] matches final idx[b].
-    const ok = idx.map((a) => idx.map((b) => (a === b ? out[a]!.state === "ok" : checkFinal(finals[b]!, typed[a] ?? "", variable).state === "ok")));
+    const ok = idx.map((a) => idx.map((b) => (a === b ? out[a].state === "ok" : checkFinal(finals[b], typed[a] ?? "", variable).state === "ok")));
     const owner: (number | undefined)[] = idx.map(() => undefined);
     const augment = (a: number, seen: boolean[]): boolean => {
       for (let b = 0; b < idx.length; b++) {
-        if (!ok[a]![b] || seen[b]) continue;
+        if (!ok[a][b] || seen[b]) continue;
         seen[b] = true;
         if (owner[b] === undefined || augment(owner[b]!, seen)) {
           owner[b] = a;
@@ -147,7 +147,7 @@ export function checkFinals(finals: readonly CalcFinal[], typed: readonly string
     const matched = new Set(owner.filter((a): a is number => a !== undefined));
     idx.forEach((field, a) => {
       if (matched.has(a)) out[field] = { state: "ok" };
-      else if (out[field]!.state === "ok") out[field] = { state: "wrong", note: "doppelt" };
+      else if (out[field].state === "ok") out[field] = { state: "wrong", note: "doppelt" };
     });
   }
   return out;

@@ -39,8 +39,8 @@ const decode = (ref: string): string => {
 /** The relative file names a quiz uses, as written (unique, in order). */
 export function assetRefs(html: string): string[] {
   const out = new Set<string>();
-  for (const m of html.matchAll(QUOTED_RE)) if (!ABSOLUTE_RE.test(m[2]!.trim())) out.add(m[2]!);
-  for (const m of html.matchAll(URL_RE)) if (!ABSOLUTE_RE.test(m[1]!)) out.add(m[1]!);
+  for (const m of html.matchAll(QUOTED_RE)) if (!ABSOLUTE_RE.test(m[2].trim())) out.add(m[2]);
+  for (const m of html.matchAll(URL_RE)) if (!ABSOLUTE_RE.test(m[1])) out.add(m[1]);
   return [...out];
 }
 
@@ -77,11 +77,11 @@ export function bytesToBase64(bytes: Uint8Array): string {
   const out: string[] = [];
   let chunk = "";
   for (let i = 0; i < bytes.length; i += 3) {
-    const a = bytes[i]!;
-    const b = i + 1 < bytes.length ? bytes[i + 1]! : -1;
-    const c = i + 2 < bytes.length ? bytes[i + 2]! : -1;
+    const a = bytes[i];
+    const b = i + 1 < bytes.length ? bytes[i + 1] : -1;
+    const c = i + 2 < bytes.length ? bytes[i + 2] : -1;
     const n = (a << 16) | ((b < 0 ? 0 : b) << 8) | (c < 0 ? 0 : c);
-    chunk += B64[(n >> 18) & 63]! + B64[(n >> 12) & 63]! + (b < 0 ? "=" : B64[(n >> 6) & 63]!) + (c < 0 ? "=" : B64[n & 63]!);
+    chunk += B64[(n >> 18) & 63] + B64[(n >> 12) & 63] + (b < 0 ? "=" : B64[(n >> 6) & 63]) + (c < 0 ? "=" : B64[n & 63]);
     if (chunk.length >= 8192) {
       out.push(chunk);
       chunk = "";

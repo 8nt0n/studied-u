@@ -109,7 +109,7 @@ export function createChatService(p: CalendarHost): ChatService {
       return s.session.current();
     },
     async openSource(path) {
-      const clean = path.split("#")[0]!;
+      const clean = path.split("#")[0];
       const file = p.app.metadataCache.getFirstLinkpathDest(clean, "") ?? p.app.vault.getFileByPath(clean);
       if (!file) return false;
       await p.openNote(path.includes("#") ? `${file.path}#${path.split("#")[1]}` : file.path);

@@ -123,7 +123,7 @@ function preparedFor(f: Prepared, exam: TrophyFacts["exams"][number]): boolean {
     const p = parseTestPrepId(id);
     if (p?.slug === slug) done.add(p.day);
   }
-  const first = runs.map((r) => r.plan.day).sort()[0]!;
+  const first = runs.map((r) => r.plan.day).sort()[0];
   for (let d = first; d < exam.date; d = addDays(d, 1)) if (!done.has(d)) return false;
   return first < exam.date;
 }
@@ -206,7 +206,7 @@ export const TROPHY_RULES: readonly TrophyRule[] = [
     name: "Comeback",
     icon: "counterclockwise_arrows_button_3d.png",
     howTo: `Finish a Daily after a break of ${COMEBACK_MIN_GAP} days or more.`,
-    earned: (f) => one("Comeback", f.dailyDays.find((d, i) => i > 0 && diffDays(f.dailyDays[i - 1]!, d) > COMEBACK_MIN_GAP), "Came back after a break and finished the Daily."),
+    earned: (f) => one("Comeback", f.dailyDays.find((d, i) => i > 0 && diffDays(f.dailyDays[i - 1], d) > COMEBACK_MIN_GAP), "Came back after a break and finished the Daily."),
   },
   taskCountRule("Hundred Tasks", "books_3d.png", 100),
   taskCountRule("Thousand Tasks", "gem_stone_3d.png", 1000),

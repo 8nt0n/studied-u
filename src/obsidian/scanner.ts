@@ -240,7 +240,7 @@ export class VaultScanner {
       // The scan lagged behind the file (debounce, sync): rescan now and retry once where the block is today.
       const fresh = (await this.scanFile(file))?.blocks.filter((b) => b.hash === block.hash && b.kind === block.kind && !b.anchor && !b.foreignId) ?? [];
       if (fresh.length !== 1) throw e;
-      id = await write(fresh[0]!);
+      id = await write(fresh[0]);
     }
     await this.scanFile(file);
     return id;

@@ -209,7 +209,7 @@ function limitIssue(c: Extract<CalcCheck, { kind: "limit" }>, f: Fn, at: number,
     }
     if (target === undefined) return "limit needs value, final or diverges";
     const tol = 1e-3 * Math.max(1, Math.abs(target));
-    if (last.some((y) => !(Math.abs(y - target) <= tol))) return `f approaches ${fmt(last[1]!)}, not ${fmt(target)}`;
+    if (last.some((y) => !(Math.abs(y - target) <= tol))) return `f approaches ${fmt(last[1])}, not ${fmt(target)}`;
   }
   return null;
 }

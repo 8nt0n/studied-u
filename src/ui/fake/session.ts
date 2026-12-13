@@ -406,8 +406,8 @@ export function demoPlan(day = DEMO_DAY): SessionPlan {
   const items: SessionPlanItem[] = DEMO_TASKS.map((t) => ({
     task: t.id,
     statIds: [...t.statIds],
-    subject: TOPIC[t.id]![0],
-    topic: TOPIC[t.id]![1],
+    subject: TOPIC[t.id][0],
+    topic: TOPIC[t.id][1],
     estSeconds: t.estSeconds,
     type: t.type,
     level: t.level,
@@ -470,7 +470,7 @@ function fakeCalcGrader(off: boolean): Pick<AIRouter, "generateJSON"> {
 }
 
 function stamp(events: LogEventInput[], at: number): LogEvent[] {
-  return events.map((e, i) => ({ ...e, t: new Date(at + i).toISOString() }) as LogEvent);
+  return events.map((e, i) => ({ ...e, t: new Date(at + i).toISOString() }));
 }
 
 export interface FakeSessionOptions {
@@ -492,7 +492,7 @@ export function createFakeSessionService(options: FakeSessionOptions = {}): Sess
     const out = [...step.events];
     const t = now() - 3_600_000;
     while (step.state.cursor !== null) {
-      const item = step.state.plan.items[step.state.cursor]!;
+      const item = step.state.plan.items[step.state.cursor];
       if (until && item.type === until) break;
       step = scriptedAnswer(tick(step.state, 8_000).state, byId.get(item.task)!);
       out.push(...step.events);
@@ -554,7 +554,7 @@ export function createFakeSessionService(options: FakeSessionOptions = {}): Sess
       const delta = new Map<string, number>();
       state.outcomes.forEach((o, i) => {
         if (!o || o.status === "unreached") return;
-        for (const id of state.plan.items[i]!.statIds) {
+        for (const id of state.plan.items[i].statIds) {
           const r = o.ratings?.[id];
           const d = o.status !== "answer" ? -0.08 : r === undefined ? 0 : r >= 3 ? 0.14 : r === 2 ? 0.04 : -0.12;
           delta.set(id, (delta.get(id) ?? 0) + d);

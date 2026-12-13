@@ -89,7 +89,7 @@ export class DeepSeekProvider implements AIProvider {
     const parsed = parseJson(res.text);
     if (!parsed.ok || !parsed.value || typeof parsed.value !== "object")
       return { ok: false, reason: "http", detail: "http 200 with a non-JSON body" };
-    return { ok: true, json: parsed.value as OaResponse };
+    return { ok: true, json: parsed.value };
   }
 
   private usage(json: OaResponse, model: string): Usage {

@@ -78,7 +78,7 @@ export function progressEnd(layout: TimelineLayout, activeProgress: number): num
     const allDone = subjects.length > 0 && subjects.every((row) => row.state === "done");
     return allDone ? layout.trackBottom : null;
   }
-  const start = subjects[index]!.y;
+  const start = subjects[index].y;
   const next = subjects[index + 1];
   const end = next ? next.y - TIMELINE.dotRadius : layout.trackBottom;
   const p = Math.min(1, Math.max(0, activeProgress));

@@ -71,7 +71,7 @@ export async function readMergedLog(storage: StorageAdapter, opts: ReadLogOption
     for (const file of files) {
       const m = /\/(\d{4}-\d{2})\.jsonl$/.exec(file);
       if (!m) continue;
-      const month = m[1]!;
+      const month = m[1];
       if (opts.fromMonth && month < opts.fromMonth) continue;
       if (opts.toMonth && month > opts.toMonth) continue;
       const parsed = parseJsonl(await storage.readText(file), LOG_SPEC);

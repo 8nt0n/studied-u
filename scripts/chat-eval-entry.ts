@@ -1,4 +1,5 @@
 /** Bundled by scripts/chat-eval.mjs, replayed by tests/chat/chat-replay.test.ts: the chat agent on a fake host. */
+import "./node-window";
 import { join } from "node:path";
 import { createAiLayer } from "../src/ai/create";
 import { replayTransport, requestHash, type ReplayMode } from "../src/ai/replay";
@@ -7,7 +8,7 @@ import { createChatTools } from "../src/core/chat/tools";
 import type { HttpRequest } from "../src/core/ai/transport";
 import type { Message } from "../src/core/ai/types";
 import { fixedClock } from "../src/core/clock";
-import { fetchTransport } from "../src/core/ai/transport";
+import { fetchTransport } from "./fetch-transport";
 import { defaultSharedSettings } from "../src/core/model/settings";
 import { chatSystem } from "../src/core/prompts/chat";
 import { EVAL_NOW, fakeChatHost, fixtureNotes } from "./lib/chat-fake-host";

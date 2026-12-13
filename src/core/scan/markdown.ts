@@ -52,22 +52,22 @@ export function approximateSections(text: string): NoteStructure {
   const blank = (k: number) => (lines[k] ?? "").trim() === "";
 
   while (i < lines.length) {
-    const line = lines[i]!;
+    const line = lines[i];
     if (blank(i)) {
       i++;
       continue;
     }
     if (FENCE_RE.test(line)) {
-      const marker = FENCE_RE.exec(line)![1]!;
+      const marker = FENCE_RE.exec(line)![1];
       let j = i + 1;
-      while (j < lines.length && !lines[j]!.trim().startsWith(marker)) j++;
+      while (j < lines.length && !lines[j].trim().startsWith(marker)) j++;
       sections.push({ type: "code", startLine: i, endLine: Math.min(j, lines.length - 1) });
       i = j + 1;
       continue;
     }
     const h = HEADING_RE.exec(line);
     if (h) {
-      headings.push({ line: i, level: h[1]!.length, heading: h[2]! });
+      headings.push({ line: i, level: h[1].length, heading: h[2] });
       sections.push({ type: "heading", startLine: i, endLine: i });
       i++;
       continue;
@@ -81,14 +81,14 @@ export function approximateSections(text: string): NoteStructure {
       let j = i;
       // Lazy continuation: non-blank lines after a quote line belong to it.
       // A heading, fence or rule interrupts it (as in CommonMark / Obsidian).
-      while (j + 1 < lines.length && !blank(j + 1) && !HEADING_RE.test(lines[j + 1]!) && !FENCE_RE.test(lines[j + 1]!) && !HR_RE.test(lines[j + 1]!)) j++;
+      while (j + 1 < lines.length && !blank(j + 1) && !HEADING_RE.test(lines[j + 1]) && !FENCE_RE.test(lines[j + 1]) && !HR_RE.test(lines[j + 1])) j++;
       sections.push({ type: /^\s*>\s*\[!/.test(line) ? "callout" : "blockquote", startLine: i, endLine: j });
       i = j + 1;
       continue;
     }
     if (/^\s*\|/.test(line) && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1] ?? "")) {
       let j = i;
-      while (j + 1 < lines.length && /^\s*\|/.test(lines[j + 1]!)) j++;
+      while (j + 1 < lines.length && /^\s*\|/.test(lines[j + 1])) j++;
       sections.push({ type: "table", startLine: i, endLine: j });
       i = j + 1;
       continue;
@@ -99,10 +99,10 @@ export function approximateSections(text: string): NoteStructure {
       let j = i;
       let current: ListItemInfo | null = null;
       while (j < lines.length) {
-        const l = lines[j]!;
+        const l = lines[j];
         if (blank(j)) {
           // A blank line ends the list unless an indented item/line follows.
-          if (j + 1 < lines.length && /^\s+\S/.test(lines[j + 1]!) && !blank(j + 1)) {
+          if (j + 1 < lines.length && /^\s+\S/.test(lines[j + 1]) && !blank(j + 1)) {
             j++;
             continue;
           }
@@ -110,9 +110,9 @@ export function approximateSections(text: string): NoteStructure {
         }
         const m = LIST_RE.exec(l);
         if (m) {
-          const indent = m[1]!.replace(/\t/g, "    ").length;
-          while (stack.length && stack[stack.length - 1]!.indent >= indent) stack.pop();
-          const parent = stack.length ? stack[stack.length - 1]!.line : -(start + 1);
+          const indent = m[1].replace(/\t/g, "    ").length;
+          while (stack.length && stack[stack.length - 1].indent >= indent) stack.pop();
+          const parent = stack.length ? stack[stack.length - 1].line : -(start + 1);
           current = { startLine: j, endLine: j, parent };
           listItems.push(current);
           stack.push({ indent, line: j });
@@ -131,7 +131,7 @@ export function approximateSections(text: string): NoteStructure {
     }
     let j = i;
     while (j + 1 < lines.length && !blank(j + 1)) {
-      const next = lines[j + 1]!;
+      const next = lines[j + 1];
       if (HEADING_RE.test(next) || FENCE_RE.test(next) || LIST_RE.test(next) || /^\s*>/.test(next) || HR_RE.test(next)) break;
       j++;
     }

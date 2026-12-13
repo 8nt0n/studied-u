@@ -252,8 +252,8 @@ export class JobQueue {
 
   private arm(ms: number): void {
     const schedule = this.o.schedule ?? ((fn, t) => {
-      const h = setTimeout(fn, t);
-      return () => clearTimeout(h);
+      const h = window.setTimeout(fn, t);
+      return () => window.clearTimeout(h);
     });
     this.cancelTimer?.();
     // Cap long waits so a changed clock / settings are picked up.

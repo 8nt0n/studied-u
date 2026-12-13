@@ -9,7 +9,7 @@
  * - `examReadiness(snapshot, statIds, examDay)` = mean R on the exam day.
  */
 
-import { createEmptyCard, forgetting_curve, fsrs, State, type Card, type FSRS, type FSRSParameters, type Grade } from "ts-fsrs";
+import { createEmptyCard, forgetting_curve, fsrs, State, type Card, type FSRS, type FSRSParameters } from "ts-fsrs";
 import type { DeviceLogEvent, LogEvent, Rating } from "../model/log";
 import type { StatTier } from "../model/stat";
 import { DEEP_STABILITY_DAYS, type MasterySource, type StatMastery } from "../stats/mastery";
@@ -119,7 +119,7 @@ export function replayLog(events: readonly (LogEvent | DeviceLogEvent)[], opts: 
   const from = opts.from;
   if (from && from.seedKey === seedKey && from.count <= events.length) {
     let h = 0x811c9dc5;
-    for (let i = 0; i < from.count; i++) h = hashString(eventKey(events[i]!), h);
+    for (let i = 0; i < from.count; i++) h = hashString(eventKey(events[i]), h);
     if (h === from.hash) {
       start = from.count;
       hash = h;
@@ -133,7 +133,7 @@ export function replayLog(events: readonly (LogEvent | DeviceLogEvent)[], opts: 
   }
 
   for (let i = start; i < events.length; i++) {
-    const e = events[i]!;
+    const e = events[i];
     hash = hashString(eventKey(e), hash);
     const ratings = eventRatings(e);
     if (!ratings.length) continue;
@@ -148,7 +148,7 @@ export function replayLog(events: readonly (LogEvent | DeviceLogEvent)[], opts: 
       // the first sync) has the very same time: the first one stands.
       if (e.ev === "exam_result" && last === t) continue;
       const at = new Date(Math.max(t, last));
-      const next = f.next(card, at, rating as Grade).card;
+      const next = f.next(card, at, rating).card;
       states.set(id, { card: next, reviews: (prev?.reviews ?? 0) + 1, lastRating: rating, seeded: prev?.seeded ?? false });
     }
   }
@@ -234,7 +234,7 @@ export function snapshotFromJson(j: ReplaySnapshotJson): ReplaySnapshot {
   const states = new Map<string, StatMemory>();
   for (const [id, m] of Object.entries(j.states)) {
     const c = m.card as unknown as Card & { due: string; last_review: string | null };
-    const card: Card = { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined } as Card;
+    const card: Card = { ...c, due: new Date(c.due), last_review: c.last_review ? new Date(c.last_review) : undefined };
     states.set(id, { card, reviews: m.reviews, lastRating: m.lastRating, seeded: m.seeded });
   }
   return { states, count: j.count, hash: j.hash, seedKey: j.seedKey, resumed: false };

@@ -59,7 +59,7 @@ export function createFakeStats(reviewCount: () => Promise<number>): StatsServic
       return { subjects: fakeOverview(), reviewCount: await reviewCount(), masterySource: "Mastery from the imported Spaced Repetition history (FSRS comes in Phase 2)." };
     },
     openStat(stat) {
-      console.info(`[studied-u preview] open ${stat.file}#^${stat.anchor}`);
+      console.debug(`[studied-u preview] open ${stat.file}#^${stat.anchor}`);
     },
     async focus(_id, opts = {}) {
       const days = opts.repeatDays ?? 1;

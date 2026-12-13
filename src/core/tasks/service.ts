@@ -131,7 +131,7 @@ export class TaskService {
 
   /** Repeatly after a wrong calculation (plan §15.6 source 4): the same task with other numbers, checked like any other. */
   queueCalcVariant(task: Task): Promise<JobRecord> | null {
-    const s = task.type === "calc" ? this.o.stat(task.statIds[0]!) : undefined;
+    const s = task.type === "calc" ? this.o.stat(task.statIds[0]) : undefined;
     if (!s?.subject || s.status === "orphaned" || s.status === "archived") return null;
     const payload: GeneratePayload = { subject: s.subject, stats: [{ id: s.id, levels: [task.level] }], variantOf: task.id };
     return this.o.queue().enqueue({

@@ -3,6 +3,7 @@
 // iframe of the task's size), plays SU.selfTest() (a perfect run through the real UI) and reports script errors,
 // CSP violations, network requests and the result messages. Screenshots (start, end, boxes revealed) for review.
 
+import "./node-window";
 import { spawn, type ChildProcess } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -1,9 +1,10 @@
 /** Bundled by scripts/extract-eval.mjs: runs the extract_stats job on a few dev-vault notes. Keys are never printed. */
+import "./node-window";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createAiLayer } from "../src/ai/create";
 import { replayTransport, type ReplayMode } from "../src/ai/replay";
-import { fetchTransport } from "../src/core/ai/transport";
+import { fetchTransport } from "./fetch-transport";
 import { cardKeys } from "../src/core/import/cards";
 import { defaultSharedSettings } from "../src/core/model/settings";
 import { extractBlocks } from "../src/core/scan/blocks";

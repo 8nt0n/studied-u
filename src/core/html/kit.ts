@@ -325,7 +325,7 @@ export function kitScript(seed: string): string {
  * restrictions.
  */
 export function wrapQuiz(html: string, opts: WrapOptions = {}): string {
-  const src = html.replace(/^﻿/, "");
+  const src = html.replace(/^\uFEFF/, "");
   const doctype = /^\s*<!doctype[^>]*>/i.exec(src);
   const rest = doctype ? src.slice(doctype[0].length) : src;
   const css = `${opts.fontCss ?? ""}${KIT_CSS}`.replace(/<\/style/gi, "<\\/style");

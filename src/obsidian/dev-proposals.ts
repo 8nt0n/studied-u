@@ -1,4 +1,4 @@
-// devMode only: "Studied.u dev: load recorded proposals". Replays the extract_stats recordings of
+// devMode only: "Dev: load recorded proposals". Replays the extract_stats recordings of
 // scripts/extract-eval.mjs (tests/fixtures/ai, pushed with `npm run deploy -- --replay` to
 // Studied.u-Spike/replay/ in the vault) through the real router + job code, and puts the result into the Review
 // inbox of the matching notes. Never calls out: the transport is replay-only and the Gemini "key" is a placeholder

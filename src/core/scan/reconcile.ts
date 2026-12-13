@@ -76,7 +76,7 @@ export function reconcile(stats: readonly AtomicStat[], blocks: readonly Block[]
       found.find((b) => files.has(b.file) && hashes.has(b.hash)) ??
       found.find((b) => files.has(b.file)) ??
       found.find((b) => hashes.has(b.hash)) ??
-      found[0]!;
+      found[0];
     for (const s of own) {
       const changed = s.sourceHash !== primary.hash;
       // Orphaned by the AI check: the anchor is still there; only a new edit of the text brings the stat back. Moving
@@ -94,8 +94,8 @@ export function reconcile(stats: readonly AtomicStat[], blocks: readonly Block[]
   for (const [anchor, found] of blocksByAnchor) {
     if (statsByAnchor.has(anchor)) continue;
     const [first, ...copies] = found;
-    actions.push({ type: "untracked", anchor, block: first! });
-    for (const b of copies) actions.push({ type: "duplicate", anchor, block: b, original: first! });
+    actions.push({ type: "untracked", anchor, block: first });
+    for (const b of copies) actions.push({ type: "duplicate", anchor, block: b, original: first });
   }
 
   for (const b of [...blocks].sort(byPosition)) {

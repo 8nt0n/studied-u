@@ -88,7 +88,8 @@ Helpers for pack authors (Node, read-only on the vault):
 | `npm run build` | production bundle: `dist/main.js`, `dist/styles.css`, `dist/manifest.json` |
 | `npm run dev` | watch mode; also copies every build into `~/dev/studied-u-dev-vault/.obsidian/plugins/studied-u/` |
 | `npm test` | vitest (`tests/**/*.test.ts`) |
-| `npm run check` | `tsc` (runtime code without Node types, then tests) + `svelte-check` (warnings fail) |
+| `npm run check` | `tsc` (runtime code without Node types, then tests) + `svelte-check` (warnings fail) + `npm run lint` |
+| `npm run lint` | ESLint with [eslint-plugin-obsidianmd](https://github.com/obsidianmd/eslint-plugin), set up like the community directory's review (`eslint.config.mjs`) |
 | `npm run preview -- <route> <out.png> [--state k=v ...] [--size 1920x1080]` | screenshot one page in headless Chrome with fake data, no Obsidian (`SU_VAULT` = vault for icons) |
 | `npm run deploy -- [--route r] [--shot out.png]` | build, install into the dev vault and an Android emulator (`StudiedU_Tablet`), open the view |
 

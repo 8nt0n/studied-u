@@ -26,7 +26,7 @@ export function backlogHistory(events: readonly (LogEvent | DeviceLogEvent)[]): 
 export function backlogAdvice(current: BacklogPoint, history: readonly BacklogPoint[], dailyMinutes: number): BacklogAdvice {
   const past = history.filter((p) => p.day < current.day);
   const last3 = [...past.slice(-2).map((p) => p.backlog), current.backlog];
-  const growing = last3.length === 3 && last3[0]! < last3[1]! && last3[1]! < last3[2]!;
+  const growing = last3.length === 3 && last3[0] < last3[1] && last3[1] < last3[2];
   if (!growing) return { count: current.backlog, growing: false, suggestedMinutes: null };
   const extra = Math.min(15, Math.max(5, Math.ceil(current.backlog / 7 / 5) * 5));
   return { count: current.backlog, growing: true, suggestedMinutes: Math.min(120, dailyMinutes + extra) };

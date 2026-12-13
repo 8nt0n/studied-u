@@ -53,7 +53,7 @@ export function sessionTimeline(state: RunnerState): LiveTimeline {
   if (item && seg) {
     // The running subject's share of its time: the green line runs through the subject's block by it (layout.ts).
     const budget = seg.budgetSeconds * 1000;
-    const used = usedMs(state, (i) => state.plan.items[i]!.subject === seg.id);
+    const used = usedMs(state, (i) => state.plan.items[i].subject === seg.id);
     activeProgress = budget > 0 ? Math.min(1, used / budget) : 1;
   }
   return {
