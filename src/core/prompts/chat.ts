@@ -3,6 +3,7 @@
 
 import { addDays, weekday } from "../clock";
 import { CANNOT_ANSWER_MARKER } from "../ai/refusal";
+import { answerLang, systemIn } from "../i18n/ai";
 
 export const CHAT_SYSTEM = `You are the study assistant inside Studied.u, a German high-school student's study app built on their Obsidian notes.
 
@@ -45,5 +46,5 @@ export function chatDateBlock(calendarToday: string, studyToday: string): string
 }
 
 export function chatSystem(calendarToday: string, studyToday: string): string {
-  return `${CHAT_SYSTEM}\n\n${chatDateBlock(calendarToday, studyToday)}`;
+  return `${systemIn(CHAT_SYSTEM, answerLang())}\n\n${chatDateBlock(calendarToday, studyToday)}`;
 }

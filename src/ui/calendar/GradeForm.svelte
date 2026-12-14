@@ -3,6 +3,7 @@
   (<input type=file>, works on Android: images/PDF are saved into <data>/Events/attachments and embedded).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import Emoji from "../shared/Emoji.svelte";
   import type { CalendarEventVM } from "../vm/calendar";
   import { parseGrade } from "./model";
@@ -57,7 +58,7 @@
   }
 </script>
 
-<Section title="Grade" note="(0-15 points)" gap={14}>
+<Section title={tr("Grade")} note={tr("(0-15 points)")} gap={14}>
   {#if showForm}
     <form class="row" onsubmit={submit}>
       <input
@@ -68,37 +69,37 @@
         maxlength="2"
         placeholder="–"
         autocomplete="off"
-        aria-label="Grade in points, 0 to 15"
+        aria-label={tr("Grade in points, 0 to 15")}
         aria-invalid={invalid}
         bind:value={text}
       />
       <span class="of">/ 15</span>
-      <button class="save" type="submit" disabled={points === null}>Save grade</button>
+      <button class="save" type="submit" disabled={points === null}>{tr("Save grade")}</button>
       <button class="upload" type="button" onclick={() => fileInput?.click()}>
         <Emoji name="outbox_tray_3d.png" size={32} />
-        <span>Upload exam</span>
+        <span>{tr("Upload exam")}</span>
       </button>
     </form>
     <p class="hint" class:error={invalid}>
-      {invalid ? "Enter a whole number from 0 to 15." : "Upload the graded exam (PDF or photos) to find weak spots."}
+      {invalid ? tr("Enter a whole number from 0 to 15.") : tr("Upload the graded exam (PDF or photos) to find weak spots.")}
     </p>
   {:else}
     <div class="row">
-      <span class="value">{event.grade} <span class="of">/ 15 points</span></span>
-      <button class="ghost" type="button" onclick={edit}>Edit</button>
+      <span class="value">{event.grade} <span class="of">{tr("/ 15 points")}</span></span>
+      <button class="ghost" type="button" onclick={edit}>{tr("Edit")}</button>
       <button class="upload" type="button" onclick={() => fileInput?.click()}>
         <Emoji name="outbox_tray_3d.png" size={32} />
-        <span>Upload exam</span>
+        <span>{tr("Upload exam")}</span>
       </button>
     </div>
   {/if}
   {#if files.length}
-    <ul class="files" aria-label="Chosen files">
+    <ul class="files" aria-label={tr("Chosen files")}>
       {#each files as name (name)}
         <li><Emoji name="page_facing_up_3d.png" size={24} /><span>{name}</span></li>
       {/each}
       <li class="later">
-        {uploadState === "saving" ? "Saving …" : uploadState === "error" ? "Saving failed." : "Saved to the event note. The exam analysis comes in a later version."}
+        {uploadState === "saving" ? tr("Saving …") : uploadState === "error" ? tr("Saving failed.") : tr("Saved to the event note. The exam analysis comes in a later version.")}
       </li>
     </ul>
   {/if}

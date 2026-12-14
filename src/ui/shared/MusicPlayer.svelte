@@ -5,6 +5,7 @@
   generated noise. Preview: music=open in the URL hash opens it.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { barHeights } from "../../core/music/library";
   import { getServices } from "../services";
   import type { MusicCategoryVM, MusicStateVM, MusicTrackVM } from "../vm/common";
@@ -73,11 +74,11 @@
 
 <div class="music" bind:this={root} data-audio-context={player.audioContext} data-playing={player.playing}>
   <div class="player" class:placeholder={!cover} class:noise={!cover && track.generated} style:background-image={cover} data-category={track.category}>
-    <button class="cover" aria-label="Choose music ({track.title})" aria-expanded={pickerOpen} onclick={() => (pickerOpen = !pickerOpen)}></button>
+    <button class="cover" aria-label={tr("Choose music ({title})", { title: tr(track.title) })} aria-expanded={pickerOpen} onclick={() => (pickerOpen = !pickerOpen)}></button>
     <div class="wave" bind:this={wave} aria-hidden="true">
       {#each IDLE as h, i (i)}<i style:height="{h}px"></i>{/each}
     </div>
-    <button class="play" aria-label={player.playing ? `Pause ${track.title}` : `Play ${track.title}`} onclick={() => music.toggle()}>
+    <button class="play" aria-label={player.playing ? tr("Pause {title}", { title: tr(track.title) }) : tr("Play {title}", { title: tr(track.title) })} onclick={() => music.toggle()}>
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
         {#if player.playing}
           <rect x="11" y="9.5" width="4.5" height="15" rx="1" fill="#000000" />
@@ -90,10 +91,10 @@
   </div>
 
   {#if pickerOpen}
-    <div class="picker" aria-label="Music">
+    <div class="picker" aria-label={tr("Music")}>
       <label class="volume">
-        <span class="group">Volume</span>
-        <input type="range" min="0" max="1" step="0.05" value={player.volume} oninput={(e) => music.setVolume(Number(e.currentTarget.value))} aria-label="Volume" />
+        <span class="group">{tr("Volume")}</span>
+        <input type="range" min="0" max="1" step="0.05" value={player.volume} oninput={(e) => music.setVolume(Number(e.currentTarget.value))} aria-label={tr("Volume")} />
       </label>
       {#if player.error}<p class="problem">{player.error}</p>{/if}
       {#each library as group (group.id)}
@@ -101,11 +102,11 @@
         {#each group.tracks as t (`${t.category}/${t.title}`)}
           <button class="track" class:current={isCurrent(t)} aria-pressed={isCurrent(t)} data-track={t.title} onclick={() => pick(t)}>
             <span class="dot" class:on={isCurrent(t) && player.playing}></span>
-            {t.title}
+            {tr(t.title)}
           </button>
         {/each}
       {/each}
-      <p class="tip">Your own sounds: music/&lt;type&gt;/&lt;title&gt;.mp3 in the data folder, with &lt;title&gt;.jpg as the cover. Rain needs a file.</p>
+      <p class="tip">{tr("Your own sounds: music/<type>/<title>.mp3 in the data folder, with <title>.jpg as the cover. Rain needs a file.")}</p>
     </div>
   {/if}
 </div>

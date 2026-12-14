@@ -1,5 +1,6 @@
 <!-- Settings › Daily: length, subjects per Daily, new stats per day, day start. -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onMount, untrack } from "svelte";
   import { getServices } from "../services";
   import ActionButton from "../shared/ActionButton.svelte";
@@ -29,29 +30,29 @@
   }
 </script>
 
-<Row label="Daily length" desc="How long the Daily session is.">
-  <Stepper value={vm.daily.dailyMinutes} min={5} max={120} step={5} unit="min" onchange={(v) => set({ dailyMinutes: v })} />
+<Row label={tr("Daily length")} desc={tr("How long the Daily session is.")}>
+  <Stepper value={vm.daily.dailyMinutes} min={5} max={120} step={5} unit={tr("min")} onchange={(v) => set({ dailyMinutes: v })} />
 </Row>
 {#if backlog}
   <Row
-    label="Backlog: {backlog.count} due {backlog.count === 1 ? 'stat' : 'stats'}"
+    label={tr("Backlog: {n} due stat|Backlog: {n} due stats", { n: backlog.count })}
     desc={backlog.suggestedMinutes
-      ? `Due core stats that don't fit into today's Daily. It has grown three Dailys in a row: ${backlog.suggestedMinutes} minutes would work it off.`
-      : "Due core stats that don't fit into today's Daily. They wait a day; that's fine as long as the number doesn't keep growing."}
+      ? tr("Due core stats that don't fit into today's Daily. It has grown three Dailys in a row: {suggestedMinutes} minutes would work it off.", { suggestedMinutes: backlog.suggestedMinutes })
+      : tr("Due core stats that don't fit into today's Daily. They wait a day; that's fine as long as the number doesn't keep growing.")}
   >
     {#if backlog.suggestedMinutes}
       {@const minutes = backlog.suggestedMinutes}
-      <ActionButton variant="primary" onclick={() => set({ dailyMinutes: minutes })}>Use {minutes} min</ActionButton>
+      <ActionButton variant="primary" onclick={() => set({ dailyMinutes: minutes })}>{tr("Use {minutes} min", { minutes })}</ActionButton>
     {/if}
   </Row>
 {/if}
-<Row label="Subjects per Daily" desc="How many subjects one Daily mixes.">
+<Row label={tr("Subjects per Daily")} desc={tr("How many subjects one Daily mixes.")}>
   <Stepper value={vm.daily.subjectsPerDaily} min={1} max={10} onchange={(v) => set({ subjectsPerDaily: v })} />
 </Row>
-<Row label="New stats per day" desc="New core stats per subject and day.">
+<Row label={tr("New stats per day")} desc={tr("New core stats per subject and day.")}>
   <Stepper value={vm.daily.newStatsPerDay} min={0} max={20} onchange={(v) => set({ newStatsPerDay: v })} />
 </Row>
-<Row label="Day start" desc={validStart ? "A study day runs from this time until the same time the next day (HH:MM)." : "Use HH:MM, e.g. 04:00."}>
-  <TextInput bind:value={dayStart} label="Day start" width={120} onsubmit={() => validStart && set({ dayStart })} />
-  <ActionButton disabled={!validStart || dayStart === vm.daily.dayStart} onclick={() => set({ dayStart })}>Save</ActionButton>
+<Row label={tr("Day start")} desc={validStart ? tr("A study day runs from this time until the same time the next day (HH:MM).") : tr("Use HH:MM, e.g. 04:00.")}>
+  <TextInput bind:value={dayStart} label={tr("Day start")} width={120} onsubmit={() => validStart && set({ dayStart })} />
+  <ActionButton disabled={!validStart || dayStart === vm.daily.dayStart} onclick={() => set({ dayStart })}>{tr("Save")}</ActionButton>
 </Row>

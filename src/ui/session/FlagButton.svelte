@@ -3,6 +3,7 @@
   A tap opens the reasons; picking one calls onflag. `up` opens the list above the button (in the feedback bar).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import type { FlagReason } from "../../core/session/runner";
 
   let {
@@ -15,10 +16,10 @@
   }: { onflag: (reason: FlagReason) => void; onopen?: () => void; disabled?: boolean; done?: boolean; up?: boolean; height?: number } = $props();
 
   const REASONS: readonly { reason: FlagReason; label: string }[] = [
-    { reason: "wrong", label: "The solution is wrong" },
-    { reason: "unclear", label: "The question is unclear" },
-    { reason: "too_easy", label: "Too easy" },
-    { reason: "other", label: "Something else" },
+    { reason: "wrong", label: tr("The solution is wrong") },
+    { reason: "unclear", label: tr("The question is unclear") },
+    { reason: "too_easy", label: tr("Too easy") },
+    { reason: "other", label: tr("Something else") },
   ];
   let open = $state(false);
 
@@ -40,18 +41,18 @@
     class:done
     style:height="{height}px"
     disabled={disabled || done}
-    aria-label={done ? "Task flagged" : "Flag this task"}
+    aria-label={done ? tr("Task flagged") : tr("Flag this task")}
     aria-expanded={open}
-    onclick={toggle}>{done ? "⚑ Flagged" : "⚑"}</button
+    onclick={toggle}>{done ? tr("⚑ Flagged") : "⚑"}</button
   >
   {#if open && !done}
     <div class="flag-reasons" class:up role="menu">
-      <p class="flag-title">What's wrong with this task?</p>
+      <p class="flag-title">{tr("What's wrong with this task?")}</p>
       {#each REASONS as r (r.reason)}
         <button type="button" class="flag-reason" role="menuitem" onclick={() => pick(r.reason)}>{r.label}</button>
       {/each}
-      <button type="button" class="flag-cancel" onclick={() => (open = false)}>Cancel</button>
-      <p class="flag-note">You won't get this task again; a new one is made later.</p>
+      <button type="button" class="flag-cancel" onclick={() => (open = false)}>{tr("Cancel")}</button>
+      <p class="flag-note">{tr("You won't get this task again; a new one is made later.")}</p>
     </div>
   {/if}
 </div>

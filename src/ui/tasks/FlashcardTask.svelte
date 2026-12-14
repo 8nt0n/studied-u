@@ -1,5 +1,6 @@
 <!-- flashcard: front, tap to show the back, rate yourself with 4 buttons (plan §4.1). -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import type { Rating } from "../../core/model/log";
   import Card from "./Card.svelte";
   import Markdown from "./Markdown.svelte";
@@ -10,10 +11,10 @@
   let revealed = $state(false);
 
   const BUTTONS: { rating: Rating; label: string; tone: string }[] = [
-    { rating: 1, label: "Again", tone: "again" },
-    { rating: 2, label: "Hard", tone: "hard" },
-    { rating: 3, label: "Good", tone: "good" },
-    { rating: 4, label: "Easy", tone: "easy" },
+    { rating: 1, label: tr("Again"), tone: "again" },
+    { rating: 2, label: tr("Hard"), tone: "hard" },
+    { rating: 3, label: tr("Good"), tone: "good" },
+    { rating: 4, label: tr("Easy"), tone: "easy" },
   ];
 </script>
 
@@ -29,7 +30,7 @@
       {/each}
     </div>
   {:else}
-    <button type="button" class="reveal" onclick={() => (revealed = true)}>Show answer</button>
+    <button type="button" class="reveal" onclick={() => (revealed = true)}>{tr("Show answer")}</button>
   {/if}
 </Card>
 

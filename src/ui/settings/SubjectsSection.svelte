@@ -1,5 +1,6 @@
 <!-- Settings › Subjects: rename, hide, exclude Lernbereiche (excluded folders are not scanned or extracted). -->
 <script lang="ts">
+  import { LANG_INFO, LANGS, tr, type Lang } from "../../core/i18n";
   import { getServices } from "../services";
   import ActionButton from "../shared/ActionButton.svelte";
   import type { SettingsVM } from "../vm/settings";
@@ -19,18 +20,31 @@
   }
 </script>
 
-<p class="intro">Subjects are the folders in “Fächer”, Lernbereiche the folders inside them. Tap a Lernbereich to exclude it.</p>
+<p class="intro">{tr("Subjects are the folders in “Fächer”, Lernbereiche the folders inside them. Tap a Lernbereich to exclude it.")}</p>
 {#each vm.subjects as s (s.id)}
   <section class="subject" class:hidden-subject={s.hidden} data-subject={s.id}>
     <div class="head">
       <span class="emoji">{s.emoji ?? "📁"}</span>
-      <TextInput bind:value={() => nameOf(s.id, s.name), (v) => (names[s.id] = v)} placeholder={s.folderName} label="Name of {s.folderName}" width={380} onsubmit={() => rename(s.id)} />
+      <TextInput bind:value={() => nameOf(s.id, s.name), (v) => (names[s.id] = v)} placeholder={s.folderName} label={tr("Name of {folderName}", { folderName: s.folderName })} width={380} onsubmit={() => rename(s.id)} />
       {#if names[s.id] !== undefined && names[s.id] !== s.name}
-        <ActionButton size="sm" onclick={() => rename(s.id)}>Rename</ActionButton>
+        <ActionButton size="sm" onclick={() => rename(s.id)}>{tr("Rename")}</ActionButton>
       {/if}
       <span class="spacer"></span>
-      <span class="shown">{s.hidden ? "Hidden" : "Shown"}</span>
-      <Toggle on={!s.hidden} label="Show {s.name}" onchange={async (on) => onvm(await settings.setSubjectHidden(s.id, !on))} />
+      <label class="ai-lang">
+        <span>{tr("AI language")}</span>
+        <select
+          value={s.language ?? ""}
+          disabled={s.hidden}
+          onchange={async (e) => onvm(await settings.setSubjectLanguage(s.id, (e.currentTarget.value || null) as Lang | null))}
+        >
+          <option value="">{tr("Like the app")}</option>
+          {#each LANGS as l (l)}
+            <option value={l}>{LANG_INFO[l].native}</option>
+          {/each}
+        </select>
+      </label>
+      <span class="shown">{s.hidden ? tr("Hidden") : tr("Shown")}</span>
+      <Toggle on={!s.hidden} label={tr("Show {name}", { name: s.name })} onchange={async (on) => onvm(await settings.setSubjectHidden(s.id, !on))} />
     </div>
     {#if s.areas.length}
       <div class="areas">
@@ -104,6 +118,34 @@
   .area:disabled {
     opacity: 0.4;
     cursor: default;
+  }
+
+  .ai-lang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 18px;
+    font-size: 16px;
+    color: var(--su-muted);
+  }
+
+  .ai-lang select {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--su-muted);
+    border-radius: 18px;
+    font-size: 16px;
+    color: var(--su-text);
+    cursor: pointer;
+  }
+
+  .ai-lang select:disabled {
+    opacity: 0.4;
+  }
+
+  .ai-lang option {
+    background: #15181d;
+    color: #e8e8e8;
   }
 
   .hidden-subject .emoji {

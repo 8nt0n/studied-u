@@ -1,5 +1,6 @@
 <!-- Small toast for a new trophy, on every page (not over the session task's toast zone): tap = Trophies page. -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { getServices } from "../services";
   import type { TrophyVM } from "../vm/trophies";
 
@@ -28,7 +29,7 @@
   <button class="trophy-toast" data-trophy-toast={shown.name} onclick={open}>
     <img src={services.iconUrl(shown.icon)} width="52" height="52" alt="" draggable="false" onerror={(e) => ((e.currentTarget as HTMLImageElement).src = services.iconUrl(FALLBACK))} />
     <span class="text">
-      <span class="new">New trophy</span>
+      <span class="new">{tr("New trophy")}</span>
       <span class="name">{shown.name}</span>
     </span>
   </button>

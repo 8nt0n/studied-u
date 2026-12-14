@@ -1,19 +1,20 @@
 // Text helpers of the Settings page (tested in format.test.ts).
 import type { AiLogSummary } from "../../core/ai/summary";
+import { locale, tr, trk } from "../../core/i18n";
 
 const REASONS: Record<string, string> = {
-  filter: "content filter",
-  refusal: "refusal",
-  invalid_json: "invalid JSON",
-  timeout: "timeout",
-  http_error: "HTTP error",
-  trigger_word: "trigger word",
+  filter: trk("content filter"),
+  refusal: trk("refusal"),
+  invalid_json: trk("invalid JSON"),
+  timeout: trk("timeout"),
+  http_error: trk("HTTP error"),
+  trigger_word: trk("trigger word"),
 };
 
 export function monthLabel(month: string): string {
   const [y, m] = month.split("-").map(Number);
   if (!y || !m) return month;
-  return new Date(Date.UTC(y, m - 1, 1)).toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleString(locale(), { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 export function tokens(n: number): string {
@@ -21,24 +22,24 @@ export function tokens(n: number): string {
 }
 
 export function usageLine(s: AiLogSummary): string {
-  if (!s.calls) return "No AI calls yet.";
+  if (!s.calls) return tr("No AI calls yet.");
   const cost = s.costUsd < 0.01 ? "< $0.01" : `$${s.costUsd.toFixed(2)}`;
-  return `${s.calls} call${s.calls === 1 ? "" : "s"} · ${tokens(s.inTokens)} in / ${tokens(s.outTokens)} out tokens · about ${cost}`;
+  return tr("{n} call · {2} in / {3} out tokens · about {cost}|{n} calls · {2} in / {3} out tokens · about {cost}", { n: s.calls, "2": tokens(s.inTokens), "3": tokens(s.outTokens), cost });
 }
 
 export function fallbackLine(s: AiLogSummary): string {
-  if (!s.fallbacks) return "No fallbacks.";
+  if (!s.fallbacks) return tr("No fallbacks.");
   const parts = Object.entries(s.byReason)
     .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))
-    .map(([r, n]) => `${n} ${REASONS[r] ?? r}`);
-  return `${s.fallbacks} fallback${s.fallbacks === 1 ? "" : "s"} (${parts.join(", ")})`;
+    .map(([r, n]) => `${n} ${tr(REASONS[r] ?? r)}`);
+  return tr("{n} fallback ({2})|{n} fallbacks ({2})", { n: s.fallbacks, "2": parts.join(", ") });
 }
 
 export function jobsLine(j: { running: string | null; queued: number; failed: number; waitingUntil: string | null }): string {
   const parts: string[] = [];
-  if (j.running) parts.push(`running: ${j.running}`);
-  if (j.queued) parts.push(`${j.queued} queued`);
-  if (j.failed) parts.push(`${j.failed} failed`);
-  if (j.waitingUntil) parts.push(`waiting until ${new Date(j.waitingUntil).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" })}`);
-  return parts.length ? parts.join(" · ") : "No background jobs.";
+  if (j.running) parts.push(tr("running: {running}", { running: j.running }));
+  if (j.queued) parts.push(tr("{queued} queued", { queued: j.queued }));
+  if (j.failed) parts.push(tr("{failed} failed", { failed: j.failed }));
+  if (j.waitingUntil) parts.push(tr("waiting until {0}", { "0": new Date(j.waitingUntil).toLocaleString(locale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) }));
+  return parts.length ? parts.join(" · ") : tr("No background jobs.");
 }

@@ -4,9 +4,10 @@
   The session clock stands still while the audio doesn't play; the music pauses and comes back afterwards.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onDestroy, onMount } from "svelte";
   import { speakerAt, subtitleChunks, wordAt } from "../../core/podcast/timing";
-  import { spokenWords } from "../../core/podcast/words";
+  import { spokenWords, wordGap } from "../../core/podcast/words";
   import { phoneLayout } from "../canvas-context";
   import { getServices } from "../services";
   import Card from "./Card.svelte";
@@ -120,7 +121,7 @@
 
 <Card dark>
   <header>
-    <p class="pod-kicker">Podcast</p>
+    <p class="pod-kicker">{tr("Podcast")}</p>
     <h3 class="pod-title">{p.title}</h3>
   </header>
 
@@ -134,11 +135,11 @@
     <PodcastCharacter who={0} talking={talking === 0} dimmed={talking === 1} />
     <div class="pod-line">
       {#if failed}
-        <p class="pod-missing">This audio isn't on this device yet. It should arrive with the next sync.</p>
+        <p class="pod-missing">{tr("This audio isn't on this device yet. It should arrive with the next sync.")}</p>
       {:else}
         <p class="pod-speaker" class:pod-tom={p.turns[at.turn]?.speaker === 1}>{started ? NAMES[p.turns[at.turn]?.speaker ?? 0] : ""}</p>
         <p class="pod-words">
-          {#each line.words as word, i (`${at.turn}-${i}`)}<span class:pod-now={i === line.current}>{word}</span>{" "}{/each}
+          {#each line.words as word, i (`${at.turn}-${i}`)}<span class:pod-now={i === line.current}>{word}</span>{wordGap(word, line.words[i + 1])}{/each}
         </p>
       {/if}
     </div>
@@ -146,17 +147,17 @@
   </div>
 
   <div class="pod-controls">
-    <button class="pod-play" type="button" aria-label={playing ? "Pause" : "Play"} disabled={!src} onclick={toggle}>
+    <button class="pod-play" type="button" aria-label={playing ? tr("Pause") : tr("Play")} disabled={!src} onclick={toggle}>
       {#if playing}
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.5" /><rect x="13.5" y="5" width="4.5" height="14" rx="1.5" /></svg>
       {:else}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" /></svg>
       {/if}
     </button>
-    <input class="pod-seek" style:--pod-done="{(ms / p.durationMs) * 100}%" type="range" aria-label="Position" min="0" max={p.durationMs} step="100" value={ms} disabled={!src} oninput={seek} />
+    <input class="pod-seek" style:--pod-done="{(ms / p.durationMs) * 100}%" type="range" aria-label={tr("Position")} min="0" max={p.durationMs} step="100" value={ms} disabled={!src} oninput={seek} />
     <span class="pod-clock">{clock(ms)} / {clock(p.durationMs)}</span>
-    <button class="pod-speed" type="button" aria-label="Playback speed" onclick={nextSpeed}>{speed}×</button>
-    <button class="pod-done" type="button" disabled={!!result} onclick={finish}>Got it</button>
+    <button class="pod-speed" type="button" aria-label={tr("Playback speed")} onclick={nextSpeed}>{speed}×</button>
+    <button class="pod-done" type="button" disabled={!!result} onclick={finish}>{tr("Got it")}</button>
   </div>
 
   <audio

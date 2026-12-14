@@ -11,6 +11,7 @@ import type { Rating } from "../model/log";
 import type { CalcPayload } from "../model/task";
 import { GRADE_CALC_SCHEMA, GRADE_CALC_SYSTEM, MISTAKE_CATEGORIES, buildGradeCalcPrompt, type GradeCalcResponse, type MistakeCategory } from "../prompts/grade-calc";
 import { checkFinals, finalsSummary, type FinalVerdict } from "./finals";
+import { answerLang, systemIn } from "../i18n/ai";
 
 export type StepVerdict = "ok" | "other" | "wrong" | "missing";
 export type CalcCap = "final" | "noWorking" | "hints";
@@ -171,7 +172,7 @@ export async function gradeCalc(router: Router, p: CalcPayload, statIds: readonl
   try {
     r = await router.generateJSON<GradeCalcResponse>(
       "grade_calc",
-      { system: GRADE_CALC_SYSTEM, prompt: buildGradeCalcPrompt(p, input.working, fields, known), schema: GRADE_CALC_SCHEMA },
+      { system: systemIn(GRADE_CALC_SYSTEM, answerLang(subjectId)), prompt: buildGradeCalcPrompt(p, input.working, fields, known), schema: GRADE_CALC_SCHEMA },
       subjectId ? { subject: subjectId } : {},
     );
   } catch (e) {

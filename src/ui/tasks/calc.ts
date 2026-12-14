@@ -2,6 +2,7 @@
 // texts around the grade. Pure, tested in calc.test.ts.
 
 import type { CalcCap, StepVerdict } from "../../core/calc/grade";
+import { tr, trk } from "../../core/i18n";
 
 export interface CalcKey {
   label: string;
@@ -12,22 +13,22 @@ export interface CalcKey {
 
 /** The key bar (plan §15.6): fraction, root, power, index, ·, ±, ⇒, ∞, lim, f′, brackets … */
 export const CALC_KEYS: CalcKey[] = [
-  { label: "a/b", insert: "\\frac{‸}{}", title: "Fraction" },
-  { label: "√", insert: "\\sqrt{‸}", title: "Square root" },
-  { label: "ⁿ√", insert: "\\sqrt[‸]{}", title: "n-th root" },
-  { label: "xⁿ", insert: "^{‸}", title: "Power" },
-  { label: "x₁", insert: "_{‸}", title: "Index" },
-  { label: "( )", insert: "(‸)", title: "Brackets" },
-  { label: "·", insert: " \\cdot ", title: "Times" },
-  { label: "±", insert: "\\pm ", title: "Plus-minus" },
-  { label: "⇒", insert: " \\Rightarrow ", title: "Implies" },
-  { label: "≈", insert: " \\approx ", title: "Approximately" },
-  { label: "≠", insert: " \\neq ", title: "Not equal" },
-  { label: "π", insert: "\\pi", title: "Pi" },
-  { label: "∞", insert: "\\infty", title: "Infinity" },
-  { label: "lim", insert: "\\lim_{x \\to ‸}", title: "Limit" },
-  { label: "∫", insert: "\\int_{‸}^{} \\, dx", title: "Integral" },
-  { label: "f′", insert: "f'(x)", title: "Derivative" },
+  { label: "a/b", insert: "\\frac{‸}{}", title: trk("Fraction") },
+  { label: "√", insert: "\\sqrt{‸}", title: trk("Square root") },
+  { label: "ⁿ√", insert: "\\sqrt[‸]{}", title: trk("n-th root") },
+  { label: "xⁿ", insert: "^{‸}", title: trk("Power") },
+  { label: "x₁", insert: "_{‸}", title: trk("Index") },
+  { label: "( )", insert: "(‸)", title: trk("Brackets") },
+  { label: "·", insert: " \\cdot ", title: trk("Times") },
+  { label: "±", insert: "\\pm ", title: trk("Plus-minus") },
+  { label: "⇒", insert: " \\Rightarrow ", title: trk("Implies") },
+  { label: "≈", insert: " \\approx ", title: trk("Approximately") },
+  { label: "≠", insert: " \\neq ", title: trk("Not equal") },
+  { label: "π", insert: "\\pi", title: trk("Pi") },
+  { label: "∞", insert: "\\infty", title: trk("Infinity") },
+  { label: "lim", insert: "\\lim_{x \\to ‸}", title: trk("Limit") },
+  { label: "∫", insert: "\\int_{‸}^{} \\, dx", title: trk("Integral") },
+  { label: "f′", insert: "f'(x)", title: trk("Derivative") },
 ];
 
 /** Text after inserting a key over the selection [start, end), and where the cursor goes. */
@@ -76,14 +77,14 @@ export const STEP_TEXT: Record<StepVerdict, string> = { ok: "right", other: "rig
 /** Why the score is capped, one short line each. */
 export function capNotes(caps: readonly CalcCap[], hints: number): string[] {
   const out: string[] = [];
-  if (caps.includes("noWorking")) out.push("No working: a right result alone is worth 50 %.");
-  if (caps.includes("final")) out.push("Result wrong: at most 60 %.");
-  if (caps.includes("hints")) out.push(`${hints} hint${hints === 1 ? "" : "s"} used: at most ${Math.max(0, 100 - 25 * hints)} %.`);
+  if (caps.includes("noWorking")) out.push(tr("No working: a right result alone is worth 50 %."));
+  if (caps.includes("final")) out.push(tr("Result wrong: at most 60 %."));
+  if (caps.includes("hints")) out.push(tr("{n} hint used: at most {2} %.|{n} hints used: at most {2} %.", { n: hints, "2": Math.max(0, 100 - 25 * hints) }));
   return out;
 }
 
 /** Why the self-rating buttons stop early (offline). */
 export function maxButtonNote(hints: number, wrongField: boolean): string {
-  const why = [hints > 0 ? `${hints} hint${hints === 1 ? "" : "s"}` : "", wrongField ? "a wrong result" : ""].filter(Boolean).join(" and ");
-  return why ? `With ${why}, the best rating is capped.` : "";
+  const why = [hints > 0 ? tr("{n} hint|{n} hints", { n: hints }) : "", wrongField ? tr("a wrong result") : ""].filter(Boolean).join(" and ");
+  return why ? tr("With {why}, the best rating is capped.", { why }) : "";
 }

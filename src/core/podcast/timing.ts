@@ -17,7 +17,7 @@ const UNUSED_PAUSE_COST = 0.6;
 /** How long a turn's last word is assumed to last, so the mouth closes in the pause after it. */
 const LAST_WORD_BASE_MS = 150;
 const LAST_WORD_LETTER_MS = 80;
-const SENTENCE_END = /[.?!…:;]["'»«“”)]*$/;
+const SENTENCE_END = /[.?!…:;。？！：；]["'»«“”)」』]*$/;
 
 type Boundary = keyof typeof MISS_COST;
 
@@ -67,7 +67,7 @@ function analyse(samples: Int16Array, rate: number): Speech {
 function boundaryAfter(word: string, turnEnd: boolean): Boundary | null {
   if (turnEnd) return "turn";
   if (SENTENCE_END.test(word)) return "sentence";
-  return /[,–—]$/.test(word) ? "comma" : null;
+  return /[,–—，、]$/.test(word) ? "comma" : null;
 }
 
 /** Which pause (index) belongs to which boundary, in order; a boundary may stay without one and the other way round. */

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { scanZeros, uncoveredFinals, verifyCalc } from "../../src/core/calc/check";
 import { buildGenerateCalcPrompt, isCalcSubject, mapGeneratedCalc, runGenerateCalc } from "../../src/core/calc/generate";
 import { evaluate, parseExpr } from "../../src/core/calc/expr";
@@ -10,6 +10,11 @@ import { MemoryStorage } from "../../src/core/storage/memory";
 import { TaskBank } from "../../src/core/tasks/bank";
 import { CALC_JOB, GENERATE_JOB, TaskService } from "../../src/core/tasks/service";
 import { fakeRouter } from "../stats/helpers";
+import { setLang } from "../../src/core/i18n";
+
+// The recordings were made with the German prompts, which systemIn() leaves unchanged.
+beforeAll(() => setLang("de"));
+afterAll(() => setLang("en"));
 
 const fn = (src: string) => {
   const r = parseExpr(src);

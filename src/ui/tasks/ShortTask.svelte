@@ -3,6 +3,7 @@
   the model answer and the rubric show, and you rate yourself with the 4 buttons (plan §4.1).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onDestroy } from "svelte";
   import type { Rating } from "../../core/model/log";
   import type { ShortGrade } from "../../core/tasks/ai";
@@ -46,7 +47,7 @@
 
 <Card>
   <p class="question"><RichText text={task.payload.question} /></p>
-  <textarea class="answer" placeholder="Your answer …" disabled={checking || !!grade} bind:value={text}></textarea>
+  <textarea class="answer" placeholder={tr("Your answer …")} disabled={checking || !!grade} bind:value={text}></textarea>
   {#if grade?.ok}
     <div class="feedback">
       <p><RichText text={grade.feedback} /></p>
@@ -56,17 +57,17 @@
     </div>
   {:else if grade}
     <div class="feedback">
-      <p class="label">Model answer</p>
+      <p class="label">{tr("Model answer")}</p>
       <p><RichText text={grade.modelAnswer} /></p>
-      <p class="label">How did you do?</p>
+      <p class="label">{tr("How did you do?")}</p>
       <div class="rate">
-        {#each [[1, "Again"], [2, "Hard"], [3, "Good"], [4, "Easy"]] as const as [r, label] (r)}
+        {#each [[1, tr("Again")], [2, tr("Hard")], [3, tr("Good")], [4, tr("Easy")]] as const as [r, label] (r)}
           <button type="button" class="rate-btn r{r}" disabled={!!result} onclick={() => rate(r)}>{label}</button>
         {/each}
       </div>
     </div>
   {:else}
-    <SubmitButton disabled={checking || !text.trim()} onclick={check}>{checking ? "Checking …" : "Check"}</SubmitButton>
+    <SubmitButton disabled={checking || !text.trim()} onclick={check}>{checking ? tr("Checking …") : tr("Check")}</SubmitButton>
   {/if}
 </Card>
 

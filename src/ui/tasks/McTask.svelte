@@ -1,5 +1,6 @@
 <!-- mc: question + 2–5 shuffled options. One right answer: a tap answers; several: toggle, then Check. -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { toOriginal } from "../../core/tasks";
   import Card from "./Card.svelte";
   import RichText from "./RichText.svelte";
@@ -33,7 +34,7 @@
 
 <Card>
   <p class="question"><RichText text={task.payload.question} /></p>
-  {#if multi}<p class="hint">Select all that apply.</p>{/if}
+  {#if multi}<p class="hint">{tr("Select all that apply.")}</p>{/if}
   <div class="options">
     {#each presented.order as original, k (original)}
       <button type="button" class="option {mark(k)}" disabled={!!result} onclick={() => tap(k)}>
@@ -46,7 +47,7 @@
     <p class="explanation"><RichText text={task.payload.explanation} /></p>
   {/if}
   {#if multi && !result}
-    <SubmitButton disabled={!picked.length} onclick={() => send(picked)}>Check</SubmitButton>
+    <SubmitButton disabled={!picked.length} onclick={() => send(picked)}>{tr("Check")}</SubmitButton>
   {/if}
 </Card>
 

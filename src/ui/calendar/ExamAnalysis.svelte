@@ -3,6 +3,7 @@
   (points per question, weak stats, calibration, skills). Running it again is safe: results and tasks are not doubled.
 -->
 <script lang="ts">
+  import { tr, trk } from "../../core/i18n";
   import type { CalendarEventVM } from "../vm/calendar";
   import { percent } from "./model";
   import Section from "./Section.svelte";
@@ -19,7 +20,7 @@
     if (running || !onanalyze) return;
     running = true;
     failed = false;
-    status = "Starting…";
+    status = tr("Starting…");
     const r = await onanalyze(event.id, (t) => (status = t));
     running = false;
     failed = !r.ok;
@@ -28,23 +29,24 @@
 
   const pts = (n: number | null) => (n === null ? "?" : String(n));
   const lost = (q: { got: number | null; max: number | null }) => q.got !== null && q.max !== null && q.got < q.max;
+  const LEGIBILITY: Readonly<Record<string, string>> = { good: trk("good"), partial: trk("partial"), poor: trk("poor") };
 </script>
 
 <div class="analysis" data-analysis={a ? "done" : "none"}>
-  <Section title="Exam analysis" gap={14}>
+  <Section title={tr("Exam analysis")} gap={14}>
     <div class="bar">
       {#if block}
         <p class="note">{block}</p>
       {:else}
-        <button class="go" disabled={running} onclick={run}>{a ? "Analyze again" : "Analyze"}</button>
+        <button class="go" disabled={running} onclick={run}>{a ? tr("Analyze again") : tr("Analyze")}</button>
         {#if running}<span class="note" role="status">{status}</span>
-        {:else if a}<span class="note">Analyzed {a.dateLabel}, {a.pages} page{a.pages === 1 ? "" : "s"}. Again adds no duplicates.</span>
-        {:else if !status}<span class="note">Reads the upload: points, comments, weak stats.</span>{/if}
+        {:else if a}<span class="note">{tr("Analyzed {dateLabel}, {n} page. Again adds no duplicates.|Analyzed {dateLabel}, {n} pages. Again adds no duplicates.", { dateLabel: a.dateLabel, n: a.pages })}</span>
+        {:else if !status}<span class="note">{tr("Reads the upload: points, comments, weak stats.")}</span>{/if}
       {/if}
     </div>
     {#if failed}<p class="error" role="alert">{status}</p>{/if}
     {#if a}
-      <p class="total"><strong>{a.points.got} / {a.points.max}</strong> points · Legibility: {a.legibility}<span class="why">{a.legibilityNote}</span></p>
+      <p class="total"><strong>{a.points.got} / {a.points.max}</strong> {tr("points · Legibility: {legibility}", { legibility: tr(LEGIBILITY[a.legibility] ?? a.legibility) })}<span class="why">{a.legibilityNote}</span></p>
       {#each a.warnings as w (w)}<p class="warn">{w}</p>{/each}
       <ul class="questions">
         {#each a.questions as q, i (i)}
@@ -56,18 +58,18 @@
         {/each}
       </ul>
       {#if a.calibration.length}
-        <h4>Calibration: the app was too sure</h4>
-        <ul class="stats">{#each a.calibration as c (c.text)}<li>{c.text} <span>{percent(c.mastery)} known, {percent(c.score)} in the exam</span></li>{/each}</ul>
+        <h4>{tr("Calibration: the app was too sure")}</h4>
+        <ul class="stats">{#each a.calibration as c (c.text)}<li>{c.text} <span>{tr("{0} known, {1} in the exam", { "0": percent(c.mastery), "1": percent(c.score) })}</span></li>{/each}</ul>
       {/if}
       {#if a.weak.length}
-        <h4>Weak stats</h4>
+        <h4>{tr("Weak stats")}</h4>
         <ul class="stats">{#each a.weak as w (w.text)}<li>{w.text} <span>{percent(w.score)}</span></li>{/each}</ul>
       {/if}
       {#if a.skills.length}
-        <h4>New skills to train</h4>
+        <h4>{tr("New skills to train")}</h4>
         <ul class="stats">{#each a.skills as s (s)}<li>{s}</li>{/each}</ul>
       {/if}
-      {#if a.tasks}<p class="tasks">{a.tasks} practice task{a.tasks === 1 ? "" : "s"} from lost points go into your Dailys.</p>{/if}
+      {#if a.tasks}<p class="tasks">{tr("{n} practice task from lost points go into your Dailys.|{n} practice tasks from lost points go into your Dailys.", { n: a.tasks })}</p>{/if}
     {/if}
   </Section>
 </div>

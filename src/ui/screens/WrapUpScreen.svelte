@@ -4,6 +4,7 @@
   Preview: --state step=questions|pick|done.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { getServices } from "../services";
   import ScopeEditor from "../calendar/ScopeEditor.svelte";
   import ActionButton from "../shared/ActionButton.svelte";
@@ -63,8 +64,8 @@
   const focusHint = $derived.by(() => {
     if (!vm) return "";
     const n = form.focusStatIds.length;
-    if (n) return `${n} ${n === 1 ? "stat" : "stats"} picked by hand for next week's Dailys.`;
-    return vm.hasAiKey ? "The AI reads your whole journal and turns it into stats. Or pick them yourself." : "No AI key: pick the stats from your topics.";
+    if (n) return tr("{n} stat picked by hand for next week's Dailys.|{n} stats picked by hand for next week's Dailys.", { n });
+    return vm.hasAiKey ? tr("The AI reads your whole journal and turns it into stats. Or pick them yourself.") : tr("No AI key: pick the stats from your topics.");
   });
 </script>
 
@@ -80,7 +81,7 @@
         <span class="num">{percent(c.after)}</span>
       </div>
     {:else}
-      <p class="none">Nothing this week.</p>
+      <p class="none">{tr("Nothing this week.")}</p>
     {/each}
   </section>
 {/snippet}
@@ -97,7 +98,7 @@
 {/snippet}
 
 <div class="wrapup" data-screen="wrapup" data-step={step}>
-  <PageHeader title="Wrap-Up" />
+  <PageHeader title={tr("Wrap-Up")} />
 
   {#if vm}
     <div class="week">
@@ -114,51 +115,51 @@
     </div>
 
     {#if step === "week"}
-      <PagePanel title="Your week" meta={vm.week}>
-        {@render changes("Biggest gains", vm.gains)}
-        {@render changes("Biggest losses", vm.losses)}
-        <div class="actions"><ActionButton variant="primary" onclick={() => (step = "questions")}>Continue</ActionButton></div>
+      <PagePanel title={tr("Your week")} meta={vm.week}>
+        {@render changes(tr("Biggest gains"), vm.gains)}
+        {@render changes(tr("Biggest losses"), vm.losses)}
+        <div class="actions"><ActionButton variant="primary" onclick={() => (step = "questions")}>{tr("Continue")}</ActionButton></div>
       </PagePanel>
     {:else if step === "questions"}
-      <PagePanel title="How was it?" meta={vm.alreadyDone ? "Saved already; saving again updates the note." : "Your answers go to the AI."}>
+      <PagePanel title={tr("How was it?")} meta={vm.alreadyDone ? tr("Saved already; saving again updates the note.") : tr("Your answers go to the AI.")}>
         <label class="question">
-          <span>How did the week go?</span>
+          <span>{tr("How did the week go?")}</span>
           <textarea class="answer" rows="2" data-field="howWas" bind:value={form.howWas}></textarea>
         </label>
         <label class="question">
-          <span>Where are your weak spots?</span>
+          <span>{tr("Where are your weak spots?")}</span>
           <textarea class="answer" rows="2" data-field="weakSpots" bind:value={form.weakSpots}></textarea>
         </label>
         <label class="question">
-          <span>What should the Dailys focus on?</span>
+          <span>{tr("What should the Dailys focus on?")}</span>
           <textarea class="answer" rows="2" data-field="focusText" bind:value={form.focusText}></textarea>
         </label>
         <div class="focus-row">
           <p class="hint">{focusHint}</p>
-          <ActionButton size="sm" onclick={() => (step = "pick")}>Pick from topics</ActionButton>
+          <ActionButton size="sm" onclick={() => (step = "pick")}>{tr("Pick from topics")}</ActionButton>
         </div>
-        <div class="mood" role="group" aria-label="Mood">
-          <span class="scale-label">Mood</span>
+        <div class="mood" role="group" aria-label={tr("Mood")}>
+          <span class="scale-label">{tr("Mood")}</span>
           {#each MOOD_ICONS as icon, i (icon)}
-            <button class="face" class:on={form.mood === i + 1} aria-label={MOOD_LABELS[i]} aria-pressed={form.mood === i + 1} data-mood={i + 1} onclick={() => toggleScale("mood", i + 1)}>
+            <button class="face" class:on={form.mood === i + 1} aria-label={tr(MOOD_LABELS[i])} aria-pressed={form.mood === i + 1} data-mood={i + 1} onclick={() => toggleScale("mood", i + 1)}>
               <Emoji name={icon} size={52} />
             </button>
           {/each}
         </div>
-        {@render dots("sleep", "Sleep", "bad", "good")}
-        {@render dots("stress", "Stress", "calm", "high")}
+        {@render dots("sleep", tr("Sleep"), "bad", "good")}
+        {@render dots("stress", tr("Stress"), "calm", "high")}
         {#if error}<p class="error">{error}</p>{/if}
         <div class="actions">
-          <ActionButton onclick={() => (step = "week")}>Back</ActionButton>
-          <ActionButton variant="primary" disabled={saving} onclick={finish}>Finish</ActionButton>
+          <ActionButton onclick={() => (step = "week")}>{tr("Back")}</ActionButton>
+          <ActionButton variant="primary" disabled={saving} onclick={finish}>{tr("Finish")}</ActionButton>
         </div>
       </PagePanel>
     {:else if step === "pick"}
-      <PagePanel title="Focus for next week" meta="Tick topics or single stats">
+      <PagePanel title={tr("Focus for next week")} meta={tr("Tick topics or single stats")}>
         {#if vm.tree.length}
           <ScopeEditor
             editor={{ scope: form.focusStatIds, nodes: vm.tree, note: "" }}
-            saveLabel="Use these"
+            saveLabel={tr("Use these")}
             countLabel="stats picked"
             onsave={(ids) => {
               form.focusStatIds = ids;
@@ -167,27 +168,27 @@
             oncancel={() => (step = "questions")}
           />
         {:else}
-          <p class="none">No stats yet: accept some in the Review inbox first.</p>
-          <div class="actions"><ActionButton onclick={() => (step = "questions")}>Back</ActionButton></div>
+          <p class="none">{tr("No stats yet: accept some in the Review inbox first.")}</p>
+          <div class="actions"><ActionButton onclick={() => (step = "questions")}>{tr("Back")}</ActionButton></div>
         {/if}
       </PagePanel>
     {:else}
-      <PagePanel title="Saved" meta={vm.week}>
+      <PagePanel title={tr("Saved")} meta={vm.week}>
         <div class="done">
           <Emoji name="check_mark_button_3d.png" size={84} />
           <p class="saved">{result?.notePath}</p>
           <p class="hint">{result?.focusMessage}</p>
           <div class="actions center">
-            <ActionButton onclick={() => result && services.wrapup.openNote(result.notePath)}>Open note</ActionButton>
-            <ActionButton variant="primary" onclick={() => services.navigate("home")}>Home</ActionButton>
+            <ActionButton onclick={() => result && services.wrapup.openNote(result.notePath)}>{tr("Open note")}</ActionButton>
+            <ActionButton variant="primary" onclick={() => services.navigate("home")}>{tr("Home")}</ActionButton>
           </div>
         </div>
       </PagePanel>
     {/if}
   {:else if error}
-    <PagePanel title="Wrap-Up">
+    <PagePanel title={tr("Wrap-Up")}>
       <p class="error">{error}</p>
-      <div class="actions"><ActionButton onclick={() => services.navigate("home")}>Home</ActionButton></div>
+      <div class="actions"><ActionButton onclick={() => services.navigate("home")}>{tr("Home")}</ActionButton></div>
     </PagePanel>
   {/if}
 </div>

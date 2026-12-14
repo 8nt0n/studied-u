@@ -1,18 +1,20 @@
 // Fake Settings page: in-memory settings with the dev vault's subjects; maintenance buttons only report.
 import { DEFAULT_TRIGGER_WORDS } from "../../core/model/settings";
 import type { SettingsService, SettingsVM } from "../vm/settings";
+import { getLang } from "../../core/i18n";
 
 function initial(isMain: boolean): SettingsVM {
   const area = (subject: string, name: string, excluded = false) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, folder: `Fächer/${subject}/${name}`, excluded });
   return {
+    language: { setting: "auto", current: getLang(), app: "en" },
     keys: { deepseek: false, gemini: true },
     device: { isMainDevice: isMain, devMode: true, dataFolder: "Studied.u", deviceId: "laptop-3f9a" },
     subjects: [
-      { id: "biologie", name: "Biologie", folderName: "Biologie", emoji: "🧬", folder: "Fächer/🧬 Biologie", hidden: false, areas: [area("🧬 Biologie", "1. Ökologie")] },
-      { id: "deutsch", name: "Deutsch", folderName: "Deutsch", emoji: "🇩🇪", folder: "Fächer/🇩🇪 Deutsch", hidden: false, areas: [area("🇩🇪 Deutsch", "LB 1 - Sprache und Gesellschaft"), area("🇩🇪 Deutsch", "LB 2 - Meinungen und Diskurse")] },
-      { id: "englisch", name: "Englisch", folderName: "Englisch", emoji: "📖", folder: "Fächer/📖 Englisch", hidden: true, areas: [area("📖 Englisch", "Teenage life")] },
-      { id: "informatik-systeme-lk", name: "Informatik", folderName: "Informatik Systeme LK", emoji: "👨‍💻", folder: "Fächer/👨‍💻 Informatik Systeme LK", hidden: false, areas: [area("👨‍💻 Informatik Systeme LK", "Prozessmodellierung"), area("👨‍💻 Informatik Systeme LK", "Software-Engineering"), area("👨‍💻 Informatik Systeme LK", "Klasse 11 - alt"), area("👨‍💻 Informatik Systeme LK", "KOLL", true)] },
-      { id: "mathe-lk", name: "Mathe LK", folderName: "Mathe LK", emoji: "🧮", folder: "Fächer/🧮 Mathe LK", hidden: false, areas: [area("🧮 Mathe LK", "1 - Grundlagen der Differentialrechnung"), area("🧮 Mathe LK", "TÜ_s", true)] },
+      { id: "biologie", name: "Biologie", folderName: "Biologie", emoji: "🧬", folder: "Fächer/🧬 Biologie", hidden: false, language: null, areas: [area("🧬 Biologie", "1. Ökologie")] },
+      { id: "deutsch", name: "Deutsch", folderName: "Deutsch", emoji: "🇩🇪", folder: "Fächer/🇩🇪 Deutsch", hidden: false, language: null, areas: [area("🇩🇪 Deutsch", "LB 1 - Sprache und Gesellschaft"), area("🇩🇪 Deutsch", "LB 2 - Meinungen und Diskurse")] },
+      { id: "englisch", name: "Englisch", folderName: "Englisch", emoji: "📖", folder: "Fächer/📖 Englisch", hidden: true, language: null, areas: [area("📖 Englisch", "Teenage life")] },
+      { id: "informatik-systeme-lk", name: "Informatik", folderName: "Informatik Systeme LK", emoji: "👨‍💻", folder: "Fächer/👨‍💻 Informatik Systeme LK", hidden: false, language: null, areas: [area("👨‍💻 Informatik Systeme LK", "Prozessmodellierung"), area("👨‍💻 Informatik Systeme LK", "Software-Engineering"), area("👨‍💻 Informatik Systeme LK", "Klasse 11 - alt"), area("👨‍💻 Informatik Systeme LK", "KOLL", true)] },
+      { id: "mathe-lk", name: "Mathe LK", folderName: "Mathe LK", emoji: "🧮", folder: "Fächer/🧮 Mathe LK", hidden: false, language: null, areas: [area("🧮 Mathe LK", "1 - Grundlagen der Differentialrechnung"), area("🧮 Mathe LK", "TÜ_s", true)] },
     ],
     daily: { dailyMinutes: 15, subjectsPerDaily: 3, newStatsPerDay: 3, dayStart: "04:00" },
     triggerWords: [...DEFAULT_TRIGGER_WORDS],
@@ -37,6 +39,15 @@ export function createFakeSettings(state: { isMain: boolean }, reviewCount: () =
       Object.assign(vm.device, patch);
       state.isMain = vm.device.isMainDevice;
       return { vm: await snap(), error: null };
+    },
+    async setLanguage(setting) {
+      vm.language.setting = setting;
+      return snap();
+    },
+    async setSubjectLanguage(id, language) {
+      const s = subject(id);
+      if (s) s.language = language;
+      return snap();
     },
     async renameSubject(id, name) {
       const s = subject(id);

@@ -3,6 +3,7 @@
   them by itself after a sync; "Import now" runs it at once. Other devices only check them.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onMount } from "svelte";
   import { getServices } from "../services";
   import ActionButton from "../shared/ActionButton.svelte";
@@ -46,28 +47,28 @@
   onMount(() => void run(settings.packs));
 
   function line(p: PackRowVM): string {
-    const parts = [p.subject ?? "no subject", p.exam ? `for ${p.exam}` : "no exam linked", `${p.valid} of ${p.entries} task${p.entries === 1 ? "" : "s"} OK`];
-    if (packs?.main) parts.push(`${p.imported} imported`);
+    const parts = [p.subject ?? tr("no subject"), p.exam ? tr("for {exam}", { exam: p.exam }) : tr("no exam linked"), tr("{valid} of {n} task OK|{valid} of {n} tasks OK", { valid: p.valid, n: p.entries })];
+    if (packs?.main) parts.push(tr("{imported} imported", { imported: p.imported }));
     return parts.join(" · ");
   }
 </script>
 
 {#if !settings.packs}
-  <Row label="Quiz packs" desc="Packs are read from your vault in Obsidian, not in this preview." />
+  <Row label={tr("Quiz packs")} desc={tr("Packs are read from your vault in Obsidian, not in this preview.")} />
 {:else}
-  <Row label="Import" desc={error ?? packs?.status ?? "Checking the packs…"}>
+  <Row label={tr("Import")} desc={error ?? packs?.status ?? tr("Checking the packs…")}>
     {#if packs?.main}
-      <ActionButton disabled={busy} onclick={() => run(settings.importPacks)}>{busy ? "Importing…" : "Import now"}</ActionButton>
+      <ActionButton disabled={busy} onclick={() => run(settings.importPacks)}>{busy ? tr("Importing…") : tr("Import now")}</ActionButton>
     {/if}
   </Row>
   {#if packs && !packs.packs.length}
-    <Row label="No packs yet" desc="Ask Claude on your PC for a pack for an exam. It lands in Studied.u/packs/ and comes over with your next sync." />
+    <Row label={tr("No packs yet")} desc={tr("Ask Claude on your PC for a pack for an exam. It lands in Studied.u/packs/ and comes over with your next sync.")} />
   {/if}
   {#each packs?.packs ?? [] as p (p.folder)}
     <div class="pack" data-pack={p.folder}>
       <Row label={p.title} desc={line(p)}>
         {#if settings.practisePack && p.imported > 0}
-          <ActionButton variant="primary" disabled={starting !== null} onclick={() => practise(p.folder)}>{starting === p.folder ? "Starting…" : "Practise"}</ActionButton>
+          <ActionButton variant="primary" disabled={starting !== null} onclick={() => practise(p.folder)}>{starting === p.folder ? tr("Starting…") : tr("Practise")}</ActionButton>
         {/if}
       </Row>
       {#if p.problems.length || p.warnings.length || notes[p.folder]}

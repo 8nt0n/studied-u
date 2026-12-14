@@ -3,6 +3,7 @@
   the how-to text. Icon = from the Name via the emojis folder; an unknown name falls back to the medal.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { getServices } from "../services";
   import PageHeader from "../shared/PageHeader.svelte";
   import PagePanel from "../shared/PagePanel.svelte";
@@ -50,8 +51,8 @@
 {/snippet}
 
 <div class="trophies" data-screen="trophies">
-  <PageHeader title="Trophies" />
-  <PagePanel title="Your trophies" meta={vm ? `${vm.earned.length} of ${vm.earned.length + vm.locked.length}` : ""} left={68} width={1786}>
+  <PageHeader title={tr("Trophies")} />
+  <PagePanel title={tr("Your trophies")} meta={vm ? tr("{n} of {n2}", { n: vm.earned.length, n2: vm.earned.length + vm.locked.length }) : ""} left={68} width={1786}>
     {#if error}
       <p class="error">{error}</p>
     {:else if vm}

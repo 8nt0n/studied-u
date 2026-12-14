@@ -5,6 +5,7 @@
   once the quiz says it is done. `items` rate each stat on its own.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onMount, untrack } from "svelte";
   import { phoneLayout } from "../canvas-context";
   import { getServices } from "../services";
@@ -45,13 +46,13 @@
 </script>
 
 <div class="wrap" class:phone={phone.on}>
-  <iframe bind:this={frame} title="Quiz" sandbox="allow-scripts" srcdoc={srcdoc ?? ""}></iframe>
+  <iframe bind:this={frame} title={tr("Quiz")} sandbox="allow-scripts" srcdoc={srcdoc ?? ""}></iframe>
 </div>
 <div class="bar" class:phone={phone.on}>
   <p class="score">
-    {#if result}{Math.round(result.score * 100)} %{:else if latest}{latest.correct} / {latest.total} right so far{:else}Answer the quiz above.{/if}
+    {#if result}{Math.round(result.score * 100)} %{:else if latest}{tr("{correct} / {n} right so far", { correct: latest.correct, n: latest.total })}{:else}{tr("Answer the quiz above.")}{/if}
   </p>
-  {#if !result}<SubmitButton disabled={!latest} onclick={send}>Hand in</SubmitButton>{/if}
+  {#if !result}<SubmitButton disabled={!latest} onclick={send}>{tr("Hand in")}</SubmitButton>{/if}
 </div>
 
 <style>

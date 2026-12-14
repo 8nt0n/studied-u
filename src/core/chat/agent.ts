@@ -14,6 +14,7 @@ import type { ChatCard, ChatError, ChatSource } from "./model";
 import { stripMemo } from "./model";
 import { linkedPaths, noteTitle } from "./text";
 import type { ChatTool, EventRename, ToolOutcome } from "./tools";
+import { tr } from "../i18n";
 
 export const MAX_TOOL_ROUNDS = 6;
 /** Longest tool result sent to the model. */
@@ -71,15 +72,15 @@ export function classifyFailure(r: RoutedResult<unknown>): ChatError {
   if (r.ok) return { kind: "failed", message: "" };
   const tried = r.attempts.filter((a) => a.outcome !== "skipped");
   if (!tried.length) {
-    if (r.trigger) return { kind: "needs-gemini", message: "This topic only goes to Gemini (it is on the trigger word list), and no Gemini key is set. Add one in Settings › AI." };
-    return { kind: "no-key", message: "No AI key is set yet. Add a DeepSeek or Gemini key in Settings › AI." };
+    if (r.trigger) return { kind: "needs-gemini", message: tr("This topic only goes to Gemini (it is on the trigger word list), and no Gemini key is set. Add one in Settings › AI.") };
+    return { kind: "no-key", message: tr("No AI key is set yet. Add a DeepSeek or Gemini key in Settings › AI.") };
   }
   const details = [r.detail, ...tried.map((a) => a.detail ?? "")].join(" ");
-  if (r.reason === "declined" || r.reason === "refusal-text") return { kind: "declined", message: `The AI could not answer this${r.reason === "declined" && r.detail ? `: ${r.detail}` : "."}` };
-  if (/\b(402|429)\b|RESOURCE_EXHAUSTED|Insufficient Balance/i.test(details)) return { kind: "quota", message: "The AI's quota or balance is used up. Try again later or check your keys in Settings › AI." };
-  if (/\b(500|502|503|504|529)\b|UNAVAILABLE|overloaded/i.test(details)) return { kind: "busy", message: "The AI is overloaded right now. Try again in a minute." };
-  if (/network error|transport error|timed? ?out/i.test(details)) return { kind: "offline", message: "No connection to the AI. Check your internet and send it again." };
-  return { kind: "failed", message: `The AI request failed (${r.detail.slice(0, 120)}).` };
+  if (r.reason === "declined" || r.reason === "refusal-text") return { kind: "declined", message: tr("The AI could not answer this{0}", { "0": r.reason === "declined" && r.detail ? `: ${r.detail}` : "." }) };
+  if (/\b(402|429)\b|RESOURCE_EXHAUSTED|Insufficient Balance/i.test(details)) return { kind: "quota", message: tr("The AI's quota or balance is used up. Try again later or check your keys in Settings › AI.") };
+  if (/\b(500|502|503|504|529)\b|UNAVAILABLE|overloaded/i.test(details)) return { kind: "busy", message: tr("The AI is overloaded right now. Try again in a minute.") };
+  if (/network error|transport error|timed? ?out/i.test(details)) return { kind: "offline", message: tr("No connection to the AI. Check your internet and send it again.") };
+  return { kind: "failed", message: tr("The AI request failed ({0}).", { "0": r.detail.slice(0, 120) }) };
 }
 
 async function runTool(tool: ChatTool | undefined, call: ToolCall, timeoutMs: number): Promise<ToolOutcome> {
@@ -147,7 +148,7 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
       return finish();
     }
     if (round > 0 && nowMs() - started > deadline) {
-      out.error = { kind: "failed", message: "This took too long and was stopped. Send it again." };
+      out.error = { kind: "failed", message: tr("This took too long and was stopped. Send it again.") };
       return finish();
     }
     input.onProgress?.({ phase: "thinking" });
@@ -188,7 +189,7 @@ export async function runTurn(input: TurnInput): Promise<TurnResult> {
       }
       out.text = final;
       if (turn.reasoning) out.reasoning = turn.reasoning;
-      if (!out.text) out.error = { kind: "failed", message: "The AI gave no answer." };
+      if (!out.text) out.error = { kind: "failed", message: tr("The AI gave no answer.") };
       return finish();
     }
     out.rounds = round + 1;

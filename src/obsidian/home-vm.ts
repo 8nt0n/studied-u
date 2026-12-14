@@ -6,9 +6,8 @@ import type { SessionKind } from "../core/model/session";
 import { monthScore, squareKind, type DayRecord, type ExamDay, type Streak, type TodoDay } from "../core/session/calendar";
 import type { DaySquareVM, EmojiFile, MonthVM } from "../ui/vm/common";
 import type { StreakVM, TodoDayVM, UpcomingVM } from "../ui/vm/home";
+import { monthName, tr, weekdayName as localWeekday } from "../core/i18n";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export const TODO_ICONS: Record<SessionKind, EmojiFile> = {
   daily: "desktop_computer_3d.png",
@@ -24,7 +23,7 @@ export function dateLabel(day: string): string {
   return `${d}.${m}.${y}`;
 }
 
-export const weekdayName = (day: string) => WEEKDAYS[weekday(day)];
+export const weekdayName = (day: string) => localWeekday(weekday(day));
 
 /**
  * The month of `today` as the Calendar page draws it: rows of 10 squares (a 31st day stays on the third row),
@@ -52,19 +51,19 @@ export function monthVM(
   }
   return {
     key,
-    label: MONTHS[m - 1],
+    label: monthName(m, "short"),
     score: since === null || key > today.slice(0, 7) ? null : monthScore(records, key, today, since),
     rows: [squares.slice(0, 10), squares.slice(10, 20), squares.slice(20)],
   };
 }
 
 export function streakVM(s: Streak): StreakVM {
-  return { days: s.current, valueLabel: `${s.current} ${s.current === 1 ? "Day" : "Days"}`, caption: "Streak", icon: "fire_3d.png" };
+  return { days: s.current, valueLabel: tr("{n} Day|{n} Days", { n: s.current }), caption: tr("Streak"), icon: "fire_3d.png" };
 }
 
 export function todoDaysVM(days: readonly TodoDay[]): TodoDayVM[] {
   return days.map((d) => ({
-    label: d.label,
+    label: tr(d.label),
     date: d.day,
     dateLabel: dateLabel(d.day),
     items: d.items.map((it) => ({
@@ -72,7 +71,7 @@ export function todoDaysVM(days: readonly TodoDay[]): TodoDayVM[] {
       kind: it.kind,
       title: it.title,
       minutes: it.minutes,
-      weekday: WEEKDAYS[d.weekday],
+      weekday: localWeekday(d.weekday),
       icon: TODO_ICONS[it.kind],
       done: it.done,
       sessionId: it.sessionId,

@@ -3,6 +3,7 @@
   due count, mastery bar. Tapping selects the node (panel) and opens/closes its subtopics.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { untrack } from "svelte";
   import LevelBar from "../shared/LevelBar.svelte";
   import type { OverviewNode } from "../vm/stats";
@@ -30,7 +31,7 @@
     {/if}
     <span class="label">{node.label}</span>
     <span class="count">{node.statCount}</span>
-    <span class="due" class:none={node.due === 0}>{node.due ? `${node.due} due` : ""}</span>
+    <span class="due" class:none={node.due === 0}>{node.due ? tr("{due} due", { due: node.due }) : ""}</span>
     <LevelBar value={node.mastery} />
   </button>
   {#if open && hasChildren}
@@ -101,7 +102,8 @@
 
   .due {
     flex: none;
-    width: 72px;
+    min-width: 72px;
+    white-space: nowrap;
     margin-right: 12px;
     font-size: 17px;
     font-weight: 600;

@@ -12,6 +12,7 @@ import { addDays, weekday } from "../clock";
 import type { DeviceLogEvent, LogEvent } from "../model/log";
 import type { SessionKind, SessionPlan } from "../model/session";
 import { dailySessionId } from "./planner";
+import { tr } from "../i18n";
 
 type AnyEvent = LogEvent | DeviceLogEvent;
 
@@ -304,7 +305,7 @@ function missedWrapUp(today: string, wrapUpWeekday: number, all: ReturnType<type
     if (weekday(day) !== wrapUpWeekday) continue;
     const done = [...all.values()].some((x) => x.plan.kind === "wrapup" && x.plan.day === day && x.completed);
     const active = [...records.keys()].some((d) => d <= day && d >= addDays(day, -6));
-    return !done && active ? [{ id: `wrapup-${day}`, kind: "wrapup", title: "Wrap - Up (missed)", minutes: WRAP_UP_MINUTES, day, done: false, sessionId: `wrapup-${day}` }] : [];
+    return !done && active ? [{ id: `wrapup-${day}`, kind: "wrapup", title: tr("Wrap - Up (missed)"), minutes: WRAP_UP_MINUTES, day, done: false, sessionId: `wrapup-${day}` }] : [];
   }
   return [];
 }

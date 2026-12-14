@@ -5,7 +5,7 @@ import type { AppServices, HostActions } from "../services";
 import { createFakeCalendarService, fakeCalendar } from "./calendar";
 import { createFakeChat } from "./chat";
 import { fakeMusic } from "./common";
-import { fakeHome } from "./home";
+import { fakeHome, localizeHome } from "./home";
 import { createFakeReview } from "./review";
 import { createFakeSettings } from "./settings";
 import { MusicEngine } from "../music/engine";
@@ -57,7 +57,7 @@ export function createFakeServices(options: FakeServicesOptions): AppServices {
       savePrefs: () => {},
     }),
     platform: options.platform,
-    getHome: () => copy(fakeHome),
+    getHome: () => localizeHome(copy(fakeHome)),
     getCalendar: () => copy(fakeCalendar),
     getSession: (params) => copy(params?.toast === "1" ? fakeSessionWarning : fakeSession),
     getMusic: () => copy(fakeMusic),

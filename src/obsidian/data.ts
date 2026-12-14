@@ -8,6 +8,7 @@ import type { SecretStore } from "../core/secrets";
 import { getDeviceId } from "./device";
 import { ObsidianSecretStore } from "./secrets";
 import { VaultStorage } from "./storage";
+import { setSubjectLangs } from "../core/i18n/ai";
 
 /** Everything the app needs to read/write its data on this device. Nothing is written until something is used. */
 export interface DataLayer {
@@ -27,7 +28,12 @@ export function createDataLayer(app: App, settings: DeviceSettings, clock?: Cloc
     storage,
     secrets: withDevProxy(new ObsidianSecretStore(app), () => activeProxyUrl(settings)),
     log: new LogWriter(storage, deviceId, clock),
-    loadShared: () => loadSharedSettings(storage),
+    // Reading the settings also refreshes the subjects' AI languages, so a change synced from another device applies.
+    loadShared: async () => {
+      const shared = await loadSharedSettings(storage);
+      setSubjectLangs(shared.subjects);
+      return shared;
+    },
     saveShared: (s) => saveSharedSettings(storage, s),
   };
 }

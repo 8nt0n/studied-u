@@ -1,5 +1,6 @@
 <!-- Phase 0 placeholder page: centered title, the route params below (handy when testing navigation). -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import type { Snippet } from "svelte";
   import type { RouteParams } from "../router.svelte";
 
@@ -20,7 +21,7 @@
   {#if children}
     <div class="extra">{@render children()}</div>
   {/if}
-  <p class="note">Phase 0 placeholder</p>
+  <p class="note">{tr("Phase 0 placeholder")}</p>
 </section>
 
 <style>

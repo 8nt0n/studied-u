@@ -3,6 +3,7 @@
 import type { RouteParams } from "../router.svelte";
 import type { CalendarEventVM, CalendarVM } from "../vm/calendar";
 import type { DayKind, DaySquareVM, IsoDate, MonthVM } from "../vm/common";
+import { tr, weekdayName } from "../../core/i18n";
 
 /** What the right side of the page shows. */
 export type CalendarSelection =
@@ -143,12 +144,10 @@ export function applyGrade(vm: CalendarVM, eventId: string, points: number): voi
   square.graded = true;
 }
 
-const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
 /** "2026-10-26" -> "Monday" (calendar date, no time zone involved). */
 export function weekdayOf(date: IsoDate): string {
   const [y, m, d] = date.split("-").map(Number);
-  return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return weekdayName(new Date(Date.UTC(y, m - 1, d)).getUTCDay());
 }
 
 /** "2026-10-26" -> "26.10.2026" */
@@ -161,32 +160,32 @@ export function germanDate(date: IsoDate): string {
 export function dayStatus(kind: DayKind, date: IsoDate, today: IsoDate): string {
   switch (kind) {
     case "missed":
-      return "Missed: none of the planned work was done.";
+      return tr("Missed: none of the planned work was done.");
     case "g1":
-      return "A little of the planned work was done.";
+      return tr("A little of the planned work was done.");
     case "g2":
-      return "About half of the planned work was done.";
+      return tr("About half of the planned work was done.");
     case "g3":
-      return "Most of the planned work was done.";
+      return tr("Most of the planned work was done.");
     case "g4":
-      return "Everything done, plus extra sessions.";
+      return tr("Everything done, plus extra sessions.");
     case "today":
-      return "Today. Finish your Daily to color this square.";
+      return tr("Today. Finish your Daily to color this square.");
     case "grade-open":
-      return "A test without a grade.";
+      return tr("A test without a grade.");
     case "exam":
-      return "An exam is planned on this day.";
+      return tr("An exam is planned on this day.");
     case "future":
-      return isPast(date, today) ? "No data for this day." : "Nothing planned yet.";
+      return isPast(date, today) ? tr("No data for this day.") : tr("Nothing planned yet.");
   }
 }
 
 /** Short label for a selector row / aria text. */
 export function eventStatus(event: CalendarEventVM, today: IsoDate): string {
-  if (event.kind !== "exam") return "Event";
-  if (needsGrade(event, today)) return "Exam · grade missing";
-  if (event.grade !== null) return `Exam · ${event.grade} points`;
-  return isPast(event.date, today) ? "Exam" : "Upcoming exam";
+  if (event.kind !== "exam") return tr("Event");
+  if (needsGrade(event, today)) return tr("Exam · grade missing");
+  if (event.grade !== null) return tr("Exam · {grade} points", { grade: event.grade });
+  return isPast(event.date, today) ? tr("Exam") : tr("Upcoming exam");
 }
 
 /** Color class of the little marker in front of an event (selector rows). */

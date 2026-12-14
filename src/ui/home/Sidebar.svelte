@@ -4,6 +4,7 @@
   Positioned and slid by HomeScreen; this component only draws the contents.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { getServices } from "../services";
   import Emoji from "../shared/Emoji.svelte";
   import type { DaySquareVM } from "../vm/common";
@@ -78,7 +79,7 @@
           <Emoji name={item.icon} size={46} />
           <span class="two">
             <span class="bold">{item.title}</span>
-            <span class="grey">{item.minutes}min · {item.weekday}</span>
+            <span class="grey">{tr("{minutes}min · {weekday}", { minutes: item.minutes, weekday: item.weekday })}</span>
           </span>
         </button>
       {/each}
@@ -94,7 +95,7 @@
         <span class="days">{item.daysLeft}</span>
         <span class="two">
           <span class="bold">{item.title}</span>
-          <span class="grey">{item.weekday} · {item.dateLabel}{#if item.pack}{" · "}<span class="pack">Quiz pack</span>{/if}</span>
+          <span class="grey">{item.weekday} · {item.dateLabel}{#if item.pack}{" · "}<span class="pack">{tr("Quiz pack")}</span>{/if}</span>
         </span>
       </button>
     {/each}

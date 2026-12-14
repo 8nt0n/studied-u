@@ -9,6 +9,8 @@ import { hashText } from "../scan/hash";
 import { AiJobError } from "../stats/jobs";
 import { generatedPayload, type RejectedTask } from "../tasks/ai";
 import { validateTask } from "../tasks/validate";
+import { tr } from "../i18n";
+import { contentLang, systemIn } from "../i18n/ai";
 
 export const EXAM_ANALYSIS_JOB = "exam_analysis";
 /** Pages sent per analysis: images cost tokens. */
@@ -27,7 +29,7 @@ export function fitSize(width: number, height: number, max = EXAM_IMAGE_SIDE): {
 }
 
 export function pageLimitWarning(total: number, limit = EXAM_PAGE_LIMIT): string | null {
-  return total > limit ? `Only the first ${limit} of ${total} pages were analyzed. Upload the rest as a separate exam or remove pages.` : null;
+  return total > limit ? tr("Only the first {limit} of {n} pages were analyzed. Upload the rest as a separate exam or remove pages.", { limit, n: total }) : null;
 }
 
 export interface ExamQuestion {
@@ -143,7 +145,7 @@ type Router = Pick<AIRouter, "generateJSON"> & Partial<Pick<AIRouter, "triggerWo
  */
 export async function runExamAnalysis(router: Router, input: ExamInput): Promise<ExamRun> {
   const { prompt, ids } = buildExamPrompt(input);
-  const req = { system: EXAM_ANALYSIS_SYSTEM, prompt, schema: EXAM_ANALYSIS_SCHEMA, files: [...input.images] };
+  const req = { system: systemIn(EXAM_ANALYSIS_SYSTEM, contentLang(input.subjectId, prompt)), prompt, schema: EXAM_ANALYSIS_SCHEMA, files: [...input.images] };
   const r = await router.generateJSON<ExamAnalysisResponse>(EXAM_ANALYSIS_JOB, req, { subject: input.subjectId });
   if (!r.ok) throw new AiJobError(EXAM_ANALYSIS_JOB, r);
   const run: ExamRun = { value: r.value, ids, provider: r.provider ?? "?", costUsd: r.costUsd, usages: r.usages, calls: 1, warnings: [] };
@@ -154,7 +156,7 @@ export async function runExamAnalysis(router: Router, input: ExamInput): Promise
     if (again.ok) Object.assign(run, { value: again.value, provider: again.provider ?? "gemini", costUsd: run.costUsd + again.costUsd, usages: [...run.usages, ...again.usages] });
     else {
       run.value = { ...r.value, tasks: [] };
-      run.warnings.push("This exam touches a topic that only Gemini may handle, and Gemini could not be reached, so no practice tasks were made.");
+      run.warnings.push(tr("This exam touches a topic that only Gemini may handle, and Gemini could not be reached, so no practice tasks were made."));
     }
   }
   return run;

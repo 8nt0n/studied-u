@@ -21,6 +21,9 @@ prepares you for exams and plays interactive quiz packs. Everything is stored as
   up in your sessions.
 - **Podcasts.** A short two-voice audio episode about a topic, with points to recall.
 - **Phone layout.** Held upright, a phone gets its own Home and Daily.
+- **Languages.** English, German, Spanish, French, Italian and Simplified Chinese (Settings › Language; Automatic follows
+  Obsidian). AI feedback, chat answers, lessons and podcasts use that language; a subject can have its own AI language,
+  and tasks made from your notes keep the language of the notes.
 
 ## Getting started
 

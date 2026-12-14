@@ -5,6 +5,7 @@
 // pending ones show their budget). That is the only reading under which both mockups agree:
 // Spiralmodell goes 0:36 -> 0:05 while the toast says 5 s are left.
 import type { ProgressState } from "../vm/session";
+import { tr } from "../../core/i18n";
 
 /** 79 -> "1:19", 5 -> "0:05". Rounds up, so the label never reads 0:00 while time is left. */
 export function clock(seconds: number): string {
@@ -20,9 +21,9 @@ function budget(seconds: number): string {
 }
 
 export function subjectTimeLabel(state: ProgressState, budgetSeconds: number, remainingSeconds: number): string {
-  return `${state === "pending" ? budget(budgetSeconds) : clock(remainingSeconds)} min`;
+  return tr("{0} min", { "0": state === "pending" ? budget(budgetSeconds) : clock(remainingSeconds) });
 }
 
 export function topicTimeLabel(state: ProgressState, budgetSeconds: number, remainingSeconds: number): string {
-  return `${state === "pending" ? budget(budgetSeconds) : clock(remainingSeconds)}min`;
+  return tr("{0}min", { "0": state === "pending" ? budget(budgetSeconds) : clock(remainingSeconds) });
 }

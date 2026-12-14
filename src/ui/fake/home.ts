@@ -3,6 +3,7 @@
 // "Upcoming" is spelled correctly on purpose (the mockup says "Upcomming").
 import type { HomeVM } from "../vm/home";
 import { fakeOctober } from "./common";
+import { tr, trk } from "../../core/i18n";
 
 export const fakeHome: HomeVM = {
   today: "2026-10-23",
@@ -12,32 +13,32 @@ export const fakeHome: HomeVM = {
     author: "Seneca",
   },
   templates: [
-    { id: "stats", title: "Stats", icon: { type: "ring", value: 0.85 }, text: "show me where im standing in [subject]" },
+    { id: "stats", title: trk("Stats"), icon: { type: "ring", value: 0.85 }, text: trk("show me where im standing in [subject]") },
     {
       id: "plan",
-      title: "Plan",
+      title: trk("Plan"),
       icon: { type: "emoji", file: "spiral_calendar_3d.png" },
-      text: "add [event] to my calendar at [time]",
+      text: trk("add [event] to my calendar at [time]"),
     },
     {
       id: "focus",
       title: "Focus",
       icon: { type: "emoji", file: "bullseye_3d.png" },
-      text: "prepare more exercises for [topic]",
+      text: trk("prepare more exercises for [topic]"),
     },
   ],
-  promptPlaceholder: "Ask me anything about any subject",
+  promptPlaceholder: trk("Ask me anything about any subject"),
   sidebar: {
     labels: {
-      stats: "Stats",
-      calendar: "Calendar",
-      achievements: "Achievements",
-      todos: "TO-DO’s",
-      upcoming: "Upcoming",
+      stats: trk("Stats"),
+      calendar: trk("Calendar"),
+      achievements: trk("Achievements"),
+      todos: trk("TO-DO’s"),
+      upcoming: trk("Upcoming"),
     },
     miniCalendar: fakeOctober,
-    streak: { days: 37, valueLabel: "37 Days", caption: "Streak", icon: "fire_3d.png" },
-    trophies: { title: "Trophies", actionLabel: "View", icon: "sports_medal_3d.png" },
+    streak: { days: 37, valueLabel: "37 Days", caption: trk("Streak"), icon: "fire_3d.png" },
+    trophies: { title: trk("Trophies"), actionLabel: trk("View"), icon: "sports_medal_3d.png" },
     todos: [
       {
         label: "Today",
@@ -117,3 +118,19 @@ export const fakeHome: HomeVM = {
     ],
   },
 };
+
+/** The fixed Home texts (the trk() keys above) in the current language; the real Home uses them too. */
+export function localizeHome(h: HomeVM): HomeVM {
+  const { sidebar } = h;
+  return {
+    ...h,
+    templates: h.templates.map((t) => ({ ...t, title: tr(t.title), text: tr(t.text) })),
+    promptPlaceholder: tr(h.promptPlaceholder),
+    sidebar: {
+      ...sidebar,
+      labels: Object.fromEntries(Object.entries(sidebar.labels).map(([k, v]) => [k, tr(v)])) as HomeVM["sidebar"]["labels"],
+      streak: { ...sidebar.streak, caption: tr(sidebar.streak.caption) },
+      trophies: { ...sidebar.trophies, title: tr(sidebar.trophies.title), actionLabel: tr(sidebar.trophies.actionLabel) },
+    },
+  };
+}

@@ -2,6 +2,7 @@
 import type { AiLogSummary } from "../../core/ai/summary";
 import type { BacklogAdvice } from "../../core/session/backlog";
 import type { SettingsSubject } from "../../core/settings-ops";
+import type { Lang, LangSetting } from "../../core/i18n";
 
 export type { SettingsSubject };
 
@@ -23,6 +24,8 @@ export interface SettingsJobs {
 }
 
 export interface SettingsVM {
+  /** Settings › Language: the setting, the language in use, and what "auto" means on this device. */
+  language: { setting: LangSetting; current: Lang; app: Lang };
   /** Only whether a key is stored, never the value. */
   keys: Record<KeyProvider, boolean>;
   device: { isMainDevice: boolean; devMode: boolean; dataFolder: string; deviceId: string };
@@ -79,6 +82,9 @@ export interface SettingsService {
   /** Returns an error text instead of saving when the data folder is invalid. */
   setDevice(patch: Partial<Pick<SettingsVM["device"], "isMainDevice" | "devMode" | "dataFolder">>): Promise<{ vm: SettingsVM; error: string | null }>;
   renameSubject(id: string, name: string): Promise<SettingsVM>;
+  /** Saves the app language and reloads the view in it. */
+  setLanguage(setting: LangSetting): Promise<SettingsVM>;
+  setSubjectLanguage(id: string, language: Lang | null): Promise<SettingsVM>;
   setSubjectHidden(id: string, hidden: boolean): Promise<SettingsVM>;
   setAreaExcluded(folder: string, excluded: boolean): Promise<SettingsVM>;
   setDaily(patch: Partial<SettingsDaily>): Promise<SettingsVM>;

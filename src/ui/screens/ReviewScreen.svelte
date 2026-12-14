@@ -4,6 +4,7 @@
   Accepting writes IDs into the note and creates the stats: main device only (otherwise disabled with the reason).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onDestroy, onMount } from "svelte";
   import BlockRow from "../review/BlockRow.svelte";
   import { acceptPlan, selectedNote, statCount } from "../review/model";
@@ -40,7 +41,7 @@
   onDestroy(() => unsubscribe());
 
   function report(e: unknown) {
-    status = `Failed: ${e instanceof Error ? e.message : String(e)}`;
+    status = tr("Failed: {0}", { "0": e instanceof Error ? e.message : String(e) });
   }
 
   function save(file: string, hash: string, stats: ReviewStatVM[]) {
@@ -69,7 +70,7 @@
     void run(async () => {
       if (plan.reject.length) await services.review.reject(file, plan.reject);
       const r = plan.accept.length ? await services.review.accept(file, plan.accept) : { created: 0, stale: 0, retry: 0 };
-      return `${r.created} stat${r.created === 1 ? "" : "s"} created${r.stale ? `, ${r.stale} changed block${r.stale === 1 ? "" : "s"} sent back to extraction` : ""}${r.retry ? `, ${r.retry} block${r.retry === 1 ? "" : "s"} kept (the note changed, accept again)` : ""}${plan.reject.length ? `, ${plan.reject.length} empty block${plan.reject.length === 1 ? "" : "s"} rejected` : ""}.`;
+      return tr("{n} stat created{2}{3}{4}.|{n} stats created{2}{3}{4}.", { n: r.created, "2": r.stale ? tr(", {n} changed block sent back to extraction|, {n} changed blocks sent back to extraction", { n: r.stale }) : "", "3": r.retry ? tr(", {n} block kept (the note changed, accept again)|, {n} blocks kept (the note changed, accept again)", { n: r.retry }) : "", "4": plan.reject.length ? tr(", {n} empty block rejected|, {n} empty blocks rejected", { n: plan.reject.length }) : "" });
     });
   }
 
@@ -80,36 +81,36 @@
   function declineMistake(key: string) {
     void run(async () => {
       await services.review.declineMistake(key);
-      return "Not now. It comes back only if the mistake happens twice more within 14 days.";
+      return tr("Not now. It comes back only if the mistake happens twice more within 14 days.");
     });
   }
 
   function rejectBlocks(file: string, hashes: string[]) {
     void run(async () => {
       await services.review.reject(file, hashes);
-      return `${hashes.length} block${hashes.length === 1 ? "" : "s"} rejected (they come back if their text changes).`;
+      return tr("{n} block rejected (they come back if their text changes).|{n} blocks rejected (they come back if their text changes).", { n: hashes.length });
     });
   }
 </script>
 
 <div class="review" data-screen="review">
-  <PageHeader title="Review" />
+  <PageHeader title={tr("Review")} />
 
   {#if vm}
     <p class="summary">
-      {#if vm.notes.length}{vm.notes.length} note{vm.notes.length === 1 ? "" : "s"} · {statCount(vm.notes)} proposed stats{:else if !vm.mistakes.length}Inbox empty{/if}{#if vm.mistakes.length}{vm.notes.length ? " · " : ""}{vm.mistakes.length} repeated mistake{vm.mistakes.length === 1 ? "" : "s"}{/if}
+      {#if vm.notes.length}{tr("{n} note · {2} proposed stats|{n} notes · {2} proposed stats", { n: vm.notes.length, "2": statCount(vm.notes) })}{:else if !vm.mistakes.length}{tr("Inbox empty")}{/if}{#if vm.mistakes.length}{tr("{0}{n} repeated mistake|{0}{n} repeated mistakes", { "0": vm.notes.length ? " · " : "", n: vm.mistakes.length })}{/if}
     </p>
     <div class="list">
       {#if vm.mistakes.length}
-        <section class="mistakes" aria-label="Your typical mistakes">
-          <h3>Your typical mistakes</h3>
+        <section class="mistakes" aria-label={tr("Your typical mistakes")}>
+          <h3>{tr("Your typical mistakes")}</h3>
           {#each vm.mistakes as m (m.key)}
             <div class="mistake">
               <p class="m-text">{m.text}</p>
-              <p class="m-meta">{m.subjectName} · {m.category}: {m.count}× in 14 days</p>
+              <p class="m-meta">{tr("{subjectName} · {category}: {n}× in 14 days", { subjectName: m.subjectName, category: m.category, n: m.count })}</p>
               <div class="m-actions">
-                <ActionButton variant="primary" disabled={!vm.canWrite || busy} title={reason} onclick={() => acceptMistake(m.key)}>Add as skill</ActionButton>
-                <ActionButton disabled={!vm.canWrite || busy} title={reason} onclick={() => declineMistake(m.key)}>Not now</ActionButton>
+                <ActionButton variant="primary" disabled={!vm.canWrite || busy} title={reason} onclick={() => acceptMistake(m.key)}>{tr("Add as skill")}</ActionButton>
+                <ActionButton disabled={!vm.canWrite || busy} title={reason} onclick={() => declineMistake(m.key)}>{tr("Not now")}</ActionButton>
               </div>
             </div>
           {/each}
@@ -120,17 +121,17 @@
 
     {#if note}
       {#key note.file}
-        <PagePanel title={note.title} meta="{note.subjectName}{note.areaName ? ` · ${note.areaName}` : ''}">
+        <PagePanel title={note.title} meta="{note.subjectName}{note.areaName ? tr(" · {areaName}", { areaName: note.areaName }) : ''}">
           <div class="toolbar">
             <p class="info">
               {#if !vm.canWrite}
                 <span class="locked">{vm.readOnlyReason}</span>
               {:else}
-                {note.blocks.length} block{note.blocks.length === 1 ? "" : "s"}{note.cardLinks ? ` · ${note.cardLinks} flashcard${note.cardLinks === 1 ? "" : "s"} linked` : ""}
+                {tr("{n} block{2}|{n} blocks{2}", { n: note.blocks.length, "2": note.cardLinks ? tr(" · {n} flashcard linked| · {n} flashcards linked", { n: note.cardLinks }) : "" })}
               {/if}
             </p>
-            <ActionButton variant="primary" disabled={!vm.canWrite || busy} title={reason} onclick={() => acceptBlocks(note.file, note.blocks.map((b) => b.hash))}>Accept all</ActionButton>
-            <ActionButton disabled={!vm.canWrite || busy} title={reason} onclick={() => rejectBlocks(note.file, note.blocks.map((b) => b.hash))}>Reject all</ActionButton>
+            <ActionButton variant="primary" disabled={!vm.canWrite || busy} title={reason} onclick={() => acceptBlocks(note.file, note.blocks.map((b) => b.hash))}>{tr("Accept all")}</ActionButton>
+            <ActionButton disabled={!vm.canWrite || busy} title={reason} onclick={() => rejectBlocks(note.file, note.blocks.map((b) => b.hash))}>{tr("Reject all")}</ActionButton>
           </div>
           {#if status}<p class="status" role="status">{status}</p>{/if}
           {#each note.blocks as block (`${note.file}:${block.hash}`)}
@@ -146,14 +147,14 @@
         </PagePanel>
       {/key}
     {:else}
-      <PagePanel title="Nothing to review">
+      <PagePanel title={tr("Nothing to review")}>
         <div class="empty">
           <Emoji name="inbox_tray_3d.png" size={96} />
-          <p>New proposals appear here after notes are extracted: edit a note, or run “Extract a subject” in Settings › Maintenance.</p>
+          <p>{tr("New proposals appear here after notes are extracted: edit a note, or run “Extract a subject” in Settings › Maintenance.")}</p>
           {#if status}<p class="status" role="status">{status}</p>{/if}
           <div class="empty-actions">
-            <ActionButton onclick={() => services.navigate("stats")}>Open Stats</ActionButton>
-            <ActionButton onclick={() => services.navigate("settings", { section: "maintenance" })}>Maintenance</ActionButton>
+            <ActionButton onclick={() => services.navigate("stats")}>{tr("Open Stats")}</ActionButton>
+            <ActionButton onclick={() => services.navigate("settings", { section: "maintenance" })}>{tr("Maintenance")}</ActionButton>
           </div>
         </div>
       </PagePanel>

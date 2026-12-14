@@ -1,5 +1,6 @@
 <!-- Top right of the task square: the flag button (plan §4.3), time left of the running task and the Skip button (plan §6.6). -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import type { FlagReason } from "../../core/session/runner";
   import { phoneLayout } from "../canvas-context";
   import FlagButton from "./FlagButton.svelte";
@@ -20,8 +21,8 @@
 <div class="controls" class:phone={phone.on}>
   <!-- Keyed: an open reason list closes when the task changes (time out). -->
   {#key taskKey}<FlagButton {onflag} {disabled} up={phone.on} />{/key}
-  <span class="time" class:warning>{paused ? "paused" : clock(secondsLeft)}</span>
-  <button type="button" class="skip" {disabled} onclick={onskip}>Skip ›</button>
+  <span class="time" class:warning>{paused ? tr("paused") : clock(secondsLeft)}</span>
+  <button type="button" class="skip" {disabled} onclick={onskip}>{tr("Skip ›")}</button>
 </div>
 
 <style>

@@ -3,6 +3,7 @@
   the square on the right, the Repeatly offer (today / tomorrow / no → stub until Phase 4) and the way back Home.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import ActionButton from "../shared/ActionButton.svelte";
   import LevelBar from "../shared/LevelBar.svelte";
   import type { RepeatlyChoice, ResultStatVM, ResultsVM } from "../vm/session";
@@ -22,12 +23,12 @@
   }
 
   const tiles = $derived([
-    { label: "Time", value: clock(t.ms / 1000) },
-    { label: "Accuracy", value: pct(t.accuracy) },
-    { label: "Answered", value: `${t.answered} / ${t.planned}` },
+    { label: tr("Time"), value: clock(t.ms / 1000) },
+    { label: tr("Accuracy"), value: pct(t.accuracy) },
+    { label: tr("Answered"), value: `${t.answered} / ${t.planned}` },
     t.flagged
-      ? { label: "Skipped · timed out · flagged", value: `${t.skipped} · ${t.timedOut} · ${t.flagged}` }
-      : { label: "Skipped · timed out", value: `${t.skipped} · ${t.timedOut}` },
+      ? { label: tr("Skipped · timed out · flagged"), value: `${t.skipped} · ${t.timedOut} · ${t.flagged}` }
+      : { label: tr("Skipped · timed out"), value: `${t.skipped} · ${t.timedOut}` },
   ]);
 
   /** "2 tasks were skipped or ran out of time and 1 calculation went wrong. Practise …" */
@@ -35,10 +36,14 @@
     const missed = tasks.filter((t) => t.reason !== "wrong").length;
     const wrong = tasks.length - missed;
     const parts: string[] = [];
-    if (missed) parts.push(`${missed} task${missed === 1 ? " was" : "s were"} skipped or ran out of time`);
-    if (wrong) parts.push(`${wrong} calculation${wrong === 1 ? "" : "s"} went wrong`);
-    const s = parts.join(" and ");
-    return `${s[0]!.toUpperCase()}${s.slice(1)}. Practise ${tasks.length === 1 ? "it" : "them"} again${wrong ? " (calculations with other numbers)" : ""} with a short explanation first?`;
+    if (missed) parts.push(tr("{n} task was skipped or ran out of time|{n} tasks were skipped or ran out of time", { n: missed }));
+    if (wrong) parts.push(tr("{n} calculation went wrong|{n} calculations went wrong", { n: wrong }));
+    const s = parts.join(tr(" and "));
+    return tr("{reason}. Practise it again{extra} with a short explanation first?|{reason}. Practise them again{extra} with a short explanation first?", {
+      reason: `${s[0]!.toUpperCase()}${s.slice(1)}`,
+      extra: wrong ? tr(" (calculations with other numbers)") : "",
+      n: tasks.length,
+    });
   }
 </script>
 
@@ -67,43 +72,43 @@
   {/each}
 </div>
 {#if t.unreached}
-  <p class="note">{t.unreached} task{t.unreached === 1 ? "" : "s"} not reached (subject time used up) – not counted against you.</p>
+  <p class="note">{tr("{n} task not reached (subject time used up) – not counted against you.|{n} tasks not reached (subject time used up) – not counted against you.", { n: t.unreached })}</p>
 {/if}
 
 {#if results.repeatly}
   <section class="repeatly">
-    <h3>Repeatly?</h3>
+    <h3>{tr("Repeatly?")}</h3>
     <p>{repeatlyText(results.repeatly.tasks)}</p>
     {#if message}
       <p class="repeatly-note">{message}</p>
     {:else}
       <div class="buttons">
-        <ActionButton variant="primary" onclick={() => choose("today")}>Today</ActionButton>
-        <ActionButton onclick={() => choose("tomorrow")}>Tomorrow</ActionButton>
-        <ActionButton onclick={() => choose("no")}>No</ActionButton>
+        <ActionButton variant="primary" onclick={() => choose("today")}>{tr("Today")}</ActionButton>
+        <ActionButton onclick={() => choose("tomorrow")}>{tr("Tomorrow")}</ActionButton>
+        <ActionButton onclick={() => choose("no")}>{tr("No")}</ActionButton>
       </div>
     {/if}
   </section>
 {/if}
 
-<div class="home"><ActionButton variant="primary" onclick={onhome}>Back to Home</ActionButton></div>
+<div class="home"><ActionButton variant="primary" onclick={onhome}>{tr("Back to Home")}</ActionButton></div>
 
-<TaskPanel subjectName="What changed">
+<TaskPanel subjectName={tr("What changed")}>
   <div class="changes">
     {#if results.up.length}
-      <h4 class="up">Went up</h4>
+      <h4 class="up">{tr("Went up")}</h4>
       <ul>{#each results.up as s (s.id)}{@render row(s)}{/each}</ul>
     {/if}
     {#if results.down.length}
-      <h4 class="dn">Went down</h4>
+      <h4 class="dn">{tr("Went down")}</h4>
       <ul>{#each results.down as s (s.id)}{@render row(s)}{/each}</ul>
     {/if}
     {#if results.again.length}
-      <h4 class="again">Needs another look</h4>
+      <h4 class="again">{tr("Needs another look")}</h4>
       <ul>{#each results.again as s (s.id)}{@render row(s, false)}{/each}</ul>
     {/if}
-    {#if !results.up.length && !results.down.length && !results.again.length}<p class="empty">No stat changed visibly.</p>{/if}
-    {#if results.same}<p class="empty">{results.same} more practised without a visible change.</p>{/if}
+    {#if !results.up.length && !results.down.length && !results.again.length}<p class="empty">{tr("No stat changed visibly.")}</p>{/if}
+    {#if results.same}<p class="empty">{tr("{same} more practised without a visible change.", { same: results.same })}</p>{/if}
   </div>
 </TaskPanel>
 </div>

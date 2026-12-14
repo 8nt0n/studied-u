@@ -20,6 +20,7 @@ import { readAnalysis } from "../core/exams/apply";
 import { analysisVM, type ExamAnalyzer } from "./exam-analysis";
 import type { LoopContext } from "./loop";
 import type { UiServiceHost } from "./ui-services";
+import { tr } from "../core/i18n";
 
 export const RESOLVE_SCOPE_JOB = "resolve_scope";
 
@@ -95,10 +96,10 @@ export function createCalendarService(p: CalendarHost): CalendarService {
       date: e.date,
       weekday: weekdayName(e.date),
       dateLabel: dateLabel(e.date),
-      descriptionLabel: "User-Description",
+      descriptionLabel: tr("User-Description"),
       description: descriptionOf(e.body),
-      standingLabel: "Standing",
-      standingNote: "(aus Stats übernommen)",
+      standingLabel: tr("Standing"),
+      standingNote: tr("(taken from your stats)"),
       standing,
       grade: e.grade ?? null,
       attachments: embedsOf(e.body),
@@ -120,9 +121,9 @@ export function createCalendarService(p: CalendarHost): CalendarService {
       const records = await Promise.all(events.map((e) => (e.type === "exam" ? readAnalysis(p.data.storage, e.id) : Promise.resolve(null))));
       return {
         today: ctx.today,
-        title: "Calendar",
+        title: tr("Calendar"),
         months: keys.map((key) => monthVM(ctx.today, ctx.records, since, exams, { key, eventIds })),
-        legend: { lessLabel: "Less", moreLabel: "More", kinds: ["missed", "g1", "g2", "g3", "g4"] },
+        legend: { lessLabel: tr("Less"), moreLabel: tr("More"), kinds: ["missed", "g1", "g2", "g3", "g4"] },
         events: (() => {
           const packs = examPacks(ctx);
           return events.map((e, i) => eventVM(e, ctx, records[i] ?? null, packs.get(e.id)));
@@ -138,24 +139,24 @@ export function createCalendarService(p: CalendarHost): CalendarService {
       if (!r.ok) return r;
       // AI scope (plan §6.2): queued on the main device when a key exists; otherwise the scope is ticked by hand.
       if (r.event.type === "exam" && r.event.subject && p.settings.isMainDevice && hasAiKey(p))
-        await p.stats.queue.enqueue({ kind: RESOLVE_SCOPE_JOB, key: `${RESOLVE_SCOPE_JOB}:${r.event.id}`, label: `Exam scope: ${r.event.title}`, payload: { id: r.event.id } });
+        await p.stats.queue.enqueue({ kind: RESOLVE_SCOPE_JOB, key: `${RESOLVE_SCOPE_JOB}:${r.event.id}`, label: tr("Exam scope: {title}", { title: r.event.title }), payload: { id: r.event.id } });
       return { ok: true, id: r.event.id };
     },
     upload: (id, files) => p.events.addAttachments(id, files),
-    practisePack: async (folder) => (p.packs ? p.packs.practise(folder) : { message: "Quiz packs are not loaded." }),
+    practisePack: async (folder) => (p.packs ? p.packs.practise(folder) : { message: tr("Quiz packs are not loaded.") }),
     analyze: (id, onProgress) => p.exams.analyze(id, onProgress),
     async scopeEditor(id) {
       const event = await p.events.get(id);
-      if (!event) return { nodes: [], scope: [], note: "Event note not found." };
+      if (!event) return { nodes: [], scope: [], note: tr("Event note not found.") };
       const ctx = await p.loop.context();
       const nodes = optionsOf(subjectTree(p, ctx, event.subject));
       const pending = p.stats.queue.snapshot().jobs.some((j) => j.kind === RESOLVE_SCOPE_JOB && j.payload.id === id && (j.status === "queued" || j.status === "running"));
       const note = !nodes.length
         ? event.subject
-          ? "This subject has no stats yet: accept some in Review first."
-          : "No stats yet."
+          ? tr("This subject has no stats yet: accept some in Review first.")
+          : tr("No stats yet.")
         : pending
-          ? "The AI is still choosing the scope from your description; saving now keeps your choice."
+          ? tr("The AI is still choosing the scope from your description; saving now keeps your choice.")
           : null;
       return { nodes, scope: event.scope ?? [], note };
     },

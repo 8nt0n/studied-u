@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fixedClock } from "../../src/core/clock";
 import { JobQueue } from "../../src/core/jobs/queue";
 import type { AtomicStat } from "../../src/core/model/stat";
@@ -10,6 +10,11 @@ import { buildGeneratePrompt, gradeShort, mapGenerated, mapPodcastScript, runExp
 import { TaskBank } from "../../src/core/tasks/bank";
 import { PODCAST_JOB, TaskService } from "../../src/core/tasks/service";
 import { fakeRouter } from "../stats/helpers";
+import { setLang } from "../../src/core/i18n";
+
+// The recordings were made with the German prompts, which systemIn() leaves unchanged.
+beforeAll(() => setLang("de"));
+afterAll(() => setLang("en"));
 
 const stat = (id: string, text: string, extra: Partial<AtomicStat> = {}): AtomicStat => ({
   id,

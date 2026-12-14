@@ -5,6 +5,7 @@
   Offline / no key: the reference shows and you rate yourself; hints and wrong results cap the buttons.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onDestroy, tick } from "svelte";
   import { checkFinals } from "../../core/calc/finals";
   import { FINAL_WRONG_CAP, capButton, findExcerpt, hintCap, type CalcGrade } from "../../core/calc/grade";
@@ -93,10 +94,10 @@
   const segments = $derived(markedSegments(working, mark));
   const fieldClass = (i: number) => (grade ? (grade.finals[i]?.state ?? "") : "");
   const RATE = [
-    [1, "Again"],
-    [2, "Hard"],
-    [3, "Good"],
-    [4, "Easy"],
+    [1, tr("Again")],
+    [2, tr("Hard")],
+    [3, tr("Good")],
+    [4, tr("Easy")],
   ] as const;
 </script>
 
@@ -104,15 +105,15 @@
   <div class="question"><RichText text={p.question} /></div>
 
   {#if !grade}
-    <div class="keys" role="toolbar" aria-label="Math keys">
+    <div class="keys" role="toolbar" aria-label={tr("Math keys")}>
       {#each CALC_KEYS as key (key.label)}
-        <button type="button" class="key" title={key.title} disabled={locked} onpointerdown={(e) => press(key, e)}>{key.label}</button>
+        <button type="button" class="key" title={tr(key.title)} disabled={locked} onpointerdown={(e) => press(key, e)}>{key.label}</button>
       {/each}
     </div>
     <div class="work" class:phone={phone.on}>
       <textarea
         class="working"
-        placeholder="Your working, one step per line …"
+        placeholder={tr("Your working, one step per line …")}
         spellcheck="false"
         autocomplete="off"
         disabled={locked}
@@ -120,8 +121,8 @@
         bind:value={working}
         onfocus={remember}
       ></textarea>
-      <div class="preview" aria-label="Preview">
-        {#each previewLines as line, i (i)}<p><RichText text={line} /></p>{:else}<p class="empty">Preview</p>{/each}
+      <div class="preview" aria-label={tr("Preview")}>
+        {#each previewLines as line, i (i)}<p><RichText text={line} /></p>{:else}<p class="empty">{tr("Preview")}</p>{/each}
       </div>
     </div>
   {:else}
@@ -134,7 +135,7 @@
         {#each capNotes(grade.caps, hints) as note (note)}<p class="note">{note}</p>{/each}
       </div>
     {/if}
-    <pre class="mine">{#each segments as s, i (i)}{#if s.mark}<mark>{s.text}</mark>{:else}{s.text}{/if}{/each}{#if !working.trim()}(no working){/if}</pre>
+    <pre class="mine">{#each segments as s, i (i)}{#if s.mark}<mark>{s.text}</mark>{:else}{s.text}{/if}{/each}{#if !working.trim()}{tr("(no working)")}{/if}</pre>
   {/if}
 
   <div class="finals">
@@ -146,7 +147,7 @@
           inputmode="text"
           autocomplete="off"
           spellcheck="false"
-          placeholder="Result"
+          placeholder={tr("Result")}
           data-index={i}
           disabled={locked}
           bind:value={fields[i]}
@@ -168,22 +169,22 @@
     <div class="actions">
       {#if p.hints?.length}
         <button type="button" class="hint-btn" disabled={locked || hints >= p.hints.length} onclick={() => hints++}>
-          Hint {Math.min(hints + 1, p.hints.length)}/{p.hints.length} · −25 %
+          {tr("Hint {0}/{n} · −25 %", { "0": Math.min(hints + 1, p.hints.length), n: p.hints.length })}
         </button>
       {/if}
-      <SubmitButton disabled={checking || (!working.trim() && !typed().some((x) => x.trim()))} onclick={check}>{checking ? "Checking …" : "Check"}</SubmitButton>
+      <SubmitButton disabled={checking || (!working.trim() && !typed().some((x) => x.trim()))} onclick={check}>{checking ? tr("Checking …") : tr("Check")}</SubmitButton>
     </div>
   {:else if grade.ok}
     <div class="steps">
-      <span class="label">Steps</span>
+      <span class="label">{tr("Steps")}</span>
       {#each grade.steps as s, i (i)}<span class="chip {s.verdict}" title={STEP_TEXT[s.verdict]}>{i + 1} {STEP_MARK[s.verdict]}</span>{/each}
-      <button type="button" class="hint-btn" onclick={() => (showSolution = !showSolution)}>{showSolution ? "Hide solution" : "Show solution"}</button>
+      <button type="button" class="hint-btn" onclick={() => (showSolution = !showSolution)}>{showSolution ? tr("Hide solution") : tr("Show solution")}</button>
     </div>
   {/if}
 
   {#if grade && (showSolution || !grade.ok)}
     <div class="solution">
-      <p class="label">Solution</p>
+      <p class="label">{tr("Solution")}</p>
       <ol>
         {#each p.steps as s, i (i)}
           <li class={grade.ok ? (grade.steps[i]?.verdict ?? "") : ""}>
@@ -201,7 +202,7 @@
 
   {#if grade && !grade.ok}
     <div class="feedback">
-      <p class="label">How did you do?</p>
+      <p class="label">{tr("How did you do?")}</p>
       {#if maxButtonNote(hints, grade.finals.some((f) => f.state === "wrong"))}<p class="note">{maxButtonNote(hints, grade.finals.some((f) => f.state === "wrong"))}</p>{/if}
       <div class="rate">
         {#each RATE as [r, label] (r)}

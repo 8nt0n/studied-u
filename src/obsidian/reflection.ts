@@ -8,7 +8,7 @@ import type { JobHandler } from "../core/jobs/queue";
 import { SECRET_IDS } from "../core/secrets";
 import { WRAP_UP_ID_PREFIX, answersHash, applyFocusResult, fallbackFocusLabel, hasJournalText, jobFocusOnResave, journalPath, parseJournal, runWrapupFocus, serializeJournal, weekSummary, type JournalEntry, type WeekSummary } from "../core/reflection";
 import { joinPath } from "../core/storage/adapter";
-import { syncTrophies, lockedRules, parseTrophies, toastsFor, trophyIcon, TROPHIES_PATH, type TrophyFacts, type TrophyRecord } from "../core/trophies";
+import { syncTrophies, lockedRules, parseTrophies, toastsFor, trophyIcon, trophyName, TROPHIES_PATH, type TrophyFacts, type TrophyRecord } from "../core/trophies";
 import type { TrophyService, TrophyVM } from "../ui/vm/trophies";
 import type { WrapupService, WrapupVM } from "../ui/vm/wrapup";
 import { overviewOf, optionsOf } from "./calendar-service";
@@ -16,6 +16,7 @@ import type { EventNotes } from "./events";
 import { dateLabel } from "./home-vm";
 import type { LoopContext } from "./loop";
 import type { UiServiceHost } from "./ui-services";
+import { tr } from "../core/i18n";
 
 export const WRAPUP_FOCUS_JOB = "wrapup_focus";
 
@@ -46,11 +47,11 @@ function pickedLabel(nodes: readonly ScopeNode[], ids: readonly string[], fallba
 function tilesOf(w: WeekSummary): WrapupVM["tiles"] {
   const min = Math.round(w.ms / 60_000);
   return [
-    { label: "Time", value: min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min` },
-    { label: "Tasks", value: String(w.tasks) },
-    { label: "Accuracy", value: w.accuracy === null ? "–" : `${Math.round(w.accuracy * 100)} %`, ...(w.attempted ? { sub: `${w.correct} of ${w.attempted} right` } : {}) },
-    { label: "Streak", value: String(w.streak), sub: `best ${w.bestStreak}` },
-    { label: "Dailys", value: `${w.dailysDone} of 7` },
+    { label: tr("Time"), value: min >= 60 ? tr("{0} h {1} min", { "0": Math.floor(min / 60), "1": min % 60 }) : tr("{min} min", { min }) },
+    { label: tr("Tasks"), value: String(w.tasks) },
+    { label: tr("Accuracy"), value: w.accuracy === null ? "–" : `${Math.round(w.accuracy * 100)} %`, ...(w.attempted ? { sub: tr("{correct} of {attempted} right", { correct: w.correct, attempted: w.attempted }) } : {}) },
+    { label: tr("Streak"), value: String(w.streak), sub: tr("best {bestStreak}", { bestStreak: w.bestStreak }) },
+    { label: tr("Dailys"), value: tr("{dailysDone} of 7", { dailysDone: w.dailysDone }) },
   ];
 }
 
@@ -114,11 +115,11 @@ export function createWrapupService(p: ReflectionHost, afterSave: () => void): W
         await p.data.log.append({ ev: "session_end", session, completed: true, ms: 0 });
       }
       let focusMessage: string;
-      if (picked.length) focusMessage = `Next week's Dailys spend a quarter of their time on ${entry.focusLabel}.`;
-      else if (!entry.focusPending) focusMessage = "No focus: next week's Dailys stay as they are.";
-      else if (!hasAiKey(p)) focusMessage = "No AI key, so your journal stays in the note. Pick stats by hand to use it.";
-      else if (await queueFocus(p, day)) focusMessage = "Your journal is being turned into stats for next week's Dailys.";
-      else focusMessage = "Your main device turns the journal into stats.";
+      if (picked.length) focusMessage = tr("Next week's Dailys spend a quarter of their time on {focusLabel}.", { focusLabel: entry.focusLabel });
+      else if (!entry.focusPending) focusMessage = tr("No focus: next week's Dailys stay as they are.");
+      else if (!hasAiKey(p)) focusMessage = tr("No AI key, so your journal stays in the note. Pick stats by hand to use it.");
+      else if (await queueFocus(p, day)) focusMessage = tr("Your journal is being turned into stats for next week's Dailys.");
+      else focusMessage = tr("Your main device turns the journal into stats.");
       afterSave();
       void p.trophies.sync().catch((e: unknown) => console.warn("[studied-u] trophy check failed", e));
       return { notePath: joinPath(p.settings.dataFolder, path), focusMessage };
@@ -131,7 +132,7 @@ export function createWrapupService(p: ReflectionHost, afterSave: () => void): W
 /** Queues the job on the main device; false elsewhere. The handler checks the note, so a double run costs nothing. */
 async function queueFocus(p: UiServiceHost, day: string): Promise<boolean> {
   if (!p.settings.isMainDevice) return false;
-  await p.stats.queue.enqueue({ kind: WRAPUP_FOCUS_JOB, key: `${WRAPUP_FOCUS_JOB}:${isoWeek(day)}`, label: `Wrap-Up focus ${isoWeek(day)}`, payload: { day } });
+  await p.stats.queue.enqueue({ kind: WRAPUP_FOCUS_JOB, key: `${WRAPUP_FOCUS_JOB}:${isoWeek(day)}`, label: tr("Wrap-Up focus {0}", { "0": isoWeek(day) }), payload: { day } });
   return true;
 }
 
@@ -174,7 +175,7 @@ export function focusSweeper(p: UiServiceHost): (ctx: LoopContext) => Promise<vo
 
 const SEEN_KEY = "studied-u-trophies-seen";
 
-const toVm = (t: TrophyRecord): TrophyVM => ({ name: t.Name, description: t.Description, icon: trophyIcon(t.Name), dateLabel: dateLabel(t.Date) });
+const toVm = (t: TrophyRecord): TrophyVM => ({ name: trophyName(t.Name), description: t.Description, icon: trophyIcon(t.Name), dateLabel: dateLabel(t.Date) });
 
 /** Keeps trophies.json up to date and tells the toast about trophies this device hasn't shown yet. */
 export class Trophies implements TrophyService {
@@ -237,7 +238,7 @@ export class Trophies implements TrophyService {
     }
     return {
       earned: list.map(toVm).reverse(),
-      locked: lockedRules(list).map((r) => ({ name: r.name, description: r.howTo, icon: r.icon, dateLabel: null })),
+      locked: lockedRules(list).map((r) => ({ name: tr(r.name), description: r.howTo, icon: r.icon, dateLabel: null })),
     };
   }
 }

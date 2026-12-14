@@ -4,6 +4,7 @@
   Nothing is drawn until the first message. Route param chat=1 shows the demo conversation (preview).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { linkedPaths, parseChatText } from "../../core/chat/text";
   import { DEMO_CHAT } from "../fake/chat";
   import { getServices } from "../services";
@@ -36,17 +37,17 @@
   $effect(() => onbusy(progress !== null));
 
   const TOOL_LABELS: Record<string, string> = {
-    search_notes: "Searching your notes",
-    read_note: "Reading a note",
-    get_standing: "Checking your standing",
-    get_overview: "Checking your plan",
-    list_events: "Checking the calendar",
-    create_event: "Adding to the calendar",
-    update_event: "Updating the calendar",
-    create_focus: "Creating the Focus",
-    replan_testprep: "Replanning the Test-Prep",
+    search_notes: tr("Searching your notes"),
+    read_note: tr("Reading a note"),
+    get_standing: tr("Checking your standing"),
+    get_overview: tr("Checking your plan"),
+    list_events: tr("Checking the calendar"),
+    create_event: tr("Adding to the calendar"),
+    update_event: tr("Updating the calendar"),
+    create_focus: tr("Creating the Focus"),
+    replan_testprep: tr("Replanning the Test-Prep"),
   };
-  const progressLabel = $derived(progress?.phase === "tool" ? (TOOL_LABELS[progress.tool] ?? "Working") : "Thinking");
+  const progressLabel = $derived(progress?.phase === "tool" ? (TOOL_LABELS[progress.tool] ?? tr("Working")) : tr("Thinking"));
 
   function scrollDown(): void {
     queueMicrotask(() => requestAnimationFrame(() => log?.scrollTo({ top: log.scrollHeight })));
@@ -68,7 +69,7 @@
       if (r.navigate) services.navigate(r.navigate.route as Parameters<typeof services.navigate>[0], r.navigate.params ?? {});
     } catch (e) {
       console.error("[studied-u] chat turn failed", e);
-      notice = "Something went wrong. Your message was not answered.";
+      notice = tr("Something went wrong. Your message was not answered.");
       pending = null;
     }
     progress = null;
@@ -116,7 +117,7 @@
   }
 
   async function openSource(path: string): Promise<void> {
-    notice = (await chatService.openSource(path)) ? "" : `Note not found: ${path}`;
+    notice = (await chatService.openSource(path)) ? "" : tr("Note not found: {path}", { path });
   }
 
   async function answerDelete(entry: number, card: number, yes: boolean): Promise<void> {
@@ -130,26 +131,26 @@
     else if (c.kind === "view") services.navigate(c.route as Parameters<typeof services.navigate>[0], c.params ?? {});
   }
 
-  const VERBS = { created: "Created", updated: "Updated", opened: "Opened" } as const;
+  const VERBS = { created: tr("Created"), updated: tr("Updated"), opened: tr("Opened") } as const;
 
   function cardText(c: ChatCard): string {
     switch (c.kind) {
       case "event":
-        return `${VERBS[c.verb]} ${c.title} on ${c.label}`;
+        return tr("{0} {title} on {label}", { "0": VERBS[c.verb], title: c.title, label: c.label });
       case "focus":
-        return `Focus on ${c.title}: ${c.label}`;
+        return tr("Focus on {title}: {label}", { title: c.title, label: c.label });
       case "testprep":
-        return `${c.title}: ${c.label}`;
+        return tr("{title}: {label}", { title: c.title, label: c.label });
       case "view":
-        return `Opened ${c.title}`;
+        return tr("Opened {title}", { title: c.title });
       case "delete":
         return c.state === "pending"
-          ? `Delete ${c.title} on ${c.label}?`
+          ? tr("Delete {title} on {label}?", { title: c.title, label: c.label })
           : c.state === "deleted"
-            ? `Deleted ${c.title} (moved to the trash)`
+            ? tr("Deleted {title} (moved to the trash)", { title: c.title })
             : c.state === "kept"
-              ? `Kept ${c.title}`
-              : `Could not delete ${c.title}`;
+              ? tr("Kept {title}", { title: c.title })
+              : tr("Could not delete {title}", { title: c.title });
     }
   }
 
@@ -177,7 +178,7 @@
 {#if showing}
   <div class="chat">
     <div class="head">
-      <button class="new-chat" onclick={newChat}>+ New chat</button>
+      <button class="new-chat" onclick={newChat}>{tr("+ New chat")}</button>
       {#if notice}<span class="chat-notice">{notice}</span>{/if}
     </div>
     <div class="log" bind:this={log}>
@@ -207,10 +208,10 @@
               <div class="action" class:gone={card.kind === "delete" && card.state !== "pending"}>
                 <span class="what">{cardText(card)}</span>
                 {#if card.kind === "delete" && card.state === "pending"}
-                  <ActionButton variant="danger" onclick={() => answerDelete(i, c, true)}>Delete</ActionButton>
-                  <ActionButton variant="ghost" onclick={() => answerDelete(i, c, false)}>Keep</ActionButton>
+                  <ActionButton variant="danger" onclick={() => answerDelete(i, c, true)}>{tr("Delete")}</ActionButton>
+                  <ActionButton variant="ghost" onclick={() => answerDelete(i, c, false)}>{tr("Keep")}</ActionButton>
                 {:else if canOpen(card)}
-                  <ActionButton variant="ghost" onclick={() => open(card)}>{card.kind === "focus" ? "Start" : "Open"}</ActionButton>
+                  <ActionButton variant="ghost" onclick={() => open(card)}>{card.kind === "focus" ? tr("Start") : tr("Open")}</ActionButton>
                 {/if}
               </div>
             {/each}
@@ -222,15 +223,15 @@
               </div>
             {/if}
             {#if entry.unchecked}
-              <p class="unchecked">This answer touches a topic on your trigger word list, and Gemini could not take it over. It is DeepSeek's answer, so check it.</p>
+              <p class="unchecked">{tr("This answer touches a topic on your trigger word list, and Gemini could not take it over. It is DeepSeek's answer, so check it.")}</p>
             {/if}
             {#if entry.error && entry.error.kind !== "stopped"}
               <div class="action failed">
                 <span class="what">{entry.error.message}</span>
                 {#if needsSettings(entry.error)}
-                  <ActionButton variant="ghost" onclick={() => services.navigate("settings", { section: "ai" })}>Settings</ActionButton>
+                  <ActionButton variant="ghost" onclick={() => services.navigate("settings", { section: "ai" })}>{tr("Settings")}</ActionButton>
                 {:else}
-                  <ActionButton variant="ghost" onclick={() => onretry(lastUserText(i))}>Try again</ActionButton>
+                  <ActionButton variant="ghost" onclick={() => onretry(lastUserText(i))}>{tr("Try again")}</ActionButton>
                 {/if}
               </div>
             {/if}

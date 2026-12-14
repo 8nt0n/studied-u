@@ -3,6 +3,7 @@
   canvas px via the canvas scale). Graded with partial credit; afterwards each row shows its right position.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { untrack } from "svelte";
   import { getCanvasInfo } from "../canvas-context";
   import Card from "./Card.svelte";
@@ -66,11 +67,11 @@
       >
         <span class="handle" aria-hidden="true">⋮⋮</span>
         <span class="text"><RichText text={task.payload.steps[original]!} /></span>
-        {#if result && !result.items[k]}<span class="pos">should be #{original + 1}</span>{/if}
+        {#if result && !result.items[k]}<span class="pos">{tr("should be #{0}", { "0": original + 1 })}</span>{/if}
       </li>
     {/each}
   </ol>
-  {#if !result}<SubmitButton onclick={() => onanswer({ response: { type: "order", order: [...order] } })}>Check</SubmitButton>{/if}
+  {#if !result}<SubmitButton onclick={() => onanswer({ response: { type: "order", order: [...order] } })}>{tr("Check")}</SubmitButton>{/if}
 </Card>
 
 <style>

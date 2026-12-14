@@ -3,6 +3,7 @@
   readiness, and the scope editor ("Edit scope" swaps the Standing tree for the tick tree).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import Emoji from "../shared/Emoji.svelte";
   import type { CalendarEventVM, ScopeEditorVM } from "../vm/calendar";
   import type { IsoDate } from "../vm/common";
@@ -71,7 +72,7 @@
   {/if}
   {#if event.attachments.length}
     <div class="block">
-      <Section title="Attachments" gap={12}>
+      <Section title={tr("Attachments")} gap={12}>
         <ul class="files">
           {#each event.attachments as path (path)}
             <li><Emoji name="page_facing_up_3d.png" size={28} /><span>{fileName(path)}</span></li>
@@ -82,12 +83,12 @@
   {/if}
   {#if event.packs?.length && onpractisepack}
     <div class="block">
-      <Section title="Quiz packs" gap={12}>
+      <Section title={tr("Quiz packs")} gap={12}>
         <ul class="packs">
           {#each event.packs as pack (pack.folder)}
             <li data-pack={pack.folder}>
-              <span class="pack-title">{pack.title} <span class="pack-count">({pack.tasks} task{pack.tasks === 1 ? "" : "s"})</span></span>
-              <button class="practise" disabled={packBusy} onclick={() => practise(pack.folder)}>Practise pack</button>
+              <span class="pack-title">{pack.title} <span class="pack-count">{tr("({n} task)|({n} tasks)", { n: pack.tasks })}</span></span>
+              <button class="practise" disabled={packBusy} onclick={() => practise(pack.folder)}>{tr("Practise pack")}</button>
             </li>
           {/each}
         </ul>
@@ -101,13 +102,13 @@
   {#if event.kind === "exam" || event.standing.length}
     <div class="block standing">
       {#if oneditscope && !editor}
-        <button class="edit-scope" onclick={() => oneditscope?.(event.id)}>Edit scope</button>
+        <button class="edit-scope" onclick={() => oneditscope?.(event.id)}>{tr("Edit scope")}</button>
       {/if}
       <Section title={event.standingLabel} note={event.standingNote} gap={editor ? 16 : 29}>
         {#if event.readiness !== undefined && event.readiness !== null && !editor}
           <p class="readiness" data-readiness={event.readiness}>
-            Exam readiness <strong>{percent(event.readiness)}</strong>
-            <span>(expected recall on {event.dateLabel})</span>
+            {tr("Exam readiness")} <strong>{percent(event.readiness)}</strong>
+            <span>{tr("(expected recall on {dateLabel})", { dateLabel: event.dateLabel })}</span>
           </p>
         {/if}
         {#if editor}

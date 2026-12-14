@@ -3,12 +3,12 @@
 // data-folder change rebuilds plugin.data / plugin.stats.
 
 import { FIRST_RUN_STEPS, firstRunStep } from "../core/first-run";
-import type { App } from "obsidian";
+import { type App, getLanguage } from "obsidian";
 import { addDays } from "../core/clock";
 import { summarizeAiLog } from "../core/ai/summary";
 import type { DeviceSettings, SharedSettings } from "../core/model/settings";
 import { SECRET_IDS, type SecretStore } from "../core/secrets";
-import { patchShared, renameSubject, setFolderExcluded, setSubjectHidden, subjectsForSettings, utcMonth } from "../core/settings-ops";
+import { patchShared, renameSubject, setFolderExcluded, setSubjectHidden, setSubjectLanguage, subjectsForSettings, utcMonth } from "../core/settings-ops";
 import type { QueueSnapshot } from "../core/jobs/queue";
 import { fsrsMastery } from "../core/fsrs/model";
 import type { LogEventInput } from "../core/model/log";
@@ -42,6 +42,8 @@ import { countVaultAnchors, removeVaultAnchors, type AnchorCount } from "./maint
 import type { VaultScanner } from "./scanner";
 import { cleanHeading } from "../core/scan/blocks";
 import type { LoopContext, StudyLoop } from "./loop";
+import { getLang, type LangSetting, locale, resolveLang, tr } from "../core/i18n";
+import { setSubjectLangs } from "../core/i18n/ai";
 
 /** What the services need from the plugin (StudiedUPlugin satisfies it). */
 export interface UiServiceHost {
@@ -54,6 +56,8 @@ export interface UiServiceHost {
   loop: StudyLoop;
   ai: { router: AIRouter };
   saveSettings(): Promise<void>;
+  /** Uses the language setting now and reloads the open Studied.u views in it. */
+  applyLanguage(setting: LangSetting): void;
   /** Opens a note from the app in its own tab; Android back comes home (src/main.ts). */
   openNote(link: string): Promise<void>;
   /** Trophy rules → trophies.json + toast (src/obsidian/reflection.ts). */
@@ -62,8 +66,7 @@ export interface UiServiceHost {
   packs?: Pick<PackLibrary, "scan" | "sync" | "last" | "title" | "practise">;
 }
 
-const NOT_MAIN = "Only the main device writes IDs into your notes. Turn on “Main device” in Settings › Device & data.";
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const notMain = () => tr("Only the main device writes IDs into your notes. Turn on “Main device” in Settings › Device & data.");
 
 /** "27.11. 14:02" (local time). */
 function shortTime(iso: string): string {
@@ -84,10 +87,10 @@ async function packsVM(p: UiServiceHost): Promise<PacksVM> {
   return {
     main,
     status: !main
-      ? "Packs are imported on your main device. Here they are only checked."
+      ? tr("Packs are imported on your main device. Here they are only checked.")
       : last
-        ? `Imported automatically after a sync. Last import ${shortTime(last.at)}.`
-        : "Imported automatically after a sync. Not imported yet.",
+        ? tr("Imported automatically after a sync. Last import {0}.", { "0": shortTime(last.at) })
+        : tr("Imported automatically after a sync. Not imported yet."),
     packs: parsed.map(({ report: r }) => ({
       folder: r.folder,
       title: r.title,
@@ -138,7 +141,7 @@ export function createReviewService(p: UiServiceHost): ReviewService {
       const mistakes = await pendingMistakes(p);
       return {
         canWrite: p.settings.isMainDevice,
-        readOnlyReason: p.settings.isMainDevice ? null : NOT_MAIN,
+        readOnlyReason: p.settings.isMainDevice ? null : notMain(),
         notes: notes.map((n) => {
           const subject = index?.byId(n.subject);
           return {
@@ -163,15 +166,15 @@ export function createReviewService(p: UiServiceHost): ReviewService {
       for (const h of hashes) await p.stats.reject(file, h);
     },
     async acceptMistake(key) {
-      if (!p.settings.isMainDevice) throw new Error(NOT_MAIN);
+      if (!p.settings.isMainDevice) throw new Error(notMain());
       const m = (await pendingMistakes(p)).find((x) => x.key === key);
-      if (!m) return "Already handled.";
+      if (!m) return tr("Already handled.");
       const name = p.scanner.subjectIndex()?.byId(m.subject)?.name ?? m.subject;
       await p.stats.addSkills([{ subject: m.subject, subjectName: name, text: m.text }]);
-      return `Skill added to ${name}: “${m.text}”. Calculation tasks and their grading now watch for it.`;
+      return tr("Skill added to {name}: “{text}”. Calculation tasks and their grading now watch for it.", { name, text: m.text });
     },
     async declineMistake(key) {
-      if (!p.settings.isMainDevice) throw new Error(NOT_MAIN);
+      if (!p.settings.isMainDevice) throw new Error(notMain());
       await new MistakeStore(p.data.storage).decline(key, p.loop.now().toISOString());
     },
     subscribe: (fn) => onJobsSettled(p, fn),
@@ -192,7 +195,7 @@ export function createStatsService(p: UiServiceHost): StatsService {
       return {
         subjects: buildOverview({ subjects, stats: [...stats], assignments, mastery }),
         reviewCount: await pendingBlocks(p),
-        masterySource: "FSRS mastery from your answers on all devices, started from the imported Spaced Repetition history of linked flashcards. Never practised = 0 %.",
+        masterySource: tr("FSRS mastery from your answers on all devices, started from the imported Spaced Repetition history of linked flashcards. Never practised = 0 %."),
       };
     },
     openStat(stat) {
@@ -208,7 +211,7 @@ export function createStatsService(p: UiServiceHost): StatsService {
       for (const sub of buildOverview({ subjects, stats: [...ctx.stats], assignments: ctx.assignments ?? {}, mastery })) node ??= findNode(sub.areas, nodeId);
       const stat = ctx.stats.find((s) => s.id === nodeId);
       const statIds = node ? statsBelow(node).map((s) => s.id) : stat ? [stat.id] : [];
-      if (!statIds.length) return { message: "No stats to focus on here." };
+      if (!statIds.length) return { message: tr("No stats to focus on here.") };
       const label = node?.label ?? stat!.text.slice(0, 40);
       const when = opts.when ?? "now";
       const s = await p.loop.extras.createFocus({ statIds, label, when: when === "tomorrow" ? addDays(ctx.today, 1) : when, repeatDays: opts.repeatDays ?? 1 }, ctx);
@@ -217,8 +220,8 @@ export function createStatsService(p: UiServiceHost): StatsService {
       const first = s.scheduledFor ?? ctx.today;
       const message =
         first === ctx.today
-          ? `Focus on ${label} (${n} stat${n === 1 ? "" : "s"}) is in today’s TO-DO’s${days > 1 ? ` and the next ${days - 1} day${days === 2 ? "" : "s"}` : ""}.`
-          : `Focus on ${label} planned for ${first.split("-").reverse().join(".")}${days > 1 ? ` (${days} days)` : ""}.`;
+          ? tr("Focus on {label} ({n} stat) is in today’s TO-DO’s{3}.|Focus on {label} ({n} stats) is in today’s TO-DO’s{3}.", { label, n, "3": days > 1 ? tr(" and the next day| and the next {n} days", { n: days - 1 }) : "" })
+          : tr("Focus on {label} planned for {1}{2}.", { label, "1": first.split("-").reverse().join("."), "2": days > 1 ? tr(" ({days} days)", { days }) : "" });
       return first === ctx.today && when === "now" ? { message, sessionId: runId(s.id, ctx.today) } : { message };
     },
   };
@@ -252,6 +255,7 @@ export function createSettingsService(p: UiServiceHost): SettingsService {
       console.warn("[studied-u] reading the AI log failed", e);
     }
     return {
+      language: { setting: shared.language, current: getLang(), app: resolveLang("auto", getLanguage()) },
       keys: keysOf(p.data.secrets),
       device: { isMainDevice: p.settings.isMainDevice, devMode: p.settings.devMode, dataFolder: p.settings.dataFolder, deviceId: p.data.deviceId },
       subjects: subjectsForSettings(paths(), shared, p.settings.dataFolder),
@@ -264,7 +268,9 @@ export function createSettingsService(p: UiServiceHost): SettingsService {
   }
 
   async function editShared(fn: (s: SharedSettings) => SharedSettings, rescan = false): Promise<SettingsVM> {
-    await p.data.saveShared(fn(await p.data.loadShared()));
+    const next = fn(await p.data.loadShared());
+    await p.data.saveShared(next);
+    setSubjectLangs(next.subjects);
     if (rescan) rescanLater();
     return load();
   }
@@ -287,6 +293,12 @@ export function createSettingsService(p: UiServiceHost): SettingsService {
       return { vm: await load(), error: null };
     },
     renameSubject: (id, name) => editShared((s) => renameSubject(s, id, name)),
+    async setLanguage(setting) {
+      const vm = await editShared((s) => ({ ...s, language: setting }));
+      p.applyLanguage(setting);
+      return vm;
+    },
+    setSubjectLanguage: (id, language) => editShared((s) => setSubjectLanguage(s, id, language)),
     setSubjectHidden: (id, hidden) => editShared((s) => setSubjectHidden(s, id, hidden), true),
     setAreaExcluded: (folder, excluded) => editShared((s) => setFolderExcluded(s, folder, excluded), true),
     setDaily: (patch) => editShared((s) => patchShared(s, patch)),
@@ -300,12 +312,12 @@ export function createSettingsService(p: UiServiceHost): SettingsService {
     async rescan() {
       const s = await p.scanner.fullScan();
       if (p.settings.isMainDevice) await p.stats.reconcileAll();
-      return { ok: true, message: `Scanned ${plural(s.notes, "note")}, ${s.blocks} blocks (${s.anchored} with IDs), ${plural(s.cards, "card")} in ${s.ms} ms.` };
+      return { ok: true, message: tr("Scanned {0}, {blocks} blocks ({anchored} with IDs), {3} in {ms} ms.", { "0": tr("{n} note|{n} notes", { n: s.notes }), blocks: s.blocks, anchored: s.anchored, "3": tr("{n} card|{n} cards", { n: s.cards }), ms: s.ms }) };
     },
     async extractSubject(subjectId, areaId) {
-      if (!p.settings.isMainDevice) return { ok: false, message: "Only the main device extracts stats." };
+      if (!p.settings.isMainDevice) return { ok: false, message: tr("Only the main device extracts stats.") };
       const index = p.scanner.subjectIndex();
-      if (!index) return { ok: false, message: "The vault scan has not finished yet; try again in a moment." };
+      if (!index) return { ok: false, message: tr("The vault scan has not finished yet; try again in a moment.") };
       await p.stats.reconcileAll();
       let n = 0;
       for (const path of [...p.scanner.notes.keys()].sort()) {
@@ -318,25 +330,25 @@ export function createSettingsService(p: UiServiceHost): SettingsService {
       const wait = p.stats.queue.snapshot().waitingUntil;
       const subject = index.byId(subjectId);
       const name = subject?.areas.find((a) => a.id === areaId)?.name ?? subject?.name ?? subjectId;
-      if (!n) return { ok: true, message: `No new blocks in ${name}.` };
-      return { ok: true, message: `Queued ${plural(n, "note")} of ${name}${wait ? ` (waits for off-peak until ${new Date(wait).toLocaleTimeString()})` : ""}. Proposals land in the Review inbox.` };
+      if (!n) return { ok: true, message: tr("No new blocks in {name}.", { name }) };
+      return { ok: true, message: tr("Queued {0} of {name}{2}. Proposals land in the Review inbox.", { "0": tr("{n} note|{n} notes", { n: n }), name, "2": wait ? tr(" (waits for off-peak until {time})", { time: new Date(wait).toLocaleTimeString(locale()) }) : "" }) };
     },
     async regroup() {
-      if (!p.settings.isMainDevice) return { ok: false, message: "Only the main device regroups topics." };
+      if (!p.settings.isMainDevice) return { ok: false, message: tr("Only the main device regroups topics.") };
       const n = await p.stats.regroupAll();
-      return { ok: true, message: n ? `Queued ${plural(n, "Lernbereich")} for regrouping.` : "No Lernbereich has stats yet." };
+      return { ok: true, message: n ? tr("Queued {0} for regrouping.", { "0": tr("{n} Lernbereich|{n} Lernbereiche", { n: n }) }) : tr("No Lernbereich has stats yet.") };
     },
     async countIds() {
       lastCount = await countVaultAnchors(p.app);
       return { total: lastCount.total, notes: lastCount.files.length };
     },
     async removeIds() {
-      if (!p.settings.isMainDevice) return { ok: false, message: "Only the main device may remove IDs." };
+      if (!p.settings.isMainDevice) return { ok: false, message: tr("Only the main device may remove IDs.") };
       const count = lastCount ?? (await countVaultAnchors(p.app));
       lastCount = null;
       const n = await removeVaultAnchors(p.app, count.files.map((f) => f.file));
       rescanLater();
-      return { ok: true, message: `Removed ${plural(n, "ID")} from ${plural(count.files.length, "note")}. Stats keep their history and become orphaned.` };
+      return { ok: true, message: tr("Removed {0} from {1}. Stats keep their history and become orphaned.", { "0": tr("{n} ID|{n} IDs", { n: n }), "1": tr("{n} note|{n} notes", { n: count.files.length }) }) };
     },
     subscribeJobs: (fn) => p.stats.queue.subscribe((s) => fn(jobsOf(s))),
     packs: () => packsVM(p),
@@ -344,7 +356,7 @@ export function createSettingsService(p: UiServiceHost): SettingsService {
       if (p.settings.isMainDevice) await p.packs?.sync();
       return packsVM(p);
     },
-    practisePack: async (folder) => (p.packs ? p.packs.practise(folder) : { message: "Quiz packs are not loaded." }),
+    practisePack: async (folder) => (p.packs ? p.packs.practise(folder) : { message: tr("Quiz packs are not loaded.") }),
   };
 }
 

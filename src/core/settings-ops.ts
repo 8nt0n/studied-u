@@ -5,6 +5,7 @@
 
 import { normalizeSharedSettings, type SharedSettings } from "./model/settings";
 import { detectSubjects } from "./subjects";
+import type { Lang } from "./i18n";
 
 export interface SettingsArea {
   id: string;
@@ -22,6 +23,8 @@ export interface SettingsSubject {
   emoji?: string;
   folder: string;
   hidden: boolean;
+  /** The subject's own AI language, null = the app's. */
+  language: Lang | null;
   areas: SettingsArea[];
 }
 
@@ -41,6 +44,7 @@ export function subjectsForSettings(paths: readonly string[], s: SharedSettings,
       folderName: subj.folder.split("/").pop()!.replace(subj.emoji ?? "", "").trim(),
       folder: subj.folder,
       hidden: subj.hidden,
+      language: s.subjects[subj.id]?.language ?? null,
       areas: subj.areas.map((a) => ({ id: a.id, name: a.name, folder: a.folder, excluded: excluded.has(a.folder) })),
     };
     if (subj.emoji) out.emoji = subj.emoji;
@@ -71,6 +75,16 @@ export function setSubjectHidden(s: SharedSettings, id: string, hidden: boolean)
   const o = { ...subjects[id] };
   if (hidden) o.hidden = true;
   else delete o.hidden;
+  if (Object.keys(o).length) subjects[id] = o;
+  else delete subjects[id];
+  return { ...s, subjects };
+}
+
+export function setSubjectLanguage(s: SharedSettings, id: string, language: Lang | null): SharedSettings {
+  const subjects = { ...s.subjects };
+  const o = { ...subjects[id] };
+  if (language) o.language = language;
+  else delete o.language;
   if (Object.keys(o).length) subjects[id] = o;
   else delete subjects[id];
   return { ...s, subjects };

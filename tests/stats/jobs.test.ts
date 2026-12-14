@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { EXTRACT_SYSTEM } from "../../src/core/prompts/extract-stats";
 import { extractBlocks } from "../../src/core/scan/blocks";
 import { approximateSections } from "../../src/core/scan/markdown";
@@ -14,6 +14,11 @@ import {
   runVerify,
 } from "../../src/core/stats/jobs";
 import { fakeRouter } from "./helpers";
+import { setLang } from "../../src/core/i18n";
+
+// The recordings were made with the German prompts, which systemIn() leaves unchanged.
+beforeAll(() => setLang("de"));
+afterAll(() => setLang("en"));
 
 const text = [
   "# Auftrag 1",

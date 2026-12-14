@@ -10,6 +10,7 @@ import { VERIFY_SCHEMA, VERIFY_SYSTEM, type VerifyResponse } from "../prompts/ve
 import type { Block } from "../scan/blocks";
 import type { ProposedCardLink, ProposedStat } from "./inbox";
 import { cleanTopicPath } from "./topics";
+import { contentLang, systemIn } from "../i18n/ai";
 
 /** A job run failed (all providers); `result` has the attempts. */
 export class AiJobError extends Error {
@@ -267,7 +268,7 @@ export async function runExtraction(router: Pick<AIRouter, "generateJSON">, note
     run.prompts.push(p.prompt);
     const r = await router.generateJSON<ExtractResponse>(
       "extract_stats",
-      { system: EXTRACT_SYSTEM, prompt: p.prompt, schema: EXTRACT_SCHEMA, repair: withCardsList, ...(opts.thinking ? { thinking: true } : {}) },
+      { system: systemIn(EXTRACT_SYSTEM, contentLang(note.subject, p.prompt)), prompt: p.prompt, schema: EXTRACT_SCHEMA, repair: withCardsList, ...(opts.thinking ? { thinking: true } : {}) },
       opts.subjectId ? { subject: opts.subjectId } : {},
     );
     run.results.push(r);
@@ -426,7 +427,7 @@ async function consolidateRun(router: Pick<AIRouter, "generateJSON">, note: Extr
   if (proposals.length >= MIN_CONSOLIDATE_STATS && !run.results.some((r) => r.provider === "gemini")) {
     const r = await router.generateJSON<ConsolidateResponse>(
       "consolidate_stats",
-      { system: CONSOLIDATE_SYSTEM, prompt: buildConsolidatePrompt(note, proposals), schema: CONSOLIDATE_SCHEMA },
+      { system: systemIn(CONSOLIDATE_SYSTEM, contentLang(note.subject, buildConsolidatePrompt(note, proposals))), prompt: buildConsolidatePrompt(note, proposals), schema: CONSOLIDATE_SCHEMA },
       opts.subjectId ? { subject: opts.subjectId } : {},
     );
     run.consolidation = r;
@@ -469,7 +470,7 @@ export async function runVerify(
   subjectId?: string,
 ): Promise<{ decisions: VerifyDecision[]; add: ProposedStat[]; result: RoutedResult<VerifyResponse> }> {
   const { prompt, ids } = buildVerifyPrompt(block, stats);
-  const r = await router.generateJSON<VerifyResponse>("verify_stat", { system: VERIFY_SYSTEM, prompt, schema: VERIFY_SCHEMA }, subjectId ? { subject: subjectId } : {});
+  const r = await router.generateJSON<VerifyResponse>("verify_stat", { system: systemIn(VERIFY_SYSTEM, contentLang(subjectId, prompt)), prompt, schema: VERIFY_SCHEMA }, subjectId ? { subject: subjectId } : {});
   if (!r.ok) throw new AiJobError("verify_stat", r);
   const decisions: VerifyDecision[] = [];
   for (const d of r.value.stats) {
@@ -534,7 +535,7 @@ export async function runGrouping(router: Pick<AIRouter, "generateJSON">, g: Gro
   for (let i = 0; i < g.stats.length; i += GROUP_CHUNK) {
     const part = { ...g, preferred, stats: g.stats.slice(i, i + GROUP_CHUNK) };
     const { prompt, ids } = buildGroupPrompt(part);
-    const r = await router.generateJSON<GroupResponse>("group_topics", { system: GROUP_SYSTEM, prompt, schema: GROUP_SCHEMA }, subjectId ? { subject: subjectId } : {});
+    const r = await router.generateJSON<GroupResponse>("group_topics", { system: systemIn(GROUP_SYSTEM, contentLang(subjectId, prompt)), prompt, schema: GROUP_SCHEMA }, subjectId ? { subject: subjectId } : {});
     results.push(r);
     if (!r.ok) throw new AiJobError("group_topics", r);
     for (const s of r.value.stats) {

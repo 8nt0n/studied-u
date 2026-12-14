@@ -11,6 +11,7 @@ import { AiJobError } from "../stats/jobs";
 import { aiTaskId, type TaskSource } from "../tasks/ai";
 import { validatePayload } from "../tasks/validate";
 import { uncoveredFinals } from "./check";
+import { contentLang, systemIn } from "../i18n/ai";
 
 type Router = Pick<AIRouter, "generateJSON">;
 
@@ -223,7 +224,7 @@ export async function runGenerateCalc(router: Router, input: GenerateCalcInput, 
   const run: GenerateCalcRun = { tasks: [], rejected: [], skipped: [], missing: [], results: [] };
   const ask = async (part: GenerateCalcInput): Promise<MappedCalc> => {
     const { prompt, ids } = buildGenerateCalcPrompt(part);
-    const r = await router.generateJSON<GenerateCalcResponse>("generate_calc", { system: GENERATE_CALC_SYSTEM, prompt, schema: GENERATE_CALC_SCHEMA }, o.subjectId ? { subject: o.subjectId } : {});
+    const r = await router.generateJSON<GenerateCalcResponse>("generate_calc", { system: systemIn(GENERATE_CALC_SYSTEM, contentLang(part.subject, prompt)), prompt, schema: GENERATE_CALC_SCHEMA }, o.subjectId ? { subject: o.subjectId } : {});
     run.results.push(r);
     if (!r.ok) throw new AiJobError("generate_calc", r);
     const m = mapGeneratedCalc(r.value, ids, o.created, o.family);

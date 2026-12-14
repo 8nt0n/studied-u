@@ -4,6 +4,7 @@
   rest of the app needs the tablet (landscape), where the canvas says so.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { getServices } from "../services";
   import Emoji from "../shared/Emoji.svelte";
   import FeatherLogo from "../shared/FeatherLogo.svelte";
@@ -53,36 +54,36 @@
           <Emoji name={item.icon} size={48} />
           <span class="what">
             <span class="t">{item.title}</span>
-            <span class="m">{item.minutes} min · {item.weekday}</span>
+            <span class="m">{tr("{minutes} min · {weekday}", { minutes: item.minutes, weekday: item.weekday })}</span>
           </span>
           <!-- Only today's sessions open ("planned for …; it opens on that day"). -->
-          <span class="go">{item.done ? "✓ done" : d === 0 ? "Start ›" : ""}</span>
+          <span class="go">{item.done ? tr("✓ done") : d === 0 ? tr("Start ›") : ""}</span>
         </button>
       {:else}
-        <p class="empty">Nothing planned.</p>
+        <p class="empty">{tr("Nothing planned.")}</p>
       {/each}
     </section>
   {:else}
     <!-- The real sidebar always has Today and Tomorrow; none = the first load is still running (slow on a cold start). -->
-    <p class="empty">Loading today's sessions …</p>
+    <p class="empty">{tr("Loading today's sessions …")}</p>
   {/each}
 
   {#if upcoming.length}
     <section>
-      <h2>Upcoming</h2>
+      <h2>{tr("Upcoming")}</h2>
       {#each upcoming as u (u.id)}
         <div class="exam">
           <span class="days">{u.daysLeft}</span>
           <span class="what">
             <span class="t">{u.title}</span>
-            <span class="m">{u.weekday}, {u.dateLabel}{u.pack ? " · quiz pack" : ""}</span>
+            <span class="m">{u.weekday}, {u.dateLabel}{u.pack ? tr(" · quiz pack") : ""}</span>
           </span>
         </div>
       {/each}
     </section>
   {/if}
 
-  <p class="hint">Calendar, stats and settings are made for the tablet (landscape).</p>
+  <p class="hint">{tr("Calendar, stats and settings are made for the tablet (landscape).")}</p>
 </div>
 
 <style>

@@ -1,5 +1,6 @@
 <!-- One stat in the Stats panel: tier, text, mastery. Tap opens the note at its block. -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import LevelBar from "../shared/LevelBar.svelte";
   import type { OverviewStat } from "../vm/stats";
   import { percent } from "./model";
@@ -7,10 +8,10 @@
   let { stat, onopen }: { stat: OverviewStat; onopen: () => void } = $props();
 </script>
 
-<button class="stat-item" data-stat={stat.id} onclick={onopen} title="Open in the note">
-  <span class="tier" class:core={stat.tier === "core"}>{stat.tier === "core" ? "Core" : "Detail"}</span>
-  <span class="text">{stat.text}{#if stat.status === "check"}<span class="check"> · source changed</span>{/if}</span>
-  <span class="state" class:due={stat.due}>{stat.isNew ? "new" : stat.due ? "due" : percent(stat.mastery)}</span>
+<button class="stat-item" data-stat={stat.id} onclick={onopen} title={tr("Open in the note")}>
+  <span class="tier" class:core={stat.tier === "core"}>{stat.tier === "core" ? tr("Core") : tr("Detail")}</span>
+  <span class="text">{stat.text}{#if stat.status === "check"}<span class="check"> {tr("· source changed")}</span>{/if}</span>
+  <span class="state" class:due={stat.due}>{stat.isNew ? tr("new") : stat.due ? tr("due") : percent(stat.mastery)}</span>
   <LevelBar value={stat.mastery} />
 </button>
 
@@ -32,7 +33,9 @@
 
   .tier {
     flex: none;
-    width: 74px;
+    min-width: 74px;
+    padding: 0 8px;
+    white-space: nowrap;
     height: 28px;
     border: 1px solid var(--su-muted);
     border-radius: 14px;
@@ -62,7 +65,8 @@
 
   .state {
     flex: none;
-    width: 60px;
+    min-width: 60px;
+    white-space: nowrap;
     font-size: 17px;
     color: var(--su-muted);
     text-align: right;

@@ -4,6 +4,7 @@
   Pointer events + pointer capture, so it works with touch on the tablet and with the mouse on the PC.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { cubicOut } from "svelte/easing";
   import { phoneLayout } from "../canvas-context";
   import { getCanvasInfo } from "../canvas-context";
@@ -114,7 +115,7 @@
   class:dragging
   role="button"
   tabindex="0"
-  aria-label="Time's almost up, {secondsLeft} seconds left. Tap to add 30 seconds, swipe to hide."
+  aria-label={tr("Time's almost up, {secondsLeft} seconds left. Tap to add 30 seconds, swipe to hide.", { secondsLeft })}
   style:transform="translate({offset.x}px, {offset.y}px)"
   style:opacity={offset.opacity}
   {onpointerdown}
@@ -130,8 +131,8 @@
   <div class="count">
     <span class="number">{secondsLeft}</span><span class="unit">'s</span>
   </div>
-  <p class="title">Time’s almost up</p>
-  <p class="text">Click here to Top up an extra</p>
+  <p class="title">{tr("Time’s almost up")}</p>
+  <p class="text">{tr("Click here to Top up an extra")}</p>
   <span class="pill">+30s</span>
   <div class="clock"><Emoji name="alarm_clock_3d.png" size={136} /></div>
 </div>

@@ -14,6 +14,7 @@ import type { ExamAnalysisVM } from "../ui/vm/calendar";
 import type { EventNotes } from "./events";
 import { dateLabel } from "./home-vm";
 import type { UiServiceHost } from "./ui-services";
+import { tr } from "../core/i18n";
 
 export interface ExamHost extends UiServiceHost {
   events: EventNotes;
@@ -122,8 +123,8 @@ export class ExamAnalyzer {
   /** Why Analyze can't run on this device; null = it can. */
   blockedReason(): string | null {
     const { p } = this;
-    if (!p.data.secrets.get(SECRET_IDS.deepseek) && !p.data.secrets.get(SECRET_IDS.gemini)) return "Analyzing an exam needs an AI key: add one in Settings › AI.";
-    if (!p.settings.isMainDevice) return "Exam analysis runs on your main device: open this exam there, or turn on “Main device” in Settings › Device & data.";
+    if (!p.data.secrets.get(SECRET_IDS.deepseek) && !p.data.secrets.get(SECRET_IDS.gemini)) return tr("Analyzing an exam needs an AI key: add one in Settings › AI.");
+    if (!p.settings.isMainDevice) return tr("Exam analysis runs on your main device: open this exam there, or turn on “Main device” in Settings › Device & data.");
     return null;
   }
 
@@ -143,13 +144,13 @@ export class ExamAnalyzer {
     const blocked = this.blockedReason();
     if (blocked) return { ok: false, message: blocked };
     const event = await p.events.get(id);
-    if (!event) return { ok: false, message: "Event note not found." };
-    if (!event.subject) return { ok: false, message: "Give the exam a subject first: its stats and teacher profile depend on it." };
-    if (!this.files(event).length) return { ok: false, message: "Upload the graded exam first (PDF or photos)." };
-    onProgress("Queued…");
+    if (!event) return { ok: false, message: tr("Event note not found.") };
+    if (!event.subject) return { ok: false, message: tr("Give the exam a subject first: its stats and teacher profile depend on it.") };
+    if (!this.files(event).length) return { ok: false, message: tr("Upload the graded exam first (PDF or photos).") };
+    onProgress(tr("Queued…"));
     this.progress.set(id, onProgress);
     try {
-      const job = await p.stats.queue.enqueue({ kind: EXAM_ANALYSIS_JOB, key: jobKey(id), label: `Exam analysis: ${event.title}`, payload: { id } });
+      const job = await p.stats.queue.enqueue({ kind: EXAM_ANALYSIS_JOB, key: jobKey(id), label: tr("Exam analysis: {title}", { title: event.title }), payload: { id } });
       const error = await new Promise<string | null>((resolve) => {
         const off = p.stats.queue.subscribe((s) => {
           const j = s.jobs.find((x) => x.id === job.id);
@@ -158,8 +159,8 @@ export class ExamAnalyzer {
           resolve(j?.status === "failed" ? (j.error ?? "unknown error") : null);
         });
       });
-      if (error) return { ok: false, message: `The analysis failed: ${error.replace(/^\[studied-u\] /, "")}` };
-      return { ok: true, message: "Analysis done." };
+      if (error) return { ok: false, message: tr("The analysis failed: {0}", { "0": error.replace(/^\[studied-u\] /, "") }) };
+      return { ok: true, message: tr("Analysis done.") };
     } catch (e) {
       return { ok: false, message: e instanceof Error ? e.message : String(e) };
     } finally {
@@ -186,15 +187,15 @@ export class ExamAnalyzer {
       const upload = files.map((f) => `${f.path}:${f.stat.mtime}`).join("|");
       let done = this.pending.get(id);
       if (done?.files !== upload) {
-        const { images, total } = await renderExamPages(p.app, files, (n) => say(`Preparing page ${n}…`));
-        say(`Reading ${images.length} page${images.length === 1 ? "" : "s"} with the AI…`);
+        const { images, total } = await renderExamPages(p.app, files, (n) => say(tr("Preparing page {n}…", { n })));
+        say(tr("Reading {n} page with the AI…|Reading {n} pages with the AI…", { n: images.length }));
         const run = await runExamAnalysis(p.ai.router, { examId: id, title: event.title, date: event.date, subjectId: subject, subjectName, stats, images });
         this.last = { images: images.map((i) => ({ name: i.name, kb: Math.round((i.data.length * 0.75) / 1024) })), total, calls: run.calls, costUsd: run.costUsd };
         done = { run, pages: images.length, total, files: upload };
         this.pending.set(id, done);
       }
       const { run, pages, total } = done;
-      say("Saving the results…");
+      say(tr("Saving the results…"));
       const limit = pageLimitWarning(total);
       await applyExamAnalysis(
         {

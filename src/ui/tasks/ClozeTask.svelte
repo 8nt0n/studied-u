@@ -1,5 +1,6 @@
 <!-- cloze: text with gaps to type into; after checking, wrong gaps show the answer (plan §4.1). -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import Card from "./Card.svelte";
   import { splitCloze } from "./model";
   import RichText from "./RichText.svelte";
@@ -24,7 +25,7 @@
 </script>
 
 <Card>
-  <p class="hint">Fill in the gaps.</p>
+  <p class="hint">{tr("Fill in the gaps.")}</p>
   <p class="text">
     {#each parts as part, i (i)}
       {#if part.kind === "text"}<RichText text={part.text} />{:else}
@@ -39,11 +40,11 @@
           disabled={!!result}
           bind:value={gaps[part.gap]}
           onkeydown={(e) => onkeydown(e, part.gap)}
-        />{#if result && !ok}<span class="answer"><RichText text={task.payload.gaps[part.gap]?.answer ?? ""} />{#if result.near?.[part.gap]}<em> (almost)</em>{/if}</span>{/if}
+        />{#if result && !ok}<span class="answer"><RichText text={task.payload.gaps[part.gap]?.answer ?? ""} />{#if result.near?.[part.gap]}<em> {tr("(almost)")}</em>{/if}</span>{/if}
       {/if}
     {/each}
   </p>
-  {#if !result}<SubmitButton onclick={send}>Check</SubmitButton>{/if}
+  {#if !result}<SubmitButton onclick={send}>{tr("Check")}</SubmitButton>{/if}
 </Card>
 
 <style>

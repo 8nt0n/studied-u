@@ -2,6 +2,7 @@
 // playback is src/ui/music/engine.ts.
 
 import type { NoiseKind } from "../audio/noise";
+import { tr, trk } from "../i18n";
 
 export interface LibraryTrack {
   title: string;
@@ -19,9 +20,9 @@ export interface LibraryCategory {
 
 export const NOISE_CATEGORY = "noise";
 export const NOISE_TRACKS: readonly { title: string; kind: NoiseKind }[] = [
-  { title: "White Noise", kind: "white" },
-  { title: "Pink Noise", kind: "pink" },
-  { title: "Brown Noise", kind: "brown" },
+  { title: trk("White Noise"), kind: "white" },
+  { title: trk("Pink Noise"), kind: "pink" },
+  { title: trk("Brown Noise"), kind: "brown" },
 ];
 
 const AUDIO = /\.(mp3|m4a|ogg|opus|wav|flac)$/i;
@@ -42,7 +43,7 @@ export function buildLibrary(folders: ReadonlyMap<string, readonly string[]>): L
       .map((f) => ({ title: stem(f).split("/").pop()!, category: id, coverPath: covers.get(stem(f)) ?? null, generated: false }));
     if (tracks.length) out.push({ id, label: label(id), tracks });
   }
-  out.push({ id: NOISE_CATEGORY, label: "Noise", tracks: NOISE_TRACKS.map((n) => ({ title: n.title, category: NOISE_CATEGORY, coverPath: null, generated: true })) });
+  out.push({ id: NOISE_CATEGORY, label: tr("Noise"), tracks: NOISE_TRACKS.map((n) => ({ title: n.title, category: NOISE_CATEGORY, coverPath: null, generated: true })) });
   return out;
 }
 

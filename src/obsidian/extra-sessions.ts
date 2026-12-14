@@ -31,6 +31,7 @@ import { eventSlug, parseTestPrepId, planTestPrep, type TestPrepPlan } from "../
 import { flaggedTasks } from "../core/tasks/bank";
 import { emptyPrepSessions } from "../core/trophies";
 import type { LoopContext, LoopHost } from "./loop";
+import { tr } from "../core/i18n";
 
 export interface ExtraRun {
   kind: SessionKind;
@@ -160,7 +161,7 @@ export class ExtraSessions {
 
   /** Results screen: "Repeatly today / tomorrow / no". Writes sessions/<id>.json; queues AI lessons and calc variants with a key. */
   async offerRepeatly(offer: RepeatlyOffer, choice: "today" | "tomorrow" | "no", ctx: LoopContext): Promise<string> {
-    if (choice === "no") return "No Repeatly. The skipped stats come back in your Dailys.";
+    if (choice === "no") return tr("No Repeatly. The skipped stats come back in your Dailys.");
     const day = choice === "today" ? ctx.today : addDays(ctx.today, 1);
     const tasks = this.allTasks(ctx);
     const flagged = flaggedTasks(ctx.events);
@@ -175,7 +176,7 @@ export class ExtraSessions {
       }
     }
     const n = s.statIds.length;
-    return `Repeatly added to ${choice === "today" ? "today’s" : "tomorrow’s"} TO-DO’s (${n} stat${n === 1 ? "" : "s"}).`;
+    return tr("Repeatly added to {0} TO-DO’s ({n} stat).|Repeatly added to {0} TO-DO’s ({n} stats).", { "0": choice === "today" ? tr("today’s") : tr("tomorrow’s"), n });
   }
 
   /** "Practise pack" (plan §15.4): a Focus session file for today with only that pack's tasks. Returns it. */

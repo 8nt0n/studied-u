@@ -1,5 +1,6 @@
 <!-- explain: a mini lesson, not graded (plan §4.1). "Got it" moves on. -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import Card from "./Card.svelte";
   import Markdown from "./Markdown.svelte";
   import SubmitButton from "./SubmitButton.svelte";
@@ -9,10 +10,10 @@
 </script>
 
 <Card>
-  <p class="kicker">Mini lesson</p>
+  <p class="kicker">{tr("Mini lesson")}</p>
   <h3 class="title">{task.payload.title}</h3>
   <div class="body"><Markdown markdown={task.payload.markdown} /></div>
-  <SubmitButton disabled={!!result} onclick={() => onanswer({ response: { type: "explain" } })}>Got it</SubmitButton>
+  <SubmitButton disabled={!!result} onclick={() => onanswer({ response: { type: "explain" } })}>{tr("Got it")}</SubmitButton>
 </Card>
 
 <style>

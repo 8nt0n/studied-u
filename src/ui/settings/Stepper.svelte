@@ -1,14 +1,15 @@
 <!-- Number with − / + buttons (big touch targets instead of a tiny number input). -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   let { value, min, max, step = 1, unit = "", onchange }: { value: number; min: number; max: number; step?: number; unit?: string; onchange: (v: number) => void } = $props();
 
   const set = (v: number) => onchange(Math.min(max, Math.max(min, v)));
 </script>
 
 <div class="stepper">
-  <button class="step" aria-label="Less" disabled={value <= min} onclick={() => set(value - step)}>−</button>
+  <button class="step" aria-label={tr("Less")} disabled={value <= min} onclick={() => set(value - step)}>−</button>
   <span class="value">{value}{unit ? ` ${unit}` : ""}</span>
-  <button class="step" aria-label="More" disabled={value >= max} onclick={() => set(value + step)}>+</button>
+  <button class="step" aria-label={tr("More")} disabled={value >= max} onclick={() => set(value + step)}>+</button>
 </div>
 
 <style>

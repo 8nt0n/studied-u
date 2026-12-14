@@ -5,6 +5,7 @@
   Tapping a square opens it, tapping it again (or the empty page, or Escape) closes the panel.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onMount, tick } from "svelte";
   import AddEventForm from "../calendar/AddEventForm.svelte";
   import BrandLogo from "../calendar/BrandLogo.svelte";
@@ -62,7 +63,7 @@
     return services.onDataChanged?.(() => void reload());
   });
 
-  const empty: CalendarVM = { today: "", title: "Calendar", months: [], legend: { lessLabel: "Less", moreLabel: "More", kinds: ["missed", "g1", "g2", "g3", "g4"] }, events: [] };
+  const empty: CalendarVM = { today: "", title: tr("Calendar"), months: [], legend: { lessLabel: tr("Less"), moreLabel: tr("More"), kinds: ["missed", "g1", "g2", "g3", "g4"] }, events: [] };
   const view = $derived(vm ?? empty);
   const selection = $derived(resolveSelection(view, params));
   const selectedDate = $derived(selection.square?.date ?? null);
@@ -125,7 +126,7 @@
   }
 
   async function analyze(id: string, onProgress: (text: string) => void) {
-    const r = await (svc.analyze?.(id, onProgress) ?? { ok: false, message: "Exam analysis is not available here." });
+    const r = await (svc.analyze?.(id, onProgress) ?? { ok: false, message: tr("Exam analysis is not available here.") });
     await reload();
     return r;
   }
@@ -155,14 +156,14 @@
 
 <div class="calendar" data-screen="calendar" data-selection={adding ? "new" : selection.mode} data-loaded={vm ? "1" : "0"}>
   {#if selection.mode !== "none" || adding}
-    <button class="backdrop" tabindex="-1" aria-label="Close details" onclick={close}></button>
+    <button class="backdrop" tabindex="-1" aria-label={tr("Close details")} onclick={close}></button>
   {/if}
 
   <div class="logo"><BrandLogo /></div>
   <h1 class="page-title"><ShadowText>{view.title}</ShadowText></h1>
   <TopBar />
 
-  <button class="add" onclick={() => go({ new: "1", ...(selection.square ? { day: selection.square.date } : {}) })}>+ Event</button>
+  <button class="add" onclick={() => go({ new: "1", ...(selection.square ? { day: selection.square.date } : {}) })}>{tr("+ Event")}</button>
 
   <div class="months" bind:this={monthsEl}>
     {#each view.months as month (month.key)}
@@ -170,15 +171,15 @@
     {/each}
   </div>
   <div class="legend"><Legend legend={view.legend} /></div>
-  {#if loadError}<p class="error">Calendar could not be loaded: {loadError}</p>{/if}
+  {#if loadError}<p class="error">{tr("Calendar could not be loaded: {loadError}", { loadError })}</p>{/if}
 
   {#if adding}
-    <DetailPanel title="New event" dateText="Saved as a note in Events/">
+    <DetailPanel title={tr("New event")} dateText={tr("Saved as a note in Events/")}>
       <AddEventForm date={params.day ?? view.today} subjects={view.subjects ?? []} onsave={addEvent} oncancel={close} />
     </DetailPanel>
   {:else if selection.mode === "event"}
     {#if selection.siblings.length > 1}
-      <button class="back" onclick={backToSelector}>‹ All {selection.siblings.length} events on this day</button>
+      <button class="back" onclick={backToSelector}>{tr("‹ All {n} events on this day", { n: selection.siblings.length })}</button>
     {/if}
     {#key selection.event.id}
       <DetailPanel
@@ -202,7 +203,7 @@
   {:else if selection.mode === "selector"}
     <EventSelector square={selection.square} events={selection.events} today={view.today} onpick={pickEvent} />
   {:else if selection.mode === "day"}
-    <DetailPanel title="No events" dateText="{weekdayOf(selection.square.date)} · {germanDate(selection.square.date)}">
+    <DetailPanel title={tr("No events")} dateText="{weekdayOf(selection.square.date)} · {germanDate(selection.square.date)}">
       <DaySummary square={selection.square} today={view.today} />
     </DetailPanel>
   {/if}

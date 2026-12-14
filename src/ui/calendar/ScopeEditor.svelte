@@ -3,6 +3,7 @@
   stat below it. Saved as stat ids in the event note (CalendarService.setScope).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { untrack } from "svelte";
   import ActionButton from "../shared/ActionButton.svelte";
   import type { ScopeEditorVM, ScopeOptionVM } from "../vm/calendar";
@@ -12,8 +13,8 @@
     editor,
     onsave,
     oncancel,
-    saveLabel = "Save scope",
-    countLabel = "stats in scope",
+    saveLabel = tr("Save scope"),
+    countLabel = tr("stats in scope"),
   }: { editor: ScopeEditorVM; onsave: (statIds: string[]) => void | Promise<void>; oncancel: () => void; saveLabel?: string; countLabel?: string } = $props();
 
   let scope: string[] = $state(untrack(() => [...editor.scope]));
@@ -45,7 +46,7 @@
     <li class="row" class:leaf={!!node.statId} data-scope-node={node.id}>
       <div class="line" style:padding-left="{depth * 28}px">
         {#if node.children.length}
-          <button class="exp" aria-label={open.includes(node.id) ? "Collapse" : "Expand"} aria-expanded={open.includes(node.id)} onclick={() => expand(node)}>
+          <button class="exp" aria-label={open.includes(node.id) ? tr("Collapse") : tr("Expand")} aria-expanded={open.includes(node.id)} onclick={() => expand(node)}>
             <svg width="16" height="17" viewBox="0 0 16 17" aria-hidden="true">
               {#if open.includes(node.id)}<path d="M0 4 L16 4 L8 16 Z" />{:else}<path d="M4 0.5 L16 8.5 L4 16.5 Z" />{/if}
             </svg>
@@ -69,7 +70,7 @@
 <div class="editor">
   <div class="bar">
     <span class="sum">{scope.length} {countLabel}</span>
-    <ActionButton size="sm" onclick={oncancel}>Cancel</ActionButton>
+    <ActionButton size="sm" onclick={oncancel}>{tr("Cancel")}</ActionButton>
     <ActionButton size="sm" variant="primary" disabled={saving} onclick={save}>{saveLabel}</ActionButton>
   </div>
   {#if editor.note}<p class="note">{editor.note}</p>{/if}

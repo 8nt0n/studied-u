@@ -1,5 +1,6 @@
 <!-- Several events on one day: this small selector comes first; picking one opens the panel (plan §7.2). -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import type { CalendarEventVM } from "../vm/calendar";
   import type { DaySquareVM, IsoDate } from "../vm/common";
   import { KIND_COLOR } from "./colors";
@@ -14,8 +15,8 @@
     $props();
 </script>
 
-<nav class="selector" aria-label="Events on {germanDate(square.date)}">
-  <h2 class="title">{events.length} events</h2>
+<nav class="selector" aria-label={tr("Events on {0}", { "0": germanDate(square.date) })}>
+  <h2 class="title">{tr("{n} events", { n: events.length })}</h2>
   <p class="date">{weekdayOf(square.date)} · {germanDate(square.date)}</p>
   <div class="rule"></div>
   <ul class="list">

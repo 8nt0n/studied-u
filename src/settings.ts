@@ -2,6 +2,7 @@ import { type App, PluginSettingTab, Setting } from "obsidian";
 import { DEFAULT_DEVICE_SETTINGS, type DeviceSettings } from "./core/model/settings";
 import { validateDataFolder } from "./core/storage/adapter";
 import type StudiedUPlugin from "./main";
+import { tr } from "./core/i18n";
 
 /** Per-device plugin settings (data.json in .obsidian/plugins/studied-u, never synced). See core/model/settings.ts. */
 export type StudiedUSettings = DeviceSettings;
@@ -20,8 +21,8 @@ export class StudiedUSettingTab extends PluginSettingTab {
     containerEl.empty();
 
     new Setting(containerEl)
-      .setName("Open on startup")
-      .setDesc("Open Studied.u in a tab when Obsidian starts.")
+      .setName(tr("Open on startup"))
+      .setDesc(tr("Open Studied.u in a tab when Obsidian starts."))
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.openOnStartup).onChange(async (value) => {
           this.plugin.settings.openOnStartup = value;
@@ -30,8 +31,8 @@ export class StudiedUSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Icon folder")
-      .setDesc("Vault folder with the Fluent Emoji 3D PNGs (e.g. fire_3d.png). Reopen the view after changing it.")
+      .setName(tr("Icon folder"))
+      .setDesc(tr("Vault folder with the Fluent Emoji 3D PNGs (e.g. fire_3d.png). Reopen the view after changing it."))
       .addText((text) =>
         text
           .setPlaceholder(DEFAULT_SETTINGS.iconFolder)
@@ -43,8 +44,8 @@ export class StudiedUSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName("Main device")
-      .setDesc("Only the main device writes Studied.u IDs into your notes and the stats/topic files. Turn this on on one device only (usually the laptop).")
+      .setName(tr("Main device"))
+      .setDesc(tr("Only the main device writes Studied.u IDs into your notes and the stats/topic files. Turn this on on one device only (usually the laptop)."))
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.isMainDevice).onChange(async (value) => {
           this.plugin.settings.isMainDevice = value;
@@ -53,15 +54,15 @@ export class StudiedUSettingTab extends PluginSettingTab {
       );
 
     const folderSetting = new Setting(containerEl)
-      .setName("Data folder")
-      .setDesc('Synced vault folder for Studied.u data. Must not start with "." or "_" (Remotely Save skips those).');
+      .setName(tr("Data folder"))
+      .setDesc(tr("Synced vault folder for Studied.u data. Must not start with \".\" or \"_\" (Remotely Save skips those)."));
     folderSetting.addText((text) =>
       text
         .setPlaceholder(DEFAULT_SETTINGS.dataFolder)
         .setValue(this.plugin.settings.dataFolder)
         .onChange(async (value) => {
           const v = validateDataFolder(value || DEFAULT_SETTINGS.dataFolder);
-          folderSetting.setDesc(v.ok ? 'Synced vault folder for Studied.u data. Must not start with "." or "_".' : v.error);
+          folderSetting.setDesc(v.ok ? tr("Synced vault folder for Studied.u data. Must not start with \".\" or \"_\".") : v.error);
           if (!v.ok) return;
           this.plugin.settings.dataFolder = v.path;
           await this.plugin.saveSettings();
@@ -69,8 +70,8 @@ export class StudiedUSettingTab extends PluginSettingTab {
     );
 
     new Setting(containerEl)
-      .setName("Developer mode")
-      .setDesc('Adds the "Dev: …" spike commands. Reload the plugin after changing it.')
+      .setName(tr("Developer mode"))
+      .setDesc(tr("Adds the \"Dev: …\" spike commands. Reload the plugin after changing it."))
       .addToggle((toggle) =>
         toggle.setValue(this.plugin.settings.devMode).onChange(async (value) => {
           this.plugin.settings.devMode = value;

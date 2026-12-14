@@ -1,4 +1,4 @@
-import { addIcon, Notice, Plugin, type TAbstractFile, type WorkspaceLeaf } from "obsidian";
+import { addIcon, getLanguage, Notice, Plugin, type TAbstractFile, type WorkspaceLeaf } from "obsidian";
 import "./obsidian/chrome.css";
 import { FEATHER_ICON, ICON_ID } from "./icons";
 import { validateDataFolder } from "./core/storage/adapter";
@@ -38,6 +38,8 @@ import { DEFAULT_SETTINGS, StudiedUSettingTab, type StudiedUSettings } from "./s
 import { isRoute, ROUTES, type RouteParams } from "./ui/router.svelte";
 import { registerDevSpikes } from "./spikes";
 import { StudiedUView, VIEW_TYPE } from "./view";
+import { type LangSetting, locale, resolveLang, setLang, tr } from "./core/i18n";
+import { setSubjectLangs } from "./core/i18n/ai";
 
 /** Body class while Studied.u is the front leaf of the main area (drives src/obsidian/chrome.css). */
 const ACTIVE_CLASS = "su-active";
@@ -88,6 +90,7 @@ export default class StudiedUPlugin extends Plugin {
   override async onload(): Promise<void> {
     await this.loadSettings();
     this.data = createDataLayer(this.app, this.settings, this.clock);
+    await this.loadLanguage();
     this.events = new EventNotes(this.app, () => this.settings.dataFolder);
     this.trophies = new Trophies(this);
     this.exams = new ExamAnalyzer(this);
@@ -113,8 +116,8 @@ export default class StudiedUPlugin extends Plugin {
 
     addIcon(ICON_ID, FEATHER_ICON);
     this.registerView(VIEW_TYPE, (leaf) => new StudiedUView(leaf, this));
-    this.addRibbonIcon(ICON_ID, "Open Studied.u", () => void this.activateView());
-    this.addCommand({ id: "open", name: "Open", callback: () => void this.activateView() });
+    this.addRibbonIcon(ICON_ID, tr("Open Studied.u"), () => void this.activateView());
+    this.addCommand({ id: "open", name: tr("Open"), callback: () => void this.activateView() });
     this.addSettingTab(new StudiedUSettingTab(this.app, this));
     this.scanner = new VaultScanner(this.app, {
       dataFolder: () => this.settings.dataFolder,
@@ -164,10 +167,10 @@ export default class StudiedUPlugin extends Plugin {
     });
     this.addCommand({
       id: "scan-notes",
-      name: "Scan notes (full scan)",
+      name: tr("Scan notes (full scan)"),
       callback: async () => {
         const s = await this.scanner.fullScan();
-        new Notice(`Studied.u: ${s.notes} notes, ${s.blocks} blocks (${s.anchored} anchored), ${s.cards} cards in ${s.ms} ms`);
+        new Notice(tr("Studied.u: {notes} notes, {blocks} blocks ({anchored} anchored), {cards} cards in {ms} ms", { notes: s.notes, blocks: s.blocks, anchored: s.anchored, cards: s.cards, ms: s.ms }));
       },
     });
     // Hides " ^su-xxxxxx" anchor IDs in the editor unless the cursor is on that line (plan §3.1, spike 2).
@@ -210,7 +213,7 @@ export default class StudiedUPlugin extends Plugin {
         const statsError = this.stats.loadError;
         if (statsError) {
           console.error("[studied-u] stats unreadable", statsError);
-          new Notice(`Studied.u: your stats could not be read, so stat checks and AI jobs are paused.\n${statsError.message}`, 0);
+          new Notice(tr("Studied.u: your stats could not be read, so stat checks and AI jobs are paused.\n{message}", { message: statsError.message }), 0);
         }
         await this.scanner.fullScan();
         this.scanDone();
@@ -237,6 +240,29 @@ export default class StudiedUPlugin extends Plugin {
     document.body.classList.remove(ACTIVE_CLASS);
   }
 
+  /** The language setting from settings.json ("auto" = Obsidian's language). */
+  async loadLanguage(): Promise<void> {
+    let setting: string | undefined;
+    try {
+      const shared = await this.data.loadShared();
+      setting = shared.language;
+      setSubjectLangs(shared.subjects);
+    } catch (e) {
+      console.warn("[studied-u] language setting unreadable", e);
+    }
+    setLang(resolveLang(setting, getLanguage()));
+  }
+
+  applyLanguage(setting: LangSetting): void {
+    setLang(resolveLang(setting, getLanguage()));
+    // After the settings page has its answer, the open views mount again in the new language.
+    window.setTimeout(() => {
+      for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) {
+        if (leaf.view instanceof StudiedUView) void leaf.view.remount();
+      }
+    }, 0);
+  }
+
   private makeStatsPipeline(): StatsPipeline & { tasks: TaskService } {
     return createStatsPipeline({
       data: this.data,
@@ -259,12 +285,12 @@ export default class StudiedUPlugin extends Plugin {
   private registerStatsCommands(): void {
     const mainOnly = (): boolean => {
       if (this.settings.isMainDevice) return true;
-      new Notice("Studied.u: only the main device extracts stats (plugin settings → Main device).");
+      new Notice(tr("Studied.u: only the main device extracts stats (plugin settings → Main device)."));
       return false;
     };
     this.addCommand({
       id: "extract-current-note",
-      name: "Extract stats from the current note",
+      name: tr("Extract stats from the current note"),
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (!file || file.extension !== "md") return false;
@@ -272,41 +298,46 @@ export default class StudiedUPlugin extends Plugin {
           void (async () => {
             await this.scanner.scanFile(file);
             const n = (await this.stats.candidates(file.path)).length;
-            if (!n) return void new Notice("Studied.u: no new blocks in this note.");
+            if (!n) return void new Notice(tr("Studied.u: no new blocks in this note."));
             await this.stats.queueExtract(file.path, false);
-            new Notice(`Studied.u: extracting ${n} blocks of ${file.basename} in the background.`);
+            new Notice(tr("Studied.u: extracting {n} blocks of {basename} in the background.", { n, basename: file.basename }));
           })();
         return true;
       },
     });
     this.addCommand({
       id: "extract-all",
-      name: "Extract stats from all notes (background)",
+      name: tr("Extract stats from all notes (background)"),
       callback: async () => {
         if (!mainOnly()) return;
         const n = await this.stats.extractAll();
         const wait = this.stats.queue.snapshot().waitingUntil;
-        new Notice(`Studied.u: ${n} notes queued for extraction${wait ? ` (waits for off-peak until ${new Date(wait).toLocaleTimeString()})` : ""}.`);
+        new Notice(tr("Studied.u: {n} notes queued for extraction{1}.", { n, "1": wait ? tr(" (waits for off-peak until {time})", { time: new Date(wait).toLocaleTimeString(locale()) }) : "" }));
       },
     });
     this.addCommand({
       id: "regroup-topics",
-      name: "Regroup topics",
+      name: tr("Regroup topics"),
       callback: async () => {
         if (!mainOnly()) return;
         const n = await this.stats.regroupAll();
-        new Notice(`Studied.u: ${n} Lernbereiche queued for regrouping.`);
+        new Notice(tr("Studied.u: {n} Lernbereiche queued for regrouping.", { n }));
       },
     });
     this.addCommand({
       id: "job-status",
-      name: "Show background job status",
+      name: tr("Show background job status"),
       callback: () => {
         const s = this.stats.queue.snapshot();
         const failed = s.jobs.filter((j) => j.status === "failed").map((j) => `${j.label}: ${j.error ?? ""}`);
         new Notice(
-          `Studied.u jobs: ${s.running ? `running "${s.running.label}", ` : ""}${s.queued} queued, ${s.failed} failed, ${s.done} done` +
-            (s.waitingUntil ? `; waiting until ${new Date(s.waitingUntil).toLocaleString()}` : "") +
+          tr("Studied.u jobs: {running}{queued} queued, {failed} failed, {done} done", {
+            running: s.running ? tr("running “{label}”, ", { label: s.running.label }) : "",
+            queued: s.queued,
+            failed: s.failed,
+            done: s.done,
+          }) +
+            (s.waitingUntil ? tr("; waiting until {time}", { time: new Date(s.waitingUntil).toLocaleString(locale()) }) : "") +
             (failed.length ? `\n${failed.slice(0, 3).join("\n")}` : ""),
           10_000,
         );
@@ -314,7 +345,7 @@ export default class StudiedUPlugin extends Plugin {
     });
     this.addCommand({
       id: "remove-all-ids",
-      name: "Remove all stat IDs (^su-…) from the vault",
+      name: tr("Remove all stat IDs (^su-…) from the vault"),
       callback: () => void removeAllAnchorsCommand(this.app, this.settings.isMainDevice),
     });
     if (this.settings.devMode)

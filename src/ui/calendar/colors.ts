@@ -1,5 +1,6 @@
 // Square color per DayKind (tokens from tokens.css). Used by squares, legend, selector markers.
 import type { DayKind } from "../vm/common";
+import { trk } from "../../core/i18n";
 
 export const KIND_COLOR: Record<DayKind, string> = {
   missed: "var(--su-missed)",
@@ -14,13 +15,13 @@ export const KIND_COLOR: Record<DayKind, string> = {
 };
 
 export const KIND_LABEL: Record<DayKind, string> = {
-  missed: "missed",
-  g1: "a little done",
-  g2: "half done",
-  g3: "mostly done",
-  g4: "all done plus extra",
-  "grade-open": "test, grade missing",
-  today: "today",
-  exam: "exam",
-  future: "upcoming",
+  missed: trk("missed"),
+  g1: trk("a little done"),
+  g2: trk("half done"),
+  g3: trk("mostly done"),
+  g4: trk("all done plus extra"),
+  "grade-open": trk("test, grade missing"),
+  today: trk("today"),
+  exam: trk("exam"),
+  future: trk("upcoming"),
 };

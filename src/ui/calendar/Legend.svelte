@@ -1,12 +1,13 @@
 <!-- "Less [missed g1 g2 g3 g4] More" under the months. -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import type { CalendarVM } from "../vm/calendar";
   import { KIND_COLOR } from "./colors";
 
   let { legend }: { legend: CalendarVM["legend"] } = $props();
 </script>
 
-<div class="legend" aria-label="Color legend">
+<div class="legend" aria-label={tr("Color legend")}>
   <span class="less">{legend.lessLabel}</span>
   <span class="swatches">
     {#each legend.kinds as kind (kind)}

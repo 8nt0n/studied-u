@@ -13,6 +13,7 @@ import { hashText } from "../scan/hash";
 import { AiJobError } from "../stats/jobs";
 import { cleanText } from "./markup";
 import { validatePayload } from "./validate";
+import { answerLang, contentLang, systemIn } from "../i18n/ai";
 
 type Router = Pick<AIRouter, "generateJSON">;
 
@@ -164,7 +165,7 @@ export async function runGenerateTasks(router: Router, input: GenerateInput, o: 
   for (let i = 0; i < input.stats.length; i += GENERATE_BATCH) {
     const part = { ...input, stats: input.stats.slice(i, i + GENERATE_BATCH) };
     const { prompt, ids } = buildGeneratePrompt(part);
-    const r = await router.generateJSON<GenerateResponse>("generate_tasks", { system: GENERATE_SYSTEM, prompt, schema: GENERATE_SCHEMA }, o.subjectId ? { subject: o.subjectId } : {});
+    const r = await router.generateJSON<GenerateResponse>("generate_tasks", { system: systemIn(GENERATE_SYSTEM, contentLang(o.subjectId, prompt)), prompt, schema: GENERATE_SCHEMA }, o.subjectId ? { subject: o.subjectId } : {});
     run.results.push(r);
     if (!r.ok) throw new AiJobError("generate_tasks", r);
     const m = mapGenerated(r.value, ids, o.created);
@@ -237,7 +238,7 @@ export async function gradeShort(router: Router, p: TaskPayloads["short"], answe
   if (!answer.trim()) return { ok: true, score: 0, feedback: "Keine Antwort.", points: p.rubric.map((rubric) => ({ rubric, verdict: "missing" })) };
   let r: RoutedResult<GradeShortResponse>;
   try {
-    r = await router.generateJSON<GradeShortResponse>("grade_answer", { system: GRADE_SHORT_SYSTEM, prompt: buildGradeShortPrompt(p, answer), schema: GRADE_SHORT_SCHEMA }, subjectId ? { subject: subjectId } : {});
+    r = await router.generateJSON<GradeShortResponse>("grade_answer", { system: systemIn(GRADE_SHORT_SYSTEM, answerLang(subjectId)), prompt: buildGradeShortPrompt(p, answer), schema: GRADE_SHORT_SCHEMA }, subjectId ? { subject: subjectId } : {});
   } catch (e) {
     return fallback(String(e));
   }
@@ -265,7 +266,7 @@ export async function runExplain(
   source: TaskSource | null,
   o: { subject: string; subjectId?: string; created?: string },
 ): Promise<{ task: Task & { type: "explain" }; result: RoutedResult<ExplainResponse> }> {
-  const r = await router.generateJSON<ExplainResponse>("explain", { system: EXPLAIN_SYSTEM, prompt: buildExplainPrompt(stat, source, o.subject), schema: EXPLAIN_SCHEMA }, o.subjectId ? { subject: o.subjectId } : {});
+  const r = await router.generateJSON<ExplainResponse>("explain", { system: systemIn(EXPLAIN_SYSTEM, answerLang(o.subjectId)), prompt: buildExplainPrompt(stat, source, o.subject), schema: EXPLAIN_SCHEMA }, o.subjectId ? { subject: o.subjectId } : {});
   if (!r.ok) throw new AiJobError("explain", r);
   const payload = { title: r.value.title.trim(), markdown: r.value.markdown.trim() };
   const words = payload.markdown.split(/\s+/).length;
@@ -298,7 +299,7 @@ export function mapPodcastScript(r: PodcastResponse): PodcastScript {
 
 /** Throws AiJobError. The speech is a separate step (core/podcast/build.ts). */
 export async function runPodcastScript(router: Router, stat: Pick<AtomicStat, "text" | "kind">, source: TaskSource | null, o: { subject: string; subjectId?: string }): Promise<PodcastScript> {
-  const r = await router.generateJSON<PodcastResponse>("podcast_script", { system: PODCAST_SYSTEM, prompt: buildExplainPrompt(stat, source, o.subject), schema: PODCAST_SCHEMA }, o.subjectId ? { subject: o.subjectId } : {});
+  const r = await router.generateJSON<PodcastResponse>("podcast_script", { system: systemIn(PODCAST_SYSTEM, answerLang(o.subjectId)), prompt: buildExplainPrompt(stat, source, o.subject), schema: PODCAST_SCHEMA }, o.subjectId ? { subject: o.subjectId } : {});
   if (!r.ok) throw new AiJobError("podcast_script", r);
   return mapPodcastScript(r.value);
 }

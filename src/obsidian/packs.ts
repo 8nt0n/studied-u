@@ -13,6 +13,7 @@ import type { DataLayer } from "./data";
 import type { EventNotes } from "./events";
 import type { StudyLoop } from "./loop";
 import type { VaultScanner } from "./scanner";
+import { tr } from "../core/i18n";
 
 export interface PackHost {
   app: App;
@@ -115,7 +116,7 @@ export class PackLibrary {
       const ctx = await this.p.loop.context();
       const s = await this.p.loop.extras.createPackFocus(folder, title, ctx);
       this.p.loop.changes.trigger();
-      return { sessionId: runId(s.id, ctx.today), message: `${title} is in today’s TO-DO’s.` };
+      return { sessionId: runId(s.id, ctx.today), message: tr("{title} is in today’s TO-DO’s.", { title }) };
     } catch (e) {
       return { message: e instanceof Error ? e.message : String(e) };
     }

@@ -1,5 +1,6 @@
 <!-- One day of the calendar grid: 40x40 square colored by its DayKind, white inner ring when selected. -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import type { DaySquareVM } from "../vm/common";
   import { KIND_COLOR, KIND_LABEL } from "./colors";
   import { germanDate, weekdayOf } from "./model";
@@ -13,8 +14,8 @@
     $props();
 
   const label = $derived(
-    `${weekdayOf(square.date)} ${germanDate(square.date)}, ${KIND_LABEL[square.kind]}` +
-      (eventCount ? `, ${eventCount} event${eventCount > 1 ? "s" : ""}` : ""),
+    `${weekdayOf(square.date)} ${germanDate(square.date)}, ${tr(KIND_LABEL[square.kind])}` +
+      (eventCount ? tr(", {n} event|, {n} events", { n: eventCount }) : ""),
   );
 </script>
 

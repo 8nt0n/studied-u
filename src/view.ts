@@ -21,6 +21,7 @@ export class StudiedUView extends ItemView {
   override navigation = false;
   readonly router = new Router();
   private ui: ReturnType<typeof mount> | null = null;
+  private services: AppServices | null = null;
 
   constructor(
     leaf: WorkspaceLeaf,
@@ -42,6 +43,7 @@ export class StudiedUView extends ItemView {
   }
 
   override async onOpen(): Promise<void> {
+    await this.plugin.loadLanguage();
     this.contentEl.empty();
     this.contentEl.addClass("su-view-content");
     const fake = createFakeServices({
@@ -92,7 +94,7 @@ export class StudiedUView extends ItemView {
       trophies: this.plugin.trophies,
       wrapup: createWrapupService(this.plugin, () => this.plugin.loop.changes.trigger()),
       getHome: () => structuredClone(lastHome),
-      loadHome: async () => (lastHome = await loadHome(this.plugin, fakeHome)),
+      loadHome: async () => (lastHome = await loadHome(this.plugin, fake.getHome())),
       onDataChanged: (fn) => {
         const off = this.plugin.loop.changes.subscribe(fn);
         // Back to this tab (from a note, or another Studied.u tab that finished a session).
@@ -116,6 +118,7 @@ export class StudiedUView extends ItemView {
       // Vault quiz files get a <base> so their images load inside the sandboxed srcdoc iframe (spike 5).
       session: createSessionService(this.plugin, { htmlSource }),
     };
+    this.services = services;
     this.ui = mount(App, { target: this.contentEl, props: { services, router: this.router } });
     // Obsidian mobile turns horizontal swipes into drawer gestures (left/right sidebar) and a pull-down into the
     // command palette, listening on the document. Touches inside the canvas are ours (sidebar slider, toast swipe),
@@ -123,6 +126,13 @@ export class StudiedUView extends ItemView {
     for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"] as const) {
       this.registerDomEvent(this.contentEl, type, (event) => event.stopPropagation());
     }
+  }
+
+  /** Mounts the UI again with the same services and route (after a language change). */
+  async remount(): Promise<void> {
+    if (!this.ui || !this.services) return;
+    await unmount(this.ui);
+    this.ui = mount(App, { target: this.contentEl, props: { services: this.services, router: this.router } });
   }
 
   override async onClose(): Promise<void> {

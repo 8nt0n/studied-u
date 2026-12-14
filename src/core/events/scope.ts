@@ -6,6 +6,7 @@ import type { AIRouter, RoutedResult } from "../ai/router";
 import { RESOLVE_SCOPE_SCHEMA, RESOLVE_SCOPE_SYSTEM, type ResolveScopeResponse } from "../prompts/resolve-scope";
 import { AiJobError } from "../stats/jobs";
 import type { OverviewNode, OverviewStat, OverviewSubject } from "../stats/overview";
+import { answerLang, systemIn } from "../i18n/ai";
 
 /** One row of the Standing tree / the scope editor. Leaves are stats (statId set). */
 export interface ScopeNode {
@@ -127,7 +128,7 @@ export async function runResolveScope(
   const { prompt, ids } = buildResolveScopePrompt(input);
   const r = await router.generateJSON<ResolveScopeResponse>(
     "resolve_scope",
-    { system: RESOLVE_SCOPE_SYSTEM, prompt, schema: RESOLVE_SCOPE_SCHEMA },
+    { system: systemIn(RESOLVE_SCOPE_SYSTEM, answerLang(input.subjectId)), prompt, schema: RESOLVE_SCOPE_SCHEMA },
     input.subjectId ? { subject: input.subjectId } : {},
   );
   if (!r.ok) throw new AiJobError("resolve_scope", r);

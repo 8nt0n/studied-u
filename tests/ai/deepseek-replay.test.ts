@@ -2,7 +2,7 @@
 // through the real router and job code: strict tool call, cost estimate incl. cache hits, the session jobs.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAiLayer } from "../../src/ai/create";
 import { parseModelJson } from "../../src/ai/providers/http";
 import { replayTransport } from "../../src/ai/replay";
@@ -15,6 +15,11 @@ import { DEFAULT_TRIGGER_WORDS, defaultSharedSettings } from "../../src/core/mod
 import { runExtraction, runGrouping, type ExtractNoteInput, type GroupInput } from "../../src/core/stats/jobs";
 import { runExplain, runGenerateTasks, type GenerateInput } from "../../src/core/tasks/ai";
 import { FileReplayStore } from "../../scripts/lib/replay-files";
+import { setLang } from "../../src/core/i18n";
+
+// The recordings were made with the German prompts, which systemIn() leaves unchanged.
+beforeAll(() => setLang("de"));
+afterAll(() => setLang("en"));
 
 const FIXTURES = join(__dirname, "../fixtures/ai");
 const json = <T>(p: string) => JSON.parse(readFileSync(join(FIXTURES, p), "utf8")) as T;

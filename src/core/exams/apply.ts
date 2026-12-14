@@ -15,6 +15,7 @@ import { readJson, writeJson, type JsonSpec } from "../storage/json";
 import { flaggedTasks } from "../tasks/bank";
 import { examTaskId, lostPoints, mapExamTasks, mapQuestions, normLabel, statScores, type ExamQuestion, type ExamRun } from "./analysis";
 import { saveProfileExam } from "./profile";
+import { tr } from "../i18n";
 
 /** "The app thought you knew it": mastery on the exam day at or above this. */
 export const CALIBRATION_MASTERY = 0.5;
@@ -158,7 +159,7 @@ export async function applyExamAnalysis(d: ApplyDeps, input: ApplyInput): Promis
     await writeJson(d.storage, analysisPath(event.id), kept, SPEC);
     return kept;
   }
-  if (unreadable) warnings.push("The scan could not be read reliably, so no results or tasks were saved. Try sharper photos.");
+  if (unreadable) warnings.push(tr("The scan could not be read reliably, so no results or tasks were saved. Try sharper photos."));
 
   // Skills first: their temp ids are used by questions and tasks. The model words them differently each time, so only
   // the first run of an exam that found any creates them; later runs see them as listed stats.

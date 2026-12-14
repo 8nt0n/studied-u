@@ -10,6 +10,7 @@ import { isLesson } from "../model/task";
 import { dayRecords } from "../session/calendar";
 import { eventSlug, parseTestPrepId } from "../session/testprep";
 import type { StorageAdapter } from "../storage/adapter";
+import { tr, trk } from "../i18n";
 
 type AnyEvent = LogEvent | DeviceLogEvent;
 
@@ -106,11 +107,15 @@ function streakReached(days: readonly string[], n: number): string | null {
 const one = (Name: string, Date: string | null | undefined, Description: string): TrophyRecord[] => (Date ? [{ Name, Date, Description }] : []);
 
 function streakRule(name: string, icon: string, n: number): TrophyRule {
-  return { name, icon, howTo: `Finish the Daily ${n} days in a row.`, earned: (f) => one(name, streakReached(f.dailyDays, n), `Finished the Daily ${n} days in a row.`) };
+  return { name, icon, get howTo() {
+      return tr("Finish the Daily {n} days in a row.", { n });
+    }, earned: (f) => one(name, streakReached(f.dailyDays, n), tr("Finished the Daily {n} days in a row.", { n })) };
 }
 
 function taskCountRule(name: string, icon: string, n: number): TrophyRule {
-  return { name, icon, howTo: `Answer ${n} tasks.`, earned: (f) => one(name, f.answerDays[n - 1], `Answered ${n} tasks.`) };
+  return { name, icon, get howTo() {
+      return tr("Answer {n} tasks.", { n });
+    }, earned: (f) => one(name, f.answerDays[n - 1], tr("Answered {n} tasks.", { n })) };
 }
 
 /** Every day from the first Test-Prep of an exam up to the day before it has a finished run or nothing to do. */
@@ -146,81 +151,101 @@ export function emptyPrepSessions(plans: readonly { sessionId: string; plan: Ses
 }
 
 export const TROPHY_RULES: readonly TrophyRule[] = [
-  { name: "First Daily", icon: "seedling_3d.png", howTo: "Finish your first Daily.", earned: (f) => one("First Daily", f.dailyDays[0], "Finished your first Daily.") },
-  streakRule("Week Streak", "fire_3d.png", 7),
-  streakRule("Month Streak", "high_voltage_3d.png", 30),
-  streakRule("Hundred Streak", "crown_3d.png", 100),
+  { name: trk("First Daily"), icon: "seedling_3d.png", get howTo() {
+      return tr("Finish your first Daily.");
+    }, earned: (f) => one("First Daily", f.dailyDays[0], tr("Finished your first Daily.")) },
+  streakRule(trk("Week Streak"), "fire_3d.png", 7),
+  streakRule(trk("Month Streak"), "high_voltage_3d.png", 30),
+  streakRule(trk("Hundred Streak"), "crown_3d.png", 100),
   {
-    name: "Fully Prepared",
+    name: trk("Fully Prepared"),
     icon: "graduation_cap_3d.png",
-    howTo: "Finish every Test-Prep before an exam.",
+    get howTo() {
+      return tr("Finish every Test-Prep before an exam.");
+    },
     earned: (f) => {
       const exam = [...f.exams].sort((a, b) => (a.date < b.date ? -1 : 1)).find((e) => addDays(e.date, -1) <= f.today && preparedFor(f, e));
-      return one("Fully Prepared", exam && addDays(exam.date, -1), exam ? `Finished every Test-Prep before ${exam.title}.` : "");
+      return one("Fully Prepared", exam && addDays(exam.date, -1), exam ? tr("Finished every Test-Prep before {title}.", { title: exam.title }) : "");
     },
   },
   {
-    name: "Top Grade",
+    name: trk("Top Grade"),
     icon: "1st_place_medal_3d.png",
-    howTo: "Get 13 points or more in an exam.",
+    get howTo() {
+      return tr("Get 13 points or more in an exam.");
+    },
     earned: (f) => {
       const exam = f.exams.filter((e) => (e.grade ?? -1) >= 13).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
-      return one("Top Grade", exam?.date, exam ? `${exam.grade} points in ${exam.title}.` : "");
+      return one("Top Grade", exam?.date, exam ? tr("{grade} points in {title}.", { grade: exam.grade, title: exam.title }) : "");
     },
   },
   {
-    name: "Perfect Exam",
+    name: trk("Perfect Exam"),
     icon: "hundred_points_3d.png",
-    howTo: "Get 15 points in an exam.",
+    get howTo() {
+      return tr("Get 15 points in an exam.");
+    },
     earned: (f) => {
       const exam = f.exams.filter((e) => e.grade === 15).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
-      return one("Perfect Exam", exam?.date, exam ? `15 points in ${exam.title}.` : "");
+      return one("Perfect Exam", exam?.date, exam ? tr("15 points in {title}.", { title: exam.title }) : "");
     },
   },
   {
-    name: "Core Master",
+    name: trk("Core Master"),
     icon: "brain_3d.png",
-    howTo: `Reach ${SUBJECT_CORE_THRESHOLD * 100} % on a subject's core stats.`,
-    earned: (f) => f.subjects.filter((s) => s.coreCount >= SUBJECT_CORE_MIN_STATS && s.coreMastery >= SUBJECT_CORE_THRESHOLD).flatMap((s) => one(`Core Master: ${s.name}`, s.lastDay ?? f.today, `${s.name}: core stats at ${SUBJECT_CORE_THRESHOLD * 100} %.`)),
+    get howTo() {
+      return tr("Reach {percent} % on a subject's core stats.", { percent: SUBJECT_CORE_THRESHOLD * 100 });
+    },
+    earned: (f) => f.subjects.filter((s) => s.coreCount >= SUBJECT_CORE_MIN_STATS && s.coreMastery >= SUBJECT_CORE_THRESHOLD).flatMap((s) => one(`Core Master: ${s.name}`, s.lastDay ?? f.today, tr("{name}: core stats at {1} %.", { name: s.name, "1": SUBJECT_CORE_THRESHOLD * 100 }))),
   },
   {
-    name: "Flawless Daily",
+    name: trk("Flawless Daily"),
     icon: "bullseye_3d.png",
-    howTo: `Get every task right in a Daily with at least ${FLAWLESS_MIN_TASKS} tasks.`,
+    get howTo() {
+      return tr("Get every task right in a Daily with at least {n} tasks.", { n: FLAWLESS_MIN_TASKS });
+    },
     earned: (f) => {
       const days = f.sessions.filter((s) => s.plan.kind === "daily" && s.completed && s.attempted >= FLAWLESS_MIN_TASKS && s.misses === 0).map((s) => s.plan.day).sort();
-      return one("Flawless Daily", days[0], "Got every task of a Daily right.");
+      return one("Flawless Daily", days[0], tr("Got every task of a Daily right."));
     },
   },
   {
-    name: "Extra Mile",
+    name: trk("Extra Mile"),
     icon: "flexed_biceps_3d_default.png",
-    howTo: "Finish a Repeatly, Focus or Test-Prep on top of the Daily.",
+    get howTo() {
+      return tr("Finish a Repeatly, Focus or Test-Prep on top of the Daily.");
+    },
     earned: (f) => {
       const finished = new Set(f.dailyDays);
       const days = f.sessions.filter((s) => s.completed && s.plan.kind !== "daily" && s.plan.kind !== "wrapup" && finished.has(s.plan.day)).map((s) => s.plan.day).sort();
-      return one("Extra Mile", days[0], "Finished an extra session on top of the Daily.");
+      return one("Extra Mile", days[0], tr("Finished an extra session on top of the Daily."));
     },
   },
   {
-    name: "Comeback",
+    name: trk("Comeback"),
     icon: "counterclockwise_arrows_button_3d.png",
-    howTo: `Finish a Daily after a break of ${COMEBACK_MIN_GAP} days or more.`,
-    earned: (f) => one("Comeback", f.dailyDays.find((d, i) => i > 0 && diffDays(f.dailyDays[i - 1], d) > COMEBACK_MIN_GAP), "Came back after a break and finished the Daily."),
+    get howTo() {
+      return tr("Finish a Daily after a break of {n} days or more.", { n: COMEBACK_MIN_GAP });
+    },
+    earned: (f) => one("Comeback", f.dailyDays.find((d, i) => i > 0 && diffDays(f.dailyDays[i - 1], d) > COMEBACK_MIN_GAP), tr("Came back after a break and finished the Daily.")),
   },
-  taskCountRule("Hundred Tasks", "books_3d.png", 100),
-  taskCountRule("Thousand Tasks", "gem_stone_3d.png", 1000),
+  taskCountRule(trk("Hundred Tasks"), "books_3d.png", 100),
+  taskCountRule(trk("Thousand Tasks"), "gem_stone_3d.png", 1000),
   {
-    name: "Reflective",
+    name: trk("Reflective"),
     icon: "memo_3d.png",
-    howTo: "Finish your first Wrap-Up.",
-    earned: (f) => one("Reflective", wrapUpDays(f)[0], "Finished your first Wrap-Up."),
+    get howTo() {
+      return tr("Finish your first Wrap-Up.");
+    },
+    earned: (f) => one("Reflective", wrapUpDays(f)[0], tr("Finished your first Wrap-Up.")),
   },
   {
-    name: "Monthly Review",
+    name: trk("Monthly Review"),
     icon: "calendar_3d.png",
-    howTo: `Finish ${WRAP_UP_HABIT} Wrap-Ups.`,
-    earned: (f) => one("Monthly Review", wrapUpDays(f)[WRAP_UP_HABIT - 1], `Finished ${WRAP_UP_HABIT} Wrap-Ups.`),
+    get howTo() {
+      return tr("Finish {n} Wrap-Ups.", { n: WRAP_UP_HABIT });
+    },
+    earned: (f) => one("Monthly Review", wrapUpDays(f)[WRAP_UP_HABIT - 1], tr("Finished {WRAP_UP_HABIT} Wrap-Ups.", { WRAP_UP_HABIT })),
   },
 ];
 
@@ -295,4 +320,10 @@ export async function syncTrophies(storage: StorageAdapter, facts: TrophyFacts):
   const { list, changed, added } = mergeTrophies(file, earnedTrophies(facts));
   if (changed) await storage.writeText(TROPHIES_PATH, `${JSON.stringify(list, null, 2)}\n`);
   return { list, added };
+}
+
+/** A trophy's name in the current language. Stored names stay English; "Core Master: Mathe" keeps the subject. */
+export function trophyName(name: string): string {
+  const m = /^Core Master: (.+)$/.exec(name);
+  return m ? `${tr("Core Master")}: ${m[1]}` : tr(name);
 }

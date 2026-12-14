@@ -4,6 +4,7 @@
   (green = right, red = wrong); when every term is placed the boxes are graded (core gradeLabel).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { untrack } from "svelte";
   import { phoneLayout } from "../canvas-context";
   import { getServices } from "../services";
@@ -41,9 +42,9 @@
 
 <div class="header" class:phone={phone.on}>
   {#if result}
-    <p class="instruction">{result.items.filter(Boolean).length} / {boxes.length} right</p>
+    <p class="instruction">{tr("{n} / {n2} right", { n: result.items.filter(Boolean).length, n2: boxes.length })}</p>
   {:else}
-    <p class="instruction">Find and click:</p>
+    <p class="instruction">{tr("Find and click:")}</p>
     <span class="target">{term}</span>
   {/if}
   <p class="progress">{step} / {boxes.length}</p>
@@ -61,7 +62,7 @@
         style:width="{b.w * 100}%"
         style:height="{b.h * 100}%"
         disabled={!!result || !!placed[i]}
-        aria-label={placed[i] || "empty box"}
+        aria-label={placed[i] || tr("empty box")}
         onclick={() => click(i)}
       >
         {#if result}<span class="name">{b.answer}</span>{:else if placed[i]}<span class="name">{placed[i]}</span>{:else}?{/if}

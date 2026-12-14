@@ -6,6 +6,7 @@
   the prompt box shift right as in the mockup. Route param sidebar=open starts it open.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { getCanvasInfo, phoneLayout } from "../canvas-context";
   import ChatView from "../home/ChatView.svelte";
   import PromptBox from "../home/PromptBox.svelte";
@@ -176,7 +177,7 @@
     </div>
     {#if home.start}
       <button class="start" onclick={() => home.start && services.navigate(home.start.route as Route, home.start.params)}>
-        <span class="start-step">Start here · {home.start.number} of {home.start.of}</span>
+        <span class="start-step">{tr("Start here · {number} of {of}", { number: home.start.number, of: home.start.of })}</span>
         <span class="start-label">{home.start.label}</span>
       </button>
     {/if}
@@ -215,7 +216,7 @@
     class:closed={progress === 0}
     style:left="{handle.x - 17}px"
     style:top="{handle.y}px"
-    aria-label={progress >= 0.5 ? "Close sidebar" : "Open sidebar"}
+    aria-label={progress >= 0.5 ? tr("Close sidebar") : tr("Open sidebar")}
     aria-expanded={progress >= 0.5}
     onpointerdown={(e) => {
       e.stopPropagation();

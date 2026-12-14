@@ -6,6 +6,7 @@
 import { loopableNoise, type NoiseKind } from "../../core/audio/noise";
 import { nextTrack, noiseKind, resolveChoice } from "../../core/music/library";
 import type { MusicCategoryVM, MusicService, MusicStateVM, MusicTrackVM } from "../vm/common";
+import { tr } from "../../core/i18n";
 
 export interface MusicPrefs {
   choice: { title: string; category: string } | null;
@@ -126,7 +127,7 @@ export class MusicEngine implements MusicService {
       this.element = new Audio();
       this.element.addEventListener("ended", () => void this.advance());
       this.element.addEventListener("error", () => {
-        if (this.current.playing) this.set({ playing: false, error: `Can't play “${this.current.track.title}”.` });
+        if (this.current.playing) this.set({ playing: false, error: tr("Can't play “{title}”.", { title: this.current.track.title }) });
       });
       this.elementSource = ctx.createMediaElementSource(this.element);
       this.elementSource.connect(this.analyser!);
@@ -177,7 +178,7 @@ export class MusicEngine implements MusicService {
       if (id !== this.request) return;
       console.warn("[studied-u] music", e);
       this.stopSources();
-      this.set({ playing: false, error: `Can't play “${track.title}”.` });
+      this.set({ playing: false, error: tr("Can't play “{title}”.", { title: track.title }) });
     }
   }
 
@@ -194,7 +195,7 @@ export class MusicEngine implements MusicService {
     } else if (this.loaded === this.current.track && this.element && this.element.currentTime > 0) {
       void this.ctx?.resume();
       this.set({ playing: true, error: null });
-      void this.element.play().catch(() => this.set({ playing: false, error: `Can't play “${this.current.track.title}”.` }));
+      void this.element.play().catch(() => this.set({ playing: false, error: tr("Can't play “{title}”.", { title: this.current.track.title }) }));
     } else {
       void this.start(this.current.track);
     }

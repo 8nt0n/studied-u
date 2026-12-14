@@ -3,7 +3,7 @@
 //   SU_WRITE_SCOPE_FIXTURE=1 npx vitest run tests/events/scope.test.ts
 // (record mode with a fake inner transport, no network call).
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAiLayer } from "../../src/ai/create";
 import { replayTransport } from "../../src/ai/replay";
 import type { Transport } from "../../src/core/ai/transport";
@@ -13,6 +13,11 @@ import type { AtomicStat } from "../../src/core/model/stat";
 import { buildOverview } from "../../src/core/stats/overview";
 import type { TopicAssignment } from "../../src/core/stats/topics";
 import { FileReplayStore } from "../../scripts/lib/replay-files";
+import { setLang } from "../../src/core/i18n";
+
+// The recordings were made with the German prompts, which systemIn() leaves unchanged.
+beforeAll(() => setLang("de"));
+afterAll(() => setLang("en"));
 
 const FIXTURES = join(__dirname, "../fixtures/ai");
 

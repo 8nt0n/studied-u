@@ -1,5 +1,6 @@
 <!-- numeric: enter a value or a set ("x = 3; x = −2"); graded with tolerance (core parseNumbers). -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import Card from "./Card.svelte";
   import { numericAnswerText } from "./model";
   import RichText from "./RichText.svelte";
@@ -15,7 +16,7 @@
 
 <Card>
   <p class="question"><RichText text={task.payload.question} /></p>
-  <p class="hint">{several ? `${task.payload.answers.length} values, separated by ";"` : "One value"}{task.payload.unit ? ` in ${task.payload.unit}` : ""}.</p>
+  <p class="hint">{several ? tr("{n} values, separated by \";\"", { n: task.payload.answers.length }) : tr("One value")}{task.payload.unit ? tr(" in {unit}", { unit: task.payload.unit }) : ""}.</p>
   <div class="row">
     <input
       class="value"
@@ -33,9 +34,9 @@
     {#if task.payload.unit}<span class="unit">{task.payload.unit}</span>{/if}
   </div>
   {#if result}
-    <p class="solution">Solution: <strong>{numericAnswerText(task.payload)}</strong></p>
+    <p class="solution">{tr("Solution:")} <strong>{numericAnswerText(task.payload)}</strong></p>
   {:else}
-    <SubmitButton disabled={!text.trim()} onclick={send}>Check</SubmitButton>
+    <SubmitButton disabled={!text.trim()} onclick={send}>{tr("Check")}</SubmitButton>
   {/if}
 </Card>
 

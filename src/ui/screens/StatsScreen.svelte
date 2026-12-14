@@ -5,6 +5,7 @@
   Route params: subject=<id>, topic=<node id>. "Review" with a badge appears when proposals are waiting.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onMount } from "svelte";
   import { getServices } from "../services";
   import ActionButton from "../shared/ActionButton.svelte";
@@ -59,10 +60,10 @@
 </script>
 
 <div class="stats" data-screen="stats">
-  <PageHeader title="Stats" />
+  <PageHeader title={tr("Stats")} />
 
   {#if vm}
-    <nav class="tabs" aria-label="Subjects">
+    <nav class="tabs" aria-label={tr("Subjects")}>
       {#each vm.subjects as s (s.id)}
         <button class="tab" class:active={s.id === subject?.id} data-subject={s.id} onclick={() => go({ subject: s.id })}>
           {#if s.emoji}<span class="tab-emoji">{s.emoji}</span>{/if}{s.name}
@@ -70,7 +71,7 @@
       {/each}
     </nav>
     {#if vm.reviewCount > 0}
-      <button class="review-link" onclick={() => services.navigate("review")}>Review <CountBadge count={vm.reviewCount} /></button>
+      <button class="review-link" onclick={() => services.navigate("review")}>{tr("Review")} <CountBadge count={vm.reviewCount} /></button>
     {/if}
 
     {#if subject && node}
@@ -78,7 +79,7 @@
         <div class="subject-sum">
           <span class="pct">{percent(subject.mastery)}</span>
           <LevelBar value={subject.mastery} width={180} />
-          <span class="sum-text">{subject.statCount} stats · {subject.due} due</span>
+          <span class="sum-text">{tr("{statCount} stats · {due} due", { statCount: subject.statCount, due: subject.due })}</span>
         </div>
         <ul>
           {#each subject.areas as area (area.id)}
@@ -94,18 +95,18 @@
             <span class="big">{percent(node.mastery)}</span>
             <div class="head-mid">
               <LevelBar value={node.mastery} width={320} />
-              <span class="head-text">{node.statCount} stats · {node.due} due · {statGroups(node).flatMap((g) => g.stats).filter((s) => s.isNew).length} new</span>
+              <span class="head-text">{tr("{statCount} stats · {due} due · {n} new", { statCount: node.statCount, due: node.due, n: statGroups(node).flatMap((g) => g.stats).filter((s) => s.isNew).length })}</span>
             </div>
-            <ActionButton variant="primary" onclick={() => ((focusOpen = !focusOpen), (focusNote = ""))}>Focus on this</ActionButton>
+            <ActionButton variant="primary" onclick={() => ((focusOpen = !focusOpen), (focusNote = ""))}>{tr("Focus on this")}</ActionButton>
           </div>
           {#if focusOpen}
             <div class="focus-row" data-focus-options>
-              <ActionButton variant="primary" size="sm" disabled={focusBusy} onclick={() => focus(node.id, "now")}>Start now</ActionButton>
-              <ActionButton size="sm" disabled={focusBusy} onclick={() => focus(node.id, "tomorrow")}>Tomorrow</ActionButton>
+              <ActionButton variant="primary" size="sm" disabled={focusBusy} onclick={() => focus(node.id, "now")}>{tr("Start now")}</ActionButton>
+              <ActionButton size="sm" disabled={focusBusy} onclick={() => focus(node.id, "tomorrow")}>{tr("Tomorrow")}</ActionButton>
               <label class="focus-repeat">
-                Repeat
+                {tr("Repeat")}
                 <select bind:value={focusDays}>
-                  {#each [1, 2, 3, 5, 7] as n (n)}<option value={n}>{n === 1 ? "once" : `${n} days`}</option>{/each}
+                  {#each [1, 2, 3, 5, 7] as n (n)}<option value={n}>{n === 1 ? tr("once") : tr("{n} days", { n })}</option>{/each}
                 </select>
               </label>
             </div>
@@ -122,13 +123,13 @@
         </PagePanel>
       {/key}
     {:else}
-      <PagePanel title="No stats yet" top={196} height={785}>
+      <PagePanel title={tr("No stats yet")} top={196} height={785}>
         <div class="empty">
           <Emoji name="bar_chart_3d.png" size={96} />
-          <p>Stats appear once proposals from your notes are accepted in the Review inbox.</p>
+          <p>{tr("Stats appear once proposals from your notes are accepted in the Review inbox.")}</p>
           <div class="empty-actions">
-            <ActionButton variant="primary" onclick={() => services.navigate("review")}>Open Review</ActionButton>
-            <ActionButton onclick={() => services.navigate("settings", { section: "maintenance" })}>Extract a subject</ActionButton>
+            <ActionButton variant="primary" onclick={() => services.navigate("review")}>{tr("Open Review")}</ActionButton>
+            <ActionButton onclick={() => services.navigate("settings", { section: "maintenance" })}>{tr("Extract a subject")}</ActionButton>
           </div>
         </div>
       </PagePanel>

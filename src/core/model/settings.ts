@@ -1,14 +1,20 @@
 /** Settings (plan §8.6). Shared settings sync via <data>/settings.json; device settings stay in data.json. */
 
+import { isLang, isLangSetting, type Lang, type LangSetting } from "../i18n";
+
 /** Per-subject overrides from the Settings page. Keyed by subject id. */
 export interface SubjectOverride {
   name?: string;
   color?: string;
   /** Hide the subject everywhere (its folder is then treated as excluded). */
   hidden?: boolean;
+  /** The AI writes about this subject in this language (a language class), not in the app's. */
+  language?: Lang;
 }
 
 export interface SharedSettings {
+  /** App language, "auto" = Obsidian's. Feedback, chat answers, lessons and podcasts use it too (unless the subject has its own). */
+  language: LangSetting;
   /** Root folder whose direct children are the subjects. */
   subjectsRoot: string;
   subjects: Record<string, SubjectOverride>;
@@ -182,6 +188,7 @@ export function defaultSharedSettings(): SharedSettings {
     dayStart: "04:00",
     retention: { core: 0.9, detail: 0.85 },
     triggerWords: [...DEFAULT_TRIGGER_WORDS],
+    language: "auto",
     triggerListVersion: TRIGGER_LIST_VERSION,
     taskLevels: { level1: 0.4, level2: 0.7 },
     taskRepeatDays: 7,
@@ -246,6 +253,7 @@ export function normalizeSharedSettings(raw: unknown): SharedSettings {
       if (typeof so.name === "string") entry.name = so.name;
       if (typeof so.color === "string") entry.color = so.color;
       if (so.hidden === true) entry.hidden = true;
+      if (isLang(so.language)) entry.language = so.language;
       subjects[id] = entry;
     }
   }
@@ -270,6 +278,7 @@ export function normalizeSharedSettings(raw: unknown): SharedSettings {
       detail: num(ret.detail, d.retention.detail, 0.7, 0.99, false),
     },
     triggerWords: listIsCurrent ? words : migrateTriggerWords(words),
+    language: isLangSetting(r.language) ? r.language : d.language,
     triggerListVersion: TRIGGER_LIST_VERSION,
     taskLevels: normalizeTaskLevels(r.taskLevels, d.taskLevels),
     taskRepeatDays: num(r.taskRepeatDays, d.taskRepeatDays, 0, 60),

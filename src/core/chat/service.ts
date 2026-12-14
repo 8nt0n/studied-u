@@ -6,6 +6,7 @@ import { chatSystem } from "../prompts/chat";
 import { runTurn, type ChatProgress, type TurnResult } from "./agent";
 import { ChatStore, historyMessages, newConversation, type ChatCard, type ChatEntry, type ChatFile, type Conversation } from "./model";
 import type { ChatHost, ChatTool } from "./tools";
+import { tr } from "../i18n";
 
 export interface ChatServiceDeps {
   router: Pick<AIRouter, "chat"> & Partial<Pick<AIRouter, "triggerWord">>;
@@ -44,7 +45,7 @@ export class ChatSession {
       // Nothing runs yet, so a chat ending on the user's message lost its turn when the app closed.
       for (const c of this.file.chats)
         if (c.entries.at(-1)?.role === "user")
-          c.entries.push({ role: "assistant", text: "", at: c.updated, cards: [], sources: [], error: { kind: "failed", message: "This turn was cut off when the app closed. What it had done so far stays done." } });
+          c.entries.push({ role: "assistant", text: "", at: c.updated, cards: [], sources: [], error: { kind: "failed", message: tr("This turn was cut off when the app closed. What it had done so far stays done.") } });
     }
     return this.file;
   }
@@ -108,7 +109,7 @@ export class ChatSession {
       });
     } catch (e) {
       console.error("[studied-u] chat turn failed", e);
-      turn = { text: "", cards: [], sources: [], provider: null, error: { kind: "failed", message: "Something went wrong. Send it again." }, triggered: false, renames: [], toolCalls: [], rounds: 0, usages: [], costUsd: 0 };
+      turn = { text: "", cards: [], sources: [], provider: null, error: { kind: "failed", message: tr("Something went wrong. Send it again.") }, triggered: false, renames: [], toolCalls: [], rounds: 0, usages: [], costUsd: 0 };
     }
     const entry: ChatEntry = {
       role: "assistant",

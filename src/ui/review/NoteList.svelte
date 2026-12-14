@@ -1,5 +1,6 @@
 <!-- Left column of the Review inbox: one entry per note (title, subject · Lernbereich, number of proposals). -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import type { ReviewNoteVM } from "../vm/review";
 
   let { notes, selected, onselect }: { notes: ReviewNoteVM[]; selected: string | null; onselect: (file: string) => void } = $props();
@@ -10,7 +11,7 @@
     <li>
       <button class="entry" class:selected={note.file === selected} data-note={note.file} onclick={() => onselect(note.file)}>
         <span class="name">{note.title}</span>
-        <span class="where">{note.subjectName}{note.areaName ? ` · ${note.areaName}` : ""}</span>
+        <span class="where">{note.subjectName}{note.areaName ? tr(" · {areaName}", { areaName: note.areaName }) : ""}</span>
         <span class="count">{note.blocks.reduce((n, b) => n + b.stats.length, 0)}</span>
       </button>
     </li>

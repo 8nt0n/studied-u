@@ -3,6 +3,7 @@
   tapping a pair again takes it apart. Graded per pair; wrong pairs show the right description (plan §4.1).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { toOriginal } from "../../core/tasks";
   import { phoneLayout } from "../canvas-context";
   import Card from "./Card.svelte";
@@ -50,7 +51,7 @@
 </script>
 
 <Card>
-  <p class="question"><RichText text={task.payload.prompt ?? "Match the pairs."} /></p>
+  <p class="question"><RichText text={task.payload.prompt ?? tr("Match the pairs.")} /></p>
   <div class="cols" class:phone={phone.on}>
     <div class="col">
       {#each pairs as p, i (i)}
@@ -82,7 +83,7 @@
       {/each}
     </div>
   </div>
-  {#if !result}<SubmitButton disabled={!done} onclick={send}>Check</SubmitButton>{/if}
+  {#if !result}<SubmitButton disabled={!done} onclick={send}>{tr("Check")}</SubmitButton>{/if}
 </Card>
 
 <style>

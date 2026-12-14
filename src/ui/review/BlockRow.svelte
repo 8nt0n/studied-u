@@ -3,6 +3,7 @@
   Every stat can be edited, deleted and switched core ↔ detail; edits are saved when a field loses focus.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { untrack } from "svelte";
   import ActionButton from "../shared/ActionButton.svelte";
   import type { ReviewBlockVM, ReviewStatVM } from "../vm/review";
@@ -49,29 +50,29 @@
 
 <section class="block-row" data-block={block.hash}>
   <div class="source">
-    <p class="where">{BLOCK_LABELS[block.kind] ?? block.kind}{block.headingPath.length ? ` · ${block.headingPath.join(" › ")}` : ""}</p>
+    <p class="where">{tr(BLOCK_LABELS[block.kind] ?? block.kind)}{block.headingPath.length ? ` · ${block.headingPath.join(" › ")}` : ""}</p>
     <p class="text">{block.text}</p>
   </div>
   <div class="proposals">
     {#each stats as stat, i (i)}
       <div class="stat">
-        <textarea class="stat-text" rows="2" bind:value={stat.text} onblur={commit} disabled={!canWrite} aria-label="Stat text"></textarea>
+        <textarea class="stat-text" rows="2" bind:value={stat.text} onblur={commit} disabled={!canWrite} aria-label={tr("Stat text")}></textarea>
         <div class="stat-meta">
-          <button class="tier" class:core={stat.tier === "core"} disabled={!canWrite} onclick={() => toggleTier(i)} aria-label="Switch core / detail">
-            {stat.tier === "core" ? "Core" : "Detail"}
+          <button class="tier" class:core={stat.tier === "core"} disabled={!canWrite} onclick={() => toggleTier(i)} aria-label={tr("Switch core / detail")}>
+            {stat.tier === "core" ? tr("Core") : tr("Detail")}
           </button>
-          <span class="kind">{KIND_LABELS[stat.kind] ?? stat.kind}</span>
-          <button class="remove" disabled={!canWrite} onclick={() => remove(i)} aria-label="Delete stat">Delete</button>
+          <span class="kind">{tr(KIND_LABELS[stat.kind] ?? stat.kind)}</span>
+          <button class="remove" disabled={!canWrite} onclick={() => remove(i)} aria-label={tr("Delete stat")}>{tr("Delete")}</button>
         </div>
       </div>
     {:else}
-      <p class="none">No stats left: accepting rejects this block.</p>
+      <p class="none">{tr("No stats left: accepting rejects this block.")}</p>
     {/each}
     <div class="actions">
       <ActionButton size="sm" variant="primary" disabled={!canWrite} title={disabledReason} onclick={() => (commit(), onaccept())}>
-        {empty ? "Done" : "Accept"}
+        {empty ? tr("Done") : tr("Accept")}
       </ActionButton>
-      <ActionButton size="sm" disabled={!canWrite} title={disabledReason} onclick={onreject}>Reject</ActionButton>
+      <ActionButton size="sm" disabled={!canWrite} title={disabledReason} onclick={onreject}>{tr("Reject")}</ActionButton>
     </div>
   </div>
 </section>

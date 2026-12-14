@@ -3,6 +3,7 @@
   button disables the answered task for later (opening its reasons keeps the bar up).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { fly } from "svelte/transition";
   import { phoneLayout } from "../canvas-context";
   import type { FlagReason } from "../../core/session/runner";
@@ -25,7 +26,7 @@
   <span class="icon">{verdict === "correct" ? "✓" : verdict === "partial" ? "◐" : "✗"}</span>
   <p class="text">{verdictText(verdict, result)}</p>
   <FlagButton {onflag} onopen={onflagopen} done={flagged} up height={64} />
-  <button type="button" class="next" onclick={onnext}>Next ›</button>
+  <button type="button" class="next" onclick={onnext}>{tr("Next ›")}</button>
 </div>
 
 <style>

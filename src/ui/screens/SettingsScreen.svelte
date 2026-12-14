@@ -4,11 +4,13 @@
   Right: the selected section in the Calendar-style panel. Route params: section=ai|subjects|daily|packs|device|maintenance.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { onMount } from "svelte";
   import { getServices } from "../services";
   import AiSection from "../settings/AiSection.svelte";
   import DailySection from "../settings/DailySection.svelte";
   import DeviceSection from "../settings/DeviceSection.svelte";
+  import LanguageSection from "../settings/LanguageSection.svelte";
   import MaintenanceSection from "../settings/MaintenanceSection.svelte";
   import PacksSection from "../settings/PacksSection.svelte";
   import SubjectsSection from "../settings/SubjectsSection.svelte";
@@ -25,12 +27,13 @@
   let vm = $state<SettingsVM | null>(null);
 
   const SECTIONS = [
-    { id: "ai", label: "AI", meta: "Keys, trigger words, usage" },
-    { id: "subjects", label: "Subjects", meta: "Names, Lernbereiche" },
-    { id: "daily", label: "Daily", meta: "Sessions" },
-    { id: "packs", label: "Quiz packs", meta: "Made by Claude on your PC" },
-    { id: "device", label: "Device & data", meta: "This device only" },
-    { id: "maintenance", label: "Maintenance", meta: "Scan, extract, IDs" },
+    { id: "ai", label: tr("AI"), meta: tr("Keys, trigger words, usage") },
+    { id: "language", label: tr("Language"), meta: tr("App and AI") },
+    { id: "subjects", label: tr("Subjects"), meta: tr("Names, Lernbereiche") },
+    { id: "daily", label: tr("Daily"), meta: tr("Sessions") },
+    { id: "packs", label: tr("Quiz packs"), meta: tr("Made by Claude on your PC") },
+    { id: "device", label: tr("Device & data"), meta: tr("This device only") },
+    { id: "maintenance", label: tr("Maintenance"), meta: tr("Scan, extract, IDs") },
   ] as const;
 
   const section = $derived(SECTIONS.find((s) => s.id === params.section) ?? SECTIONS[0]);
@@ -43,9 +46,9 @@
 </script>
 
 <div class="settings" data-screen="settings">
-  <PageHeader title="Settings" />
+  <PageHeader title={tr("Settings")} />
 
-  <nav class="nav" aria-label="Settings sections">
+  <nav class="nav" aria-label={tr("Settings sections")}>
     {#each SECTIONS as s (s.id)}
       <button class="entry" class:selected={s.id === section.id} data-section={s.id} onclick={() => services.navigate("settings", { section: s.id })}>
         <span class="name">{s.label}</span>
@@ -54,19 +57,19 @@
     {/each}
     <div class="sep"></div>
     <button class="entry" data-action="review" onclick={() => services.navigate("review")}>
-      <span class="name">Review inbox</span>
-      <span class="meta">Proposed stats to accept</span>
+      <span class="name">{tr("Review inbox")}</span>
+      <span class="meta">{tr("Proposed stats to accept")}</span>
       <span class="badge"><CountBadge count={vm?.reviewCount ?? 0} /></span>
     </button>
     <button class="entry" data-action="stats" onclick={() => services.navigate("stats")}>
-      <span class="name">Stats</span>
-      <span class="meta">Topics and mastery</span>
+      <span class="name">{tr("Stats")}</span>
+      <span class="meta">{tr("Topics and mastery")}</span>
     </button>
     {#if host}
       <div class="sep"></div>
       <div class="host">
-        <button class="host-action" data-action="leave" onclick={() => host.leave()}>Back to Obsidian</button>
-        <button class="host-action" data-action="plugin-settings" onclick={() => host.openPluginSettings()}>Obsidian settings</button>
+        <button class="host-action" data-action="leave" onclick={() => host.leave()}>{tr("Back to Obsidian")}</button>
+        <button class="host-action" data-action="plugin-settings" onclick={() => host.openPluginSettings()}>{tr("Obsidian settings")}</button>
       </div>
     {/if}
   </nav>
@@ -76,6 +79,8 @@
       <PagePanel title={section.label} meta={section.meta}>
         {#if section.id === "ai"}
           <AiSection {vm} onvm={setVm} />
+        {:else if section.id === "language"}
+          <LanguageSection {vm} onvm={setVm} />
         {:else if section.id === "subjects"}
           <SubjectsSection {vm} onvm={setVm} />
         {:else if section.id === "daily"}

@@ -4,6 +4,7 @@ import type { Task, TaskPayloads, TaskType } from "../../core/model/task";
 import { hash32, seededRandom } from "../../core/session/random";
 import type { SubmitInput } from "../../core/session/runner";
 import { gradeTask, permutation, presentTask, type GradeResult, type PresentedTask, type TaskResponse } from "../../core/tasks";
+import { tr } from "../../core/i18n";
 
 /** What a renderer hands back: a response for gradeTask, or an already graded result (AI-graded short answer). */
 export type TaskAnswer = { response: TaskResponse } | { graded: GradeResult };
@@ -182,9 +183,9 @@ export function feedbackHoldMs(_type: TaskType, v: Verdict): number | null {
 }
 
 export function verdictText(v: Verdict, result: GradeResult): string {
-  if (v === "correct") return "Correct";
-  if (v === "partial") return `Partly right · ${Math.round(result.score * 100)} %`;
-  if (v === "wrong") return "Not quite";
+  if (v === "correct") return tr("Correct");
+  if (v === "partial") return tr("Partly right · {0} %", { "0": Math.round(result.score * 100) });
+  if (v === "wrong") return tr("Not quite");
   return "";
 }
 

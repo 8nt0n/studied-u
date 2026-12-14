@@ -3,6 +3,7 @@
 
 import { type App, Modal, Notice, requireApiVersion, Setting, type TFile } from "obsidian";
 import { stripAnchors } from "../core/anchors/strip";
+import { tr } from "../core/i18n";
 
 export interface AnchorCount {
   files: { file: TFile; count: number }[];
@@ -40,16 +41,16 @@ export async function removeVaultAnchors(app: App, files: readonly TFile[]): Pro
 export async function removeAllAnchorsCommand(app: App, isMain: boolean): Promise<void> {
   const count = await countVaultAnchors(app);
   if (!count.total) {
-    new Notice("Studied.u: no Studied.u IDs in the vault.");
+    new Notice(tr("Studied.u: no Studied.u IDs in the vault."));
     return;
   }
   if (!isMain) {
-    new Notice(`Studied.u: ${count.total} IDs in ${count.files.length} notes. Only the main device may remove them (plugin settings).`);
+    new Notice(tr("Studied.u: {n} IDs in {n2} notes. Only the main device may remove them (plugin settings).", { n: count.total, n2: count.files.length }));
     return;
   }
-  new ConfirmModal(app, `Remove ${count.total} Studied.u IDs from ${count.files.length} notes?`, "Only the \" ^su-…\" markers (and the blank line Studied.u added before own-line markers) are removed. Stats keep their history and become orphaned.", async () => {
+  new ConfirmModal(app, tr("Remove {n} Studied.u IDs from {n2} notes?", { n: count.total, n2: count.files.length }), tr("Only the \" ^su-…\" markers (and the blank line Studied.u added before own-line markers) are removed. Stats keep their history and become orphaned."), async () => {
     const n = await removeVaultAnchors(app, count.files.map((f) => f.file));
-    new Notice(`Studied.u: removed ${n} IDs.`);
+    new Notice(tr("Studied.u: removed {n} IDs.", { n }));
   }).open();
 }
 
@@ -67,11 +68,11 @@ class ConfirmModal extends Modal {
     this.setTitle(this.title);
     this.contentEl.createEl("p", { text: this.text });
     new Setting(this.contentEl)
-      .addButton((b) => b.setButtonText("Cancel").onClick(() => this.close()))
+      .addButton((b) => b.setButtonText(tr("Cancel")).onClick(() => this.close()))
       .addButton((b) => {
-        b.setButtonText("Remove").onClick(() => {
+        b.setButtonText(tr("Remove")).onClick(() => {
           this.close();
-          void this.onConfirm().catch((e: unknown) => new Notice(`Studied.u: removing IDs failed: ${String(e)}`));
+          void this.onConfirm().catch((e: unknown) => new Notice(tr("Studied.u: removing IDs failed: {0}", { "0": String(e) })));
         });
         // What the deprecated setWarning() does: setDestructive().setCta() since Obsidian 1.13, this class before
         if (requireApiVersion("1.13.0")) b.setDestructive().setCta();

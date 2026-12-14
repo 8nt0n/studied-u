@@ -9,6 +9,7 @@
   sits just above the keyboard; when the keyboard closes the normal fit returns.
 -->
 <script lang="ts">
+  import { tr } from "../core/i18n";
   import type { Snippet } from "svelte";
   import { setCanvasInfo } from "./canvas-context";
   import { CANVAS_HEIGHT, CANVAS_WIDTH, computeFit, computePhoneFit, isKeyboardSqueeze, isPhoneContainer, keyboardFit } from "./scale";
@@ -119,12 +120,12 @@
         <path d="M5.5 3.2 7 4l-.6 1.6M18.5 20.8 17 20l.6-1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
       {#if phoneDevice}
-        <p>Rotate your phone</p>
-        <p class="sub">This page is made for landscape. The Daily works upright.</p>
-        {#if onhome}<button type="button" class="home" onclick={onhome}>Home</button>{/if}
+        <p>{tr("Rotate your phone")}</p>
+        <p class="sub">{tr("This page is made for landscape. The Daily works upright.")}</p>
+        {#if onhome}<button type="button" class="home" onclick={onhome}>{tr("Home")}</button>{/if}
       {:else}
-        <p>Rotate your tablet</p>
-        <p class="sub">Studied.u is made for landscape.</p>
+        <p>{tr("Rotate your tablet")}</p>
+        <p class="sub">{tr("Studied.u is made for landscape.")}</p>
       {/if}
     </div>
   {/if}

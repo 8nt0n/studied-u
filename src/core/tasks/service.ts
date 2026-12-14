@@ -14,6 +14,7 @@ import { hashText } from "../scan/hash";
 import { runExplain, runGenerateTasks, runPodcastScript, taskSummary, type PodcastScript, type TaskSource } from "./ai";
 import { flaggedTasks, lastShown, type TaskBank } from "./bank";
 import { selectTasks, type DueStat, type GenerateRequest, type LevelThresholds, type Selection } from "./select";
+import { tr } from "../i18n";
 
 export const GENERATE_JOB = "generate_tasks";
 export const CALC_JOB = "generate_calc";
@@ -105,12 +106,12 @@ export class TaskService {
       ] as const) {
         if (!stats.length) continue;
         const payload: GeneratePayload = { subject, stats };
-        const what = kind === CALC_JOB ? "Calculations" : "Tasks";
+        const what = kind === CALC_JOB ? tr("Calculations") : tr("Tasks");
         out.push(
           await this.o.queue().enqueue({
             kind,
             key: `${kind}:${subject}:${hashText(stats.map((s) => `${s.id}:${s.levels.join("")}`).join(","))}`,
-            label: `${what} for ${stats.length} stat${stats.length === 1 ? "" : "s"} (${this.name(subject)})`,
+            label: tr("{what} for {n} stat ({3})|{what} for {n} stats ({3})", { what, n: stats.length, "3": this.name(subject) }),
             payload: payload as unknown as Record<string, unknown>,
             bulk,
           }),
@@ -137,14 +138,14 @@ export class TaskService {
     return this.o.queue().enqueue({
       kind: CALC_JOB,
       key: `${CALC_JOB}:variant:${task.id}`,
-      label: `Calculation with other numbers (${this.name(s.subject)})`,
+      label: tr("Calculation with other numbers ({0})", { "0": this.name(s.subject) }),
       payload: payload as unknown as Record<string, unknown>,
     });
   }
 
   queueExplain(statId: string): Promise<JobRecord> {
     const s = this.o.stat(statId);
-    return this.o.queue().enqueue({ kind: EXPLAIN_JOB, key: `${EXPLAIN_JOB}:${statId}`, label: `Mini lesson: ${s?.text.slice(0, 40) ?? statId}`, payload: { statId } });
+    return this.o.queue().enqueue({ kind: EXPLAIN_JOB, key: `${EXPLAIN_JOB}:${statId}`, label: tr("Mini lesson: {0}", { "0": s?.text.slice(0, 40) ?? statId }), payload: { statId } });
   }
 
   canPodcast(): boolean {
@@ -153,7 +154,7 @@ export class TaskService {
 
   queuePodcast(statId: string): Promise<JobRecord> {
     const s = this.o.stat(statId);
-    return this.o.queue().enqueue({ kind: PODCAST_JOB, key: `${PODCAST_JOB}:${statId}`, label: `Podcast: ${s?.text.slice(0, 40) ?? statId}`, payload: { statId } });
+    return this.o.queue().enqueue({ kind: PODCAST_JOB, key: `${PODCAST_JOB}:${statId}`, label: tr("Podcast: {0}", { "0": s?.text.slice(0, 40) ?? statId }), payload: { statId } });
   }
 
   /**

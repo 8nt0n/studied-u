@@ -5,6 +5,7 @@
   the round button everywhere; `busy` holds sending back while the agent is at work.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { fieldAt, findFields, nextField, segmentText } from "./template";
 
   interface Props {
@@ -85,7 +86,7 @@
     {onpointerup}
     {onscroll}
   ></textarea>
-  <button class="send" aria-label="Send" disabled={!value.trim() || busy} onclick={send}>
+  <button class="send" aria-label={tr("Send")} disabled={!value.trim() || busy} onclick={send}>
     <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
       <path d="M11 2.5 L20 12 H14.6 V19.5 H7.4 V12 H2 Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
     </svg>

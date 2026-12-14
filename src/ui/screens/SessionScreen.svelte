@@ -8,6 +8,7 @@
   task in the area below, and a bottom bar with the controls or the feedback. Same parts as landscape (snippets).
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { phoneLayout } from "../canvas-context";
   import { getServices } from "../services";
   import { SessionController } from "../session/controller.svelte";
@@ -108,8 +109,8 @@
 <div class="session" class:phone={phone.on} data-su-session data-phase={clock?.phase ?? "idle"} data-seconds-left={clock?.secondsLeft ?? 0} data-task={shown?.task.type ?? ""}>
   {#if ctl && phone.on}
     <header class="p-head">
-      <h1 class="p-title">{ctl.results ? `${ctl.vm.title} done` : ctl.vm.title}</h1>
-      {#if !ctl.results}<button type="button" class="p-leave" onclick={() => services.navigate("home")}>Pause · Home</button>{/if}
+      <h1 class="p-title">{ctl.results ? tr("{title} done", { title: ctl.vm.title }) : ctl.vm.title}</h1>
+      {#if !ctl.results}<button type="button" class="p-leave" onclick={() => services.navigate("home")}>{tr("Pause · Home")}</button>{/if}
     </header>
     {#if ctl.results}
       <div class="p-area">{@render results(ctl, ctl.results)}</div>
@@ -126,14 +127,14 @@
     {/if}
     {#if ctl.error}<p class="error">{ctl.error}</p>{/if}
   {:else if ctl}
-    <SessionHeader title={ctl.results ? `${ctl.vm.title} done` : ctl.vm.title} quote={ctl.vm.quote} />
+    <SessionHeader title={ctl.results ? tr("{title} done", { title: ctl.vm.title }) : ctl.vm.title} quote={ctl.vm.quote} />
     {#if ctl.results}
       {@render results(ctl, ctl.results)}
     {:else}
       {#if timeline && layout}
         <Timeline subjects={timeline.subjects} {layout} subjectLabels={timeline.subjectLabels} topicLabels={timeline.topicLabels} {progressY} />
       {/if}
-      <button type="button" class="leave" onclick={() => services.navigate("home")}>Pause · Home</button>
+      <button type="button" class="leave" onclick={() => services.navigate("home")}>{tr("Pause · Home")}</button>
       <TaskPanel {subjectName}>
         {@render taskView(ctl)}
         {@render controls(ctl)}
@@ -144,9 +145,9 @@
   {:else if error}
     <!-- The session can't open (e.g. planned for another day): say why and offer the way back. -->
     {#if phone.on}
-      <header class="p-head"><span></span><button type="button" class="p-leave" onclick={() => services.navigate("home")}>Home</button></header>
+      <header class="p-head"><span></span><button type="button" class="p-leave" onclick={() => services.navigate("home")}>{tr("Home")}</button></header>
     {:else}
-      <button type="button" class="leave" onclick={() => services.navigate("home")}>Home</button>
+      <button type="button" class="leave" onclick={() => services.navigate("home")}>{tr("Home")}</button>
     {/if}
     <p class="error">{error}</p>
   {/if}

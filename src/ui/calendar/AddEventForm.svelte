@@ -3,6 +3,7 @@
   note (plan §7.1) until the chat agent (Phase 5) can create events.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { untrack } from "svelte";
   import ActionButton from "../shared/ActionButton.svelte";
   import type { NewEventVM } from "../vm/calendar";
@@ -43,25 +44,25 @@
 
 <form class="form" onsubmit={submit} data-form="new-event">
   <label class="field wide">
-    <span>Title</span>
-    <input type="text" bind:value={title} placeholder="Informatik Systeme Test" autocomplete="off" />
+    <span>{tr("Title")}</span>
+    <input type="text" bind:value={title} placeholder={tr("Informatik Systeme Test")} autocomplete="off" />
   </label>
   <div class="split">
     <label class="field">
-      <span>Date</span>
+      <span>{tr("Date")}</span>
       <input type="date" bind:value={day} />
     </label>
     <div class="field">
-      <span>Type</span>
-      <div class="toggle" role="radiogroup" aria-label="Type">
-        <button type="button" role="radio" aria-checked={kind === "exam"} class:on={kind === "exam"} onclick={() => (kind = "exam")}>Exam</button>
-        <button type="button" role="radio" aria-checked={kind === "event"} class:on={kind === "event"} onclick={() => (kind = "event")}>Event</button>
+      <span>{tr("Type")}</span>
+      <div class="toggle" role="radiogroup" aria-label={tr("Type")}>
+        <button type="button" role="radio" aria-checked={kind === "exam"} class:on={kind === "exam"} onclick={() => (kind = "exam")}>{tr("Exam")}</button>
+        <button type="button" role="radio" aria-checked={kind === "event"} class:on={kind === "event"} onclick={() => (kind = "event")}>{tr("Event")}</button>
       </div>
     </div>
     <label class="field">
-      <span>Subject</span>
+      <span>{tr("Subject")}</span>
       <select bind:value={subject}>
-        <option value="">{kind === "exam" ? "Pick a subject" : "No subject"}</option>
+        <option value="">{kind === "exam" ? tr("Pick a subject") : tr("No subject")}</option>
         {#each subjects as s (s.id)}
           <option value={s.id}>{s.name}</option>
         {/each}
@@ -69,8 +70,8 @@
     </label>
   </div>
   <label class="field wide">
-    <span>Description <em>(what the exam covers, in your words)</em></span>
-    <textarea rows="4" bind:value={description} placeholder="Es kommt alles zum Kapitel … dran"></textarea>
+    <span>{tr("Description")} <em>{tr("(what the exam covers, in your words)")}</em></span>
+    <textarea rows="4" bind:value={description} placeholder={tr("Everything from chapter … comes up")}></textarea>
   </label>
   {#if errors.length}
     <ul class="errors">
@@ -78,8 +79,8 @@
     </ul>
   {/if}
   <div class="actions">
-    <ActionButton onclick={oncancel}>Cancel</ActionButton>
-    <button class="save" type="submit" disabled={saving}>{saving ? "Saving …" : "Create"}</button>
+    <ActionButton onclick={oncancel}>{tr("Cancel")}</ActionButton>
+    <button class="save" type="submit" disabled={saving}>{saving ? tr("Saving …") : tr("Create")}</button>
   </div>
 </form>
 

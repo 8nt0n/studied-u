@@ -2,6 +2,7 @@
   Feather + "Studied.u?" at the top left; tap -> Home. Uses the shared FeatherLogo.
 -->
 <script lang="ts">
+  import { tr } from "../../core/i18n";
   import { getServices } from "../services";
   import FeatherLogo from "../shared/FeatherLogo.svelte";
   import ShadowText from "./ShadowText.svelte";
@@ -9,7 +10,7 @@
   const services = getServices();
 </script>
 
-<button class="logo" aria-label="Studied.u? Home" onclick={() => services.navigate("home")}>
+<button class="logo" aria-label={tr("Studied.u? Home")} onclick={() => services.navigate("home")}>
   <span class="feather"><FeatherLogo width={38} /></span>
   <span class="word"><ShadowText>Studied.u?</ShadowText></span>
 </button>

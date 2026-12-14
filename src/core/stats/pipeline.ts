@@ -33,6 +33,7 @@ import { AiJobError, deckTopicNames, type ExtractCard, type ExtractionRun, outli
 import { sameSkill } from "../exams/skills";
 import { NotMainDeviceError, StatsConflictError, StatsStore } from "./store";
 import { effectiveTopics, existingPaths, TopicsStore, TOPIC_SEP, type TopicAssignment } from "./topics";
+import { tr } from "../i18n";
 
 export interface AnchorWriter {
   /** Writes a new anchor for an unanchored block and returns it ("su-xxxxxx"). Main device only. */
@@ -209,7 +210,7 @@ export class StatsPipeline {
       await this.refreshPlaces();
       await this.stats.save();
       const check = new Set(this.stats.stats.filter((s) => s.status === "check").map((s) => s.anchor));
-      for (const anchor of check) await this.queue.enqueue({ kind: "verify", key: `verify:${anchor}`, label: `Check ^${anchor}`, payload: { anchor } });
+      for (const anchor of check) await this.queue.enqueue({ kind: "verify", key: `verify:${anchor}`, label: tr("Check ^{anchor}", { anchor }), payload: { anchor } });
       return r;
     });
   }
@@ -304,7 +305,7 @@ export class StatsPipeline {
   }
 
   queueExtract(path: string, bulk: boolean, delayMs?: number): Promise<JobRecord> {
-    return this.queue.enqueue({ kind: "extract", key: `extract:${path}`, label: `Extract ${path.split("/").pop()}`, payload: { file: path }, bulk, ...(delayMs ? { delayMs } : {}) });
+    return this.queue.enqueue({ kind: "extract", key: `extract:${path}`, label: tr("Extract {pop}", { pop: path.split("/").pop() }), payload: { file: path }, bulk, ...(delayMs ? { delayMs } : {}) });
   }
 
   /**

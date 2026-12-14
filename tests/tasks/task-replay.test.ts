@@ -2,13 +2,18 @@
 // job code. grade_answer only got 429s from Gemini that day; its recording is DeepSeek, 30.10.2026 (docs/task-eval.md).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAiLayer } from "../../src/ai/create";
 import { replayTransport } from "../../src/ai/replay";
 import { defaultSharedSettings } from "../../src/core/model/settings";
 import type { TaskPayloads } from "../../src/core/model/task";
 import { gradeShort, runGenerateTasks, type GenerateInput } from "../../src/core/tasks/ai";
 import { FileReplayStore } from "../../scripts/lib/replay-files";
+import { setLang } from "../../src/core/i18n";
+
+// The recordings were made with the German prompts, which systemIn() leaves unchanged.
+beforeAll(() => setLang("de"));
+afterAll(() => setLang("en"));
 
 const FIXTURES = join(__dirname, "../fixtures/ai");
 const input = JSON.parse(readFileSync(join(FIXTURES, "task-inputs/generate.json"), "utf8")) as GenerateInput;
