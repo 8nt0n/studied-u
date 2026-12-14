@@ -4,8 +4,9 @@ Turn your notes into a study plan. Studied.u finds small learning goals in your 
 "Kann die Lichtreaktion erklären"), plans short daily sessions with spaced repetition (FSRS) and practice tasks,
 prepares you for exams and plays interactive quiz packs. Everything is stored as plain files in your vault.
 
-> **Language:** Studied.u is made for German upper secondary school (Oberstufe, Abitur). The interface is in English,
-> but the tasks the AI writes are in German.
+> **Languages:** the app and the AI speak English, German, Spanish, French, Italian and Simplified Chinese. Tasks and
+> stats are written in the language of your notes. Studied.u grew out of German upper secondary school (Oberstufe,
+> Abitur), so its exam features follow that system.
 
 ## Features
 
