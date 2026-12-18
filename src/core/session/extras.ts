@@ -311,7 +311,9 @@ export function planFocus(input: FocusPlanInput): SessionPlan {
   for (const level of ["exam", 0, 1, 2] as (TaskLevel | "exam")[]) {
     for (const s of stats) {
       const cands = pool.filter((t) => (level === "exam" ? t.source === "exam" : t.level === level) && t.statIds.includes(s.id) && !used.has(t.id));
-      cands.sort((a, b) => Number(usable.has(b.id)) - Number(usable.has(a.id)) || (a.id < b.id ? -1 : 1));
+      // A calculation stat calculates at levels 1–2 (calc tasks before the questions about the method).
+      const calcFirst = (t: Task) => Number(s.calc === true && t.type === "calc");
+      cands.sort((a, b) => Number(usable.has(b.id)) - Number(usable.has(a.id)) || calcFirst(b) - calcFirst(a) || (a.id < b.id ? -1 : 1));
       const t = cands[0];
       if (!t || t.estSeconds > free || (level === "exam" && !usable.has(t.id))) continue;
       used.add(t.id);

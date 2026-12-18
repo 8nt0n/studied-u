@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createEmptyCard, fsrs } from "ts-fsrs";
 import { replayLog } from "../../src/core/fsrs/model";
 import type { AtomicStat } from "../../src/core/model/stat";
+import type { Task } from "../../src/core/model/task";
 import type { LogEvent } from "../../src/core/model/log";
 import {
   EXTEND_RESERVE_SECONDS,
@@ -12,7 +13,7 @@ import {
   recentDailySubjects,
   type DailyInput,
 } from "../../src/core/session/planner";
-import { bankFor, card, settings, stat } from "./helpers";
+import { bankFor, card, mc, settings, stat } from "./helpers";
 
 const DAY = "2026-10-26";
 
@@ -29,6 +30,19 @@ function input(over: Partial<DailyInput> = {}): DailyInput {
 }
 
 describe("planDaily", () => {
+  it("starts a subject's part with a calculation, so short questions do not crowd it out", () => {
+    const stats = [
+      ...Array.from({ length: 30 }, (_, i) => stat(`m${String(i).padStart(2, "0")}`, "mathe-lk", 0.3 + i * 0.01)),
+      stat("calcstat", "mathe-lk", 0.85, { calc: true }),
+    ];
+    const calc = { ...mc("calc-task", ["calcstat"], 240, 1), type: "calc" } as unknown as Task;
+    const tasks = { "mathe-lk": [...stats.filter((x) => !x.calc).map((x) => mc(`t-${x.id}`, [x.id], 40, 1)), calc] };
+    const p = planDaily({ day: DAY, stats, tasks, settings, subjects: [] });
+    const ids = p.plan.items.map((i) => i.task);
+    expect(ids).toContain("calc-task");
+    expect(ids.length).toBeLessThan(31);
+  });
+
   it("is deterministic and independent of input order", () => {
     const a = planDaily(input());
     const shuffled = input();
@@ -181,6 +195,18 @@ describe("recentDailySubjects", () => {
 });
 
 describe("planStats", () => {
+  it("marks method and formula stats of a maths subject as calculation stats", () => {
+    const base: Omit<AtomicStat, "id"> = { anchor: "", file: "f.md", text: "", kind: "methode", tier: "core", sourceHash: "", status: "active", created: "2026-10-01", subject: "mathe-lk" };
+    const stats: AtomicStat[] = [
+      { ...base, id: "s1" },
+      { ...base, id: "s2", kind: "formel" },
+      { ...base, id: "s3", kind: "begriff" },
+      { ...base, id: "s4", subject: "biologie" },
+    ];
+    const ps = planStats(stats, replayLog([]), { at: new Date("2026-10-26T04:00:00"), retention: settings.retention });
+    expect(ps.map((x) => x.calc)).toEqual([true, true, false, false]);
+  });
+
   it("reads R, mastery and due from the replay; never-reviewed = new", () => {
     const base: Omit<AtomicStat, "id"> = { anchor: "", file: "f.md", text: "", kind: "begriff", tier: "core", sourceHash: "", status: "active", created: "2026-10-01", subject: "m" };
     const stats: AtomicStat[] = [

@@ -20,6 +20,46 @@ describe("levelFor", () => {
 });
 
 describe("selectTasks", () => {
+  it("gives calculation stats a calc task, from level 1 on even while they want level 0", () => {
+    const tasks = [t("mc0", ["a"], 0), t("cloze1", ["a"], 1), t("calc1", ["a"], 1, "calc"), t("short2", ["b"], 2), t("calc2", ["b"], 2, "calc"), t("mc0c", ["c"], 0)];
+    const s = selectTasks(
+      [
+        { id: "a", mastery: 0, calc: true },
+        { id: "b", mastery: 0.9, calc: true },
+        { id: "c", mastery: 0, calc: false },
+      ],
+      tasks,
+      { now: NOW, random: seq(0.5) },
+    );
+    expect(s.picks.map((p) => p.task.id)).toEqual(["calc1", "calc2", "mc0c"]);
+    expect(s.picks[0]).toMatchObject({ wanted: 0, fallback: false });
+    expect(s.generate).toEqual([]);
+  });
+
+  it("asks for a calc task when a calculation stat has none unused, and takes another task meanwhile", () => {
+    const tasks = [t("mc0", ["a"], 0), t("calc1", ["a"], 1, "calc"), t("cloze1", ["b"], 1)];
+    const lastShown = new Map([["calc1", NOW.getTime() - DAY]]);
+    const s = selectTasks(
+      [
+        { id: "a", mastery: 0.1, calc: true },
+        { id: "b", mastery: 0.5, calc: true },
+      ],
+      tasks,
+      { now: NOW, lastShown, random: seq(0.5) },
+    );
+    expect(s.picks.map((p) => p.task.id)).toEqual(["mc0", "cloze1"]);
+    expect(s.generate).toEqual([
+      { statId: "a", level: 1 },
+      { statId: "b", level: 1 },
+    ]);
+  });
+
+  it("keeps the exam's pack tasks before calc tasks (Test-Prep)", () => {
+    const tasks = [{ ...t("pack1", ["a"], 1), source: "pack" } as Task, t("calc1", ["a"], 1, "calc")];
+    const s = selectTasks([{ id: "a", mastery: 0.5, calc: true }], tasks, { now: NOW, prefer: (x) => x.source === "pack", random: seq(0.5) });
+    expect(s.picks[0]!.task.id).toBe("pack1");
+  });
+
   it("picks the wanted level and prefers tasks covering several due stats of the topic", () => {
     const tasks = [t("single", ["a"], 1), t("pair", ["a", "b"], 1), t("cross", ["a", "c"], 1), t("l0", ["a"], 0)];
     const due = [

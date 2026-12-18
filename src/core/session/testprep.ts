@@ -176,7 +176,7 @@ export function planTestPrep(input: TestPrepInput): TestPrepPlan {
     // Mixed recall: practised stats only (nothing new), at their level, in a seeded mixed order.
     const practised = stats.filter((s) => s.r !== null);
     const sel = selectTasks(
-      practised.map((s) => ({ id: s.id, mastery: s.mastery, topic: s.topic ?? null })),
+      practised.map((s) => ({ id: s.id, mastery: s.mastery, topic: s.topic ?? null, calc: s.calc === true })),
       all,
       { ...selectBase, boostExam: true, random: rnd },
     );
@@ -193,7 +193,7 @@ export function planTestPrep(input: TestPrepInput): TestPrepPlan {
       if (lesson) take(lesson, [s.id]);
     }
     const warm = selectTasks(
-      early.map((s) => ({ id: s.id, mastery: s.mastery, topic: s.topic ?? null })),
+      early.map((s) => ({ id: s.id, mastery: s.mastery, topic: s.topic ?? null, calc: s.calc === true })),
       all,
       { ...selectBase, random: rnd, exclude: used },
     );
@@ -202,7 +202,7 @@ export function planTestPrep(input: TestPrepInput): TestPrepPlan {
     for (const t of earlier) take(t, [...t.statIds]);
     // 2. Exam-style level-2 tasks (falls back to level 1) for the rest, then for the warmed-up stats.
     const examStyle = selectTasks(
-      [...later, ...early].map((s) => ({ id: s.id, mastery: 1, topic: s.topic ?? null })),
+      [...later, ...early].map((s) => ({ id: s.id, mastery: 1, topic: s.topic ?? null, calc: s.calc === true })),
       all,
       { ...selectBase, random: rnd, exclude: used },
     );

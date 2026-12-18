@@ -12,13 +12,12 @@ import { aiTaskId, type TaskSource } from "../tasks/ai";
 import { validatePayload } from "../tasks/validate";
 import { uncoveredFinals } from "./check";
 import { contentLang, systemIn } from "../i18n/ai";
+import { CALC_KINDS, CALC_LEVELS, isCalcStat, isCalcSubject } from "./kinds";
+
+export { CALC_KINDS, CALC_LEVELS, isCalcStat, isCalcSubject };
 
 type Router = Pick<AIRouter, "generateJSON">;
 
-/** Stat kinds that get calc tasks in a calculation subject (plan §15.6). */
-export const CALC_KINDS: ReadonlySet<string> = new Set(["methode", "formel"]);
-/** Levels the generator writes calc tasks for; level 0 stays with generate_tasks. */
-export const CALC_LEVELS: readonly TaskLevel[] = [1, 2];
 /** Stats per request: calc tasks are long, and thinking is on. */
 export const GENERATE_CALC_BATCH = 4;
 
@@ -27,10 +26,6 @@ export function calcFamily(t: Task): string | null {
   return t.type === "calc" ? (t.payload.family ?? `of:${t.id}`) : null;
 }
 
-/** Subjects with calculations (plan §15.9: Mathe first, WLR later). */
-export function isCalcSubject(subjectId: string): boolean {
-  return /^mathe(-|$)/.test(subjectId);
-}
 
 export interface CalcStatRequest {
   stat: Pick<AtomicStat, "id" | "text" | "kind" | "tier">;

@@ -26,6 +26,8 @@ export interface DueStat {
   mastery: number;
   /** Topic id (core/stats/topics.ts); stats of the same topic are bundled into one task when possible. */
   topic?: string | null;
+  /** Practised by calculating (core/calc/kinds.ts isCalcStat): takes a calc task whenever one is there. */
+  calc?: boolean;
 }
 
 export interface SelectOptions {
@@ -45,7 +47,7 @@ export interface SelectOptions {
   random?: () => number;
   /**
    * Tasks to take first for a stat, at any of the levels it may use (Test-Prep: the exam's quiz pack, plan §15.4).
-   * Exam tasks (boostExam) still come before them.
+   * Exam tasks (boostExam) still come before them; calc tasks of calculation stats (DueStat.calc) come after them.
    */
   prefer?: (t: Task) => boolean;
 }
@@ -138,6 +140,20 @@ export function selectTasks(input: readonly DueStat[], tasks: readonly Task[], o
         chosen = best(cands);
         break;
       }
+    // A calculation stat is practised by calculating, from level 1 on even while it still wants level 0: the level-0
+    // tasks only ask about the method. Without an unused calc task, one is asked for and the stat takes another task.
+    const calcLevel = (wanted === 0 ? 1 : wanted) as TaskLevel;
+    let calcPick = false;
+    if (!chosen && s.calc) {
+      for (const level of calcLevel === 2 ? ([2, 1] as const) : ([1] as const)) {
+        const cands = atLevel(level).filter((t) => t.type === "calc");
+        if (!cands.length) continue;
+        chosen = best(cands);
+        calcPick = true;
+        break;
+      }
+      if (!chosen) sel.generate.push({ statId: s.id, level: calcLevel });
+    }
     if (!chosen)
       for (const level of tryLevels(wanted)) {
         const cands = atLevel(level);
@@ -154,7 +170,8 @@ export function selectTasks(input: readonly DueStat[], tasks: readonly Task[], o
       chosen = cands[0] ?? null;
       repeated = !!chosen;
     }
-    if (!fromExam && (!chosen || chosen.level !== wanted || repeated)) sel.generate.push({ statId: s.id, level: wanted });
+    if (!fromExam && !calcPick && (!chosen || chosen.level !== wanted || repeated) && !sel.generate.some((g) => g.statId === s.id && g.level === wanted))
+      sel.generate.push({ statId: s.id, level: wanted });
     if (!chosen) {
       sel.uncovered.push(s.id);
       continue;
@@ -162,7 +179,7 @@ export function selectTasks(input: readonly DueStat[], tasks: readonly Task[], o
     used.add(chosen.id);
     const ids = [s.id, ...chosen.statIds.filter((id) => id !== s.id && due.has(id) && !covered.has(id))];
     for (const id of ids) covered.add(id);
-    sel.picks.push({ task: chosen, statIds: ids, wanted, fallback: chosen.level !== wanted || repeated });
+    sel.picks.push({ task: chosen, statIds: ids, wanted, fallback: !calcPick && (chosen.level !== wanted || repeated) });
   }
   return sel;
 }

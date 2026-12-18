@@ -20,6 +20,7 @@ import type { Task } from "../model/task";
 import { selectTasks, type DueStat, type GenerateRequest, type TaskPick } from "../tasks/select";
 import { State } from "ts-fsrs";
 import { byId, seededRandom } from "./random";
+import { isCalcStat } from "../calc/kinds";
 
 /** Room left in every subject budget for one +30 s. */
 export const EXTEND_RESERVE_SECONDS = 30;
@@ -50,6 +51,8 @@ export interface PlanStat {
   due: boolean;
   /** Sort key for new stats (creation order); ties and absence fall back to the id. */
   order?: string;
+  /** Practised by calculating (core/calc/kinds.ts isCalcStat). */
+  calc?: boolean;
 }
 
 export type DailySettings = Pick<SharedSettings, "dailyMinutes" | "subjectsPerDaily" | "newStatsPerDay" | "taskLevels" | "taskRepeatDays"> &
@@ -140,7 +143,7 @@ function byOrder(a: PlanStat, b: PlanStat): number {
   return ao < bo ? -1 : ao > bo ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 }
 
-const toDue = (s: PlanStat): DueStat => ({ id: s.id, mastery: s.mastery, topic: s.topic ?? null });
+const toDue = (s: PlanStat): DueStat => ({ id: s.id, mastery: s.mastery, topic: s.topic ?? null, calc: s.calc === true });
 
 /** Takes picks in order while they fit into `capacity` seconds; returns the rest separately. */
 function fit(picks: readonly TaskPick[], capacitySeconds: number): { taken: TaskPick[]; left: TaskPick[] } {
@@ -154,6 +157,15 @@ function fit(picks: readonly TaskPick[], capacitySeconds: number): { taken: Task
     } else left.push(p);
   }
   return { taken, left };
+}
+
+/**
+ * Moves the first calc task that fits to the front: a calculation takes minutes, and taken in due order it would be
+ * crowded out by the short questions before it (the math part of a Daily would never calculate).
+ */
+function calcFirst(picks: readonly TaskPick[], capacitySeconds: number): TaskPick[] {
+  const i = picks.findIndex((p) => p.task.type === "calc" && p.task.estSeconds <= capacitySeconds);
+  return i <= 0 ? [...picks] : [picks[i], ...picks.slice(0, i), ...picks.slice(i + 1)];
 }
 
 const capacity = (budget: number) => (budget > EXTEND_RESERVE_SECONDS * 2 ? budget - EXTEND_RESERVE_SECONDS : budget);
@@ -248,7 +260,7 @@ export function planDaily(input: DailyInput): DailyPlan {
     const sel = selectTasks(stats.map(toDue), tasks, { ...selectOpts, random: seededRandom(`${day}|${FOCUS_SEGMENT}`) });
     for (const g of sel.generate) generate.push({ ...g, subject: statById.get(g.statId)!.subject });
     const budget = Math.round(total * FOCUS_SHARE);
-    const { taken } = fit(sel.picks, capacity(budget));
+    const { taken } = fit(calcFirst(sel.picks, capacity(budget)), capacity(budget));
     if (taken.length) {
       rest -= budget;
       segments.push({ seg: { id: FOCUS_SEGMENT, name: input.focus!.label, budgetSeconds: budget, focus: true, topics: [] }, items: toItems(FOCUS_SEGMENT, taken) });
@@ -264,7 +276,7 @@ export function planDaily(input: DailyInput): DailyPlan {
   const newStats: string[] = [];
   chosen.forEach((c, i) => {
     const budget = budgets[i];
-    const { taken, left } = fit(c.picks, capacity(budget));
+    const { taken, left } = fit(calcFirst(c.picks, capacity(budget)), capacity(budget));
     const freshIds = new Set(c.fresh.map((s) => s.id));
     for (const p of taken) for (const id of p.statIds) if (freshIds.has(id)) newStats.push(id);
     for (const p of left) for (const id of p.statIds) if (!freshIds.has(id)) overflow.push(id);
@@ -340,6 +352,7 @@ export function planStats(stats: readonly AtomicStat[], snap: ReplaySnapshot, o:
       mastery: practised ? Math.min(1, Math.max(0, masteryAt(mem.card, o.at, o.w))) : 0,
       due: r !== null && r <= (s.tier === "core" ? o.retention.core : o.retention.detail),
       order: `${s.created}|${s.id}`,
+      calc: isCalcStat(s),
     });
   }
   return out;
